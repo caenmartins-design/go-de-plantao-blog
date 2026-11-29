@@ -1,9 +1,10 @@
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = `godeplantao-${CACHE_VERSION}`;
 const APP_SHELL = [
   '/',
   '/style.css',
   '/logo.png',
+  '/assets/logo-home.png',
   '/offline.html',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
