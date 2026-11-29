@@ -210,6 +210,28 @@
     .fbcopy:hover{border-color:var(--azul)}
     .fbconfirm{margin-top:16px; padding:11px 14px; background:var(--azul-light); color:var(--azul-dark); border-radius:8px; font-size:14.5px}
     .fbconfirm.warn{background:var(--tier-warn-bg); color:var(--tier-warn)}
+
+    /* ---- resumo da diretriz (seção abaixo da ferramenta) ---- */
+    .resumo-sec{margin:48px 0 0; scroll-margin-top:24px}
+    .resumo-sec > h2{font-family:'Anton', sans-serif; font-weight:400; font-size:30px; letter-spacing:.5px; color:var(--dark); margin-bottom:8px}
+    .resumo-sec > p{font-size:18px; color:var(--tinta); max-width:68ch; margin-bottom:22px}
+    .resumo-sec .kicker{display:block; font-size:13px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--magenta); margin-bottom:6px}
+    .resumo-sec .refcard b{color:var(--tinta)}
+    .resumo-sec .mini{font-size:14px; margin-top:12px}
+    .tblwrap{overflow-x:auto; margin-top:8px}
+    .rtbl{width:100%; border-collapse:collapse; font-size:15.5px; min-width:520px}
+    .rtbl th, .rtbl td{text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600)}
+    .rtbl thead th{background:var(--azul-light); color:var(--azul-dark)}
+    .rtbl tbody th{color:var(--tinta); white-space:nowrap}
+    .rtbl td:last-child{color:var(--tinta)}
+    .flow{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:8px 0 14px}
+    .flow.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:700px){ .flow, .flow.two{grid-template-columns:1fr} }
+    .fcol{display:grid; gap:8px; align-content:start; min-width:0}
+    .fhead{background:var(--azul); color:#fff; border-radius:var(--radius); padding:10px 12px; text-align:center; font-size:15.5px}
+    .fstep{border:1px solid var(--gray-200); background:var(--gray-50); border-radius:var(--radius); padding:10px 12px; font-size:15.5px; color:var(--gray-600)}
+    .fstep.ok{border-color:var(--tier-watch); background:var(--tier-watch-bg)}
+    .fstep.warn{border-color:var(--tier-warn); background:var(--tier-warn-bg)}
   </style>
 </head>
 <body>
@@ -265,7 +287,7 @@
       <span class="article-category">Ferramenta interativa</span>
       <h1 class="article-title">Fluxograma de condutas no rastreamento do câncer de colo do útero</h1>
       <div class="article-meta">
-        <span>Baseada nas Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero — Parte I e Parte II</span>
+        <span>Baseada nas Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero — Parte I e Parte II</span> · <a href="#resumo">Ler o resumo da nova diretriz ↓</a>
       </div>
       <div class="article-divider"></div>
     </div>
@@ -278,6 +300,117 @@
       </div>
       <aside class="tool-aside" id="modnav" aria-label="Situações especiais e informações complementares"></aside>
     </div>
+
+    <section class="resumo-sec" id="resumo">
+      <h2>Resumo da nova diretriz</h2>
+      <p>O essencial para a prova, em 6 blocos. Use junto com a ferramenta acima: o resumo dá a visão geral, a ferramenta mostra a conduta de cada caso.</p>
+      <div class="refpanel">
+    <div class="refcard">
+      <span class="kicker">1 · O que mudou</span>
+      <h3>Diretriz 2016 × nova diretriz</h3>
+      <div class="tblwrap"><table class="rtbl">
+        <thead><tr><th></th><th>Diretriz 2016</th><th>Nova diretriz</th></tr></thead>
+        <tbody>
+          <tr><th>Quem</th><td>Mulheres sexualmente ativas a partir de 25 anos</td><td>Mulheres sexualmente ativas a partir de 25 anos</td></tr>
+          <tr><th>Como</th><td>Colpocitologia oncótica</td><td><b>Teste de DNA-HPV oncogênico</b>, com genotipagem 16/18</td></tr>
+          <tr><th>Frequência</th><td>Anual; após 2 exames negativos, a cada 3 anos</td><td><b>A cada 5 anos</b> se o teste for negativo</td></tr>
+          <tr><th>Até quando</th><td>64 anos (2 exames negativos nos últimos 5 anos)</td><td>64 anos: <b>qualquer teste negativo a partir dos 60</b> encerra o rastreamento</td></tr>
+          <tr><th>Papel da citologia</th><td>Exame de rastreamento</td><td>Triagem (citologia reflexa) do HPV não-16/18</td></tr>
+          <tr><th>Seguimento pós-NIC2/3</th><td>Citologia aos 6 e 12 meses, depois anual até 5 anos</td><td><b>DNA-HPV aos 6 e 18 meses</b>; 2 negativos → volta ao rastreamento a cada 5 anos</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="refcard">
+      <span class="kicker">2 · Parte I · risco padrão</span>
+      <h3>Rastreamento com DNA-HPV (25 a 64 anos)</h3>
+      <div class="flow">
+        <div class="fcol">
+          <div class="fhead">HPV não detectado</div>
+          <div class="fstep ok">Repetir o teste em <b>5 anos</b></div>
+        </div>
+        <div class="fcol">
+          <div class="fhead">HPV 16 e/ou 18</div>
+          <div class="fstep">Colposcopia <b>direto</b>, sem citologia</div>
+          <div class="fstep">Doença cervical → conduta da Parte II<br>Sem doença → repetir o teste em <b>1 ano</b></div>
+        </div>
+        <div class="fcol">
+          <div class="fhead">HPV não-16/18 (outros)</div>
+          <div class="fstep">Citologia reflexa, na mesma amostra</div>
+          <div class="fstep">ASC-US ou pior → colposcopia<br>Negativa → repetir o teste em <b>1 ano</b></div>
+          <div class="fstep warn">Persistência por <b>24 meses</b> → colposcopia, seja qual for a citologia</div>
+        </div>
+      </div>
+      <ul>
+        <li><b>60 anos ou mais:</b> qualquer teste negativo libera a mulher, porque o próximo seria após os 64 anos.</li>
+        <li><b>Mais de 60 anos e nunca testada:</b> faz um teste; negativo libera, positivo segue o fluxo de risco padrão.</li>
+        <li><b>Tratamento prévio de NIC2, NIC3 ou AIS:</b> mantém o rastreamento enquanto possível e aceitável, até 25 anos após o tratamento.</li>
+      </ul>
+    </div>
+
+    <div class="refcard">
+      <span class="kicker">3 · Parte I · imunossuprimidas</span>
+      <h3>HIV/aids e outras imunossupressões</h3>
+      <div class="flow two">
+        <div class="fcol">
+          <div class="fhead">HPV não detectado</div>
+          <div class="fstep ok">Repetir o teste em <b>3 anos</b></div>
+        </div>
+        <div class="fcol">
+          <div class="fhead">HPV detectado (qualquer tipo)</div>
+          <div class="fstep">Colposcopia <b>direto</b>: o genótipo não muda a conduta</div>
+          <div class="fstep">Sem doença → repetir em <b>1 ano</b>; volta ao trienal após 2 testes negativos seguidos</div>
+        </div>
+      </div>
+      <ul>
+        <li>CD4, carga viral e uso de TARV não modificam a conduta.</li>
+        <li>Ablação não é recomendada: o tratamento é sempre excisional.</li>
+        <li>Após tratamento: DNA-HPV aos <b>6, 18 e 30 meses</b>; 3 negativos → rastreamento a cada 3 anos.</li>
+      </ul>
+    </div>
+
+    <div class="refcard">
+      <span class="kicker">4 · Parte II · diagnóstico e tratamento</span>
+      <h3>Condutas-chave depois da colposcopia</h3>
+      <ul>
+        <li><b>Achados anormais menores ou inespecíficos:</b> biopsiar, de preferência ao menos dois fragmentos.</li>
+        <li><b>Achados anormais maiores</b> (epitélio acetobranco denso, mosaico e pontilhado grosseiros, acetobranqueamento rápido, orifícios glandulares espessados): tratamento excisional expedito, o "ver e tratar", conforme o tipo de zona de transformação.</li>
+        <li><b>Biópsia antes de tratar</b> quando há dúvida sobre o achado ou chance de conduta conservadora: mulher com 30 anos ou menos, ou com preocupação com o futuro obstétrico.</li>
+        <li><b>HSIL (NIC2):</b> conduta conservadora só com ZT tipo 1 ou 2, sem suspeita no canal e seguimento garantido. <b>NIC3</b> é sempre tratada.</li>
+        <li><b>ZT tipo 3</b> (JEC não visível): escovado endocervical; quando houver tratamento, excisão tipo 3.</li>
+        <li><b>Tipos de excisão:</b> tipo 1 até 10 mm de profundidade; tipo 2 até 15 mm; tipo 3 acima de 15 mm, de preferência 20 mm. Sempre em peça única.</li>
+        <li><b>Atipia glandular (AGC/AIS):</b> investigar o canal e, a partir dos 35 anos ou com fatores de risco, o endométrio. AIS: excisão tipo 3 diagnóstica e depois histerectomia.</li>
+      </ul>
+      <p class="mini">História natural das NIC: regressão em 57% das NIC1, 43% das NIC2 e 32% das NIC3; progressão para invasão em 1%, 5% e 12%.</p>
+    </div>
+
+    <div class="refcard">
+      <span class="kicker">5 · Parte II · seguimento e situações especiais</span>
+      <h3>Depois do tratamento e em cada população</h3>
+      <ul>
+        <li><b>Pós-tratamento (risco padrão):</b> DNA-HPV aos 6 e 18 meses. Teste positivo → colposcopia. 2 testes negativos → rastreamento a cada 5 anos.</li>
+        <li><b>Margem comprometida por HSIL:</b> nova excisão imediata não é obrigatória; segue a mesma vigilância.</li>
+        <li><b>Vacina HPV após tratar NIC2+ ou AIS:</b> 3 doses (0, 2 e 6 meses), em qualquer idade.</li>
+        <li><b>Gestantes:</b> biópsia só na suspeita de invasão; não tratar HSIL ou AIS na gravidez; reavaliar até 12 semanas após o parto. Parto vaginal não é contraindicado.</li>
+        <li><b>Histerectomia por doença benigna</b>, sem história de lesão precursora: dispensa o rastreamento.</li>
+        <li><b>Pós-menopausa:</b> estrogenizar antes da colposcopia (estriol por 14 noites, exame 3 a 7 dias depois).</li>
+        <li><b>População LGBTQIA+:</b> homens trans com colo rastreiam como as mulheres cis (estrogenizar se em uso de testosterona); mulheres trans com neovagina não precisam de rastreamento.</li>
+      </ul>
+    </div>
+
+    <div class="refcard">
+      <span class="kicker">6 · Base para a prova</span>
+      <h3>HPV e vacinação</h3>
+      <ul>
+        <li>Cerca de 80% das pessoas sexualmente ativas têm contato com o HPV; só cerca de 10% mantêm a infecção persistente.</li>
+        <li>Tipos de alto risco mais importantes: <b>16 e 18</b>. Baixo risco: <b>6 e 11</b> (verrugas).</li>
+        <li>Fatores de risco: imunossupressão, tabagismo, outras ISTs e baixo nível socioeconômico.</li>
+        <li>Vacina quadrivalente (6, 11, 16, 18) no SUS: meninas e meninos de 9 a 14 anos em <b>dose única</b>; imunocomprometidos e usuários de PrEP de 9 a 45 anos em 3 doses (0, 2 e 6 meses); vítimas de violência sexual conforme a idade.</li>
+      </ul>
+      <p class="mini">Fonte: material de aula do Estratégia MED (revisões Hora da Verdade 2026) e Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero, Partes I (2025) e II (versão definitiva, 2026).</p>
+    </div>
+  </div>
+    </section>
 
     <p class="tool-colophon">
       Ferramenta de apoio à decisão construída a partir das Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero — Parte II (Ministério da Saúde/Conitec/INCA), versão definitiva aprovada pela Portaria Conjunta SAES/SCTIE nº 105, de 20 de outubro de 2026. Em caso de dúvida, consulte o texto integral da diretriz e a equipe de referência em colposcopia.
