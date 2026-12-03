@@ -5,10 +5,12 @@ const https = require('https');
 
 const BLOG_ROOT = path.join(__dirname, '..', '..');
 
-// Claude às vezes retorna quebras de linha literais dentro de strings do JSON
-// (ex.: dentro do article_body_html), o que viola a especificação JSON e quebra
-// o JSON.parse com "Bad control character in string literal". Escapa esses
-// caracteres de controle quando estão dentro de uma string, sem tocar no resto.
+// Claude às vezes retorna JSON tecnicamente inválido dentro de string values
+// (ex.: dentro do article_body_html): quebras de linha literais (quebra o
+// JSON.parse com "Bad control character in string literal") ou aspas duplas
+// retas sem escapar vindas de atributos HTML, tipo class="x" (quebra com
+// "Expected ',' or '}' after property value"). Corrige os dois casos num só
+// state machine, sem tocar no resto do JSON.
 function sanitizeJsonControlChars(str) {
   let result = '';
   let inString = false;
@@ -28,8 +30,18 @@ function sanitizeJsonControlChars(str) {
         continue;
       }
       if (ch === '"') {
-        inString = false;
-        result += ch;
+        // Só é o fechamento real da string JSON se o próximo caractere
+        // relevante for um delimitador JSON; senão é uma aspa de atributo
+        // HTML que o Claude esqueceu de escapar — escapa e segue na string.
+        let j = i + 1;
+        while (j < str.length && /[ \n\r\t]/.test(str[j])) j++;
+        const next = str[j];
+        if (next === undefined || next === ',' || next === '}' || next === ']' || next === ':') {
+          inString = false;
+          result += ch;
+        } else {
+          result += '\\"';
+        }
         continue;
       }
       if (code < 0x20) {
@@ -315,6 +327,8 @@ REGRAS DE CONTEÚDO:
 - Termine sempre com <h2>Conclusão</h2> com callout "Take Home Message"
 - Referência bibliográfica no final: <p><em>Referência: ...</em></p>
 - Não inclua a tag <article> em si, apenas o conteúdo interno
+- Em atributos HTML (href, class, target, rel etc.) use sempre aspas simples ('), nunca aspas duplas ("), já que o HTML vai dentro de uma string JSON e aspas duplas sem escapar quebram o parsing
+- Se precisar de aspas dentro do texto corrido (citações, termos em destaque), use aspas tipográficas “ ” em vez de aspas retas duplas
 
 Quando categoria, tags e/ou tempo de leitura não vierem definidos manualmente, decida você mesmo com base no roteiro:
 - categoria: escolha a mais adequada dentre as já usadas no blog (Ginecologia, Obstetrícia, Rastreamento, Guidelines, Saúde Pública); só crie uma nova categoria, curta e específica, se nenhuma dessas servir
