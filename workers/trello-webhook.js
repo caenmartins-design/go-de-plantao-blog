@@ -59,10 +59,15 @@ export default {
     }
     const card = await cardResp.json();
 
-    // Cards de vídeo/segmentos fixos (ex.: "Vídeo: ...", "GO sem filtro") são só
-    // para Instagram — não devem virar artigo no blog.
+    // Cards de vídeo/segmentos fixos (ex.: "Vídeo: ...", "GO sem filtro",
+    // "Retrospectiva Spotify") são só para Instagram — não devem virar artigo no blog.
     const cardTitle = (card.name || '').trim();
-    if (/^v[ií]deo\b/i.test(cardTitle) || /^go sem filtro\b/i.test(cardTitle)) {
+    if (
+      /^v[ií]deo\b/i.test(cardTitle) ||
+      /^go sem filtro\b/i.test(cardTitle) ||
+      /retrospectiva/i.test(cardTitle) ||
+      /spotify/i.test(cardTitle)
+    ) {
       return new Response('Card de vídeo/segmento fixo — não gera artigo', { status: 200 });
     }
 
