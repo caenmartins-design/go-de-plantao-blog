@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VEG94VC9YR');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hipotireoidismo na gestação: do rastreio ao puerpério — Go de Plantão</title>
+  <meta name="description" content="Fluxograma interativo para rastreio, diagnóstico e manejo do hipotireoidismo na gestação, com base no FEBRASGO Position Statement nº 22/2026 (Febrasgo × SBEM)." />
+
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Go de Plantão" />
+
+  <style>
+    :root{
+      --tier-watch:#2f8f5b;  --tier-watch-bg:#e4f3ea;
+      --tier-warn:#b5790a;   --tier-warn-bg:#fbf0d9;
+      --tier-urgent:#c0392b; --tier-urgent-bg:#fbe4e1;
+    }
+
+    /* ---- layout: nav + main ---- */
+    .tool-layout{display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:28px; align-items:start}
+    @media (max-width:900px){ .tool-layout{grid-template-columns:1fr} }
+
+    .tool-main{min-width:0}
+
+    /* ---- aside: special situations + complementary info ---- */
+    .tool-aside{display:flex; flex-direction:column; gap:18px; position:sticky; top:16px; min-width:0}
+    @media (max-width:900px){ .tool-aside{position:static} }
+
+    .aside-block{
+      background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius);
+      padding:16px 16px 14px; box-shadow:var(--shadow-sm);
+    }
+    .aside-block.special{
+      background:var(--magenta-light); border-color:transparent; border-left:4px solid var(--magenta);
+    }
+    .aside-block.feedback{
+      background:var(--azul-light); border-color:transparent; border-left:4px solid var(--azul);
+      box-shadow:var(--shadow-md);
+    }
+    .aside-block h3{
+      font-family:'Anton', sans-serif; font-size:13.5px; font-weight:400; letter-spacing:.8px; text-transform:uppercase;
+      color:var(--magenta); margin-bottom:5px;
+    }
+    .aside-block:not(.special) h3{color:var(--azul)}
+    .aside-block.feedback h3{font-size:15px}
+    .aside-hint{font-size:14px; color:var(--tinta-light); line-height:1.55; margin-bottom:10px}
+
+    .aside-btn{
+      text-align:left; width:100%; border:1px solid transparent; background:var(--white); color:var(--tinta);
+      padding:11px 13px; border-radius:8px; font-size:15px; line-height:1.4; cursor:pointer;
+      display:block; font-family:'Itim', cursive; margin-top:7px; transition:border-color .15s, background .15s;
+    }
+    .aside-block.special .aside-btn{background:rgba(255,255,255,.6)}
+    .aside-block.feedback .aside-btn{
+      background:var(--azul); color:#fff; font-weight:700; text-align:center; padding:13px;
+    }
+    .aside-block.feedback .aside-btn:hover{background:var(--azul-dark); border-color:var(--azul-dark)}
+    .aside-btn:hover{border-color:var(--magenta); background:var(--white)}
+    .aside-btn.active{border-color:var(--magenta); background:var(--white); font-weight:700}
+    .aside-block:not(.special):not(.feedback) .aside-btn{background:var(--gray-50)}
+    .aside-block:not(.special):not(.feedback) .aside-btn:hover{border-color:var(--azul)}
+    .aside-block:not(.special):not(.feedback) .aside-btn.active{border-color:var(--azul); font-weight:700}
+
+    /* ---- module intro ---- */
+    .tool-intro{
+      background:var(--azul-light); border-left:4px solid var(--azul);
+      border-radius:0 var(--radius) var(--radius) 0; padding:20px 24px; margin-bottom:24px;
+    }
+    .tool-intro h1{
+      font-family:'Anton', sans-serif; font-size:27px; font-weight:400; letter-spacing:.5px;
+      color:var(--azul-dark); margin-bottom:10px;
+    }
+    .tool-intro p{color:var(--tinta); font-size:18px; max-width:68ch; line-height:1.65}
+
+    /* ---- breadcrumb / trail ---- */
+    .tool-trail{display:flex; flex-wrap:wrap; gap:6px; padding:0 4px 16px; align-items:center}
+    .tool-trail button.crumb{
+      background:var(--white); border:1px solid var(--gray-200); color:var(--gray-600);
+      border-radius:999px; padding:7px 15px; font-size:14px; cursor:pointer; max-width:280px;
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:'Itim', cursive;
+    }
+    .tool-trail button.crumb:hover{border-color:var(--magenta); color:var(--tinta)}
+    .tool-trail .sep{color:var(--gray-600); font-size:13px}
+    .tool-trail button.back{
+      background:var(--azul-light); border:1px solid var(--azul); color:var(--azul-dark);
+      border-radius:999px; padding:7px 16px; font-size:14px; font-weight:600; cursor:pointer; font-family:'Itim', cursive;
+    }
+    .tool-trail button.back:hover{background:var(--azul); color:#fff}
+    .tool-trail button.reset{
+      background:transparent; border:1px dashed var(--gray-200); color:var(--gray-600);
+      border-radius:999px; padding:7px 15px; font-size:14px; cursor:pointer; margin-left:auto; font-family:'Itim', cursive;
+    }
+    .tool-trail button.reset:hover{color:var(--tinta); border-color:var(--gray-600)}
+
+    /* ---- card / node ---- */
+    .card{
+      background:var(--white); border:1px solid var(--gray-200); border-left:4px solid var(--gray-200);
+      border-radius:var(--radius); padding:26px 26px 22px; box-shadow:var(--shadow-sm); margin:0 4px;
+    }
+    .card.tier-watch{border-left-color:var(--tier-watch)}
+    .card.tier-warn{border-left-color:var(--tier-warn)}
+    .card.tier-act{border-left-color:var(--magenta)}
+    .card.tier-urgent{border-left-color:var(--tier-urgent)}
+
+    .tierlabel{
+      display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600;
+      text-transform:uppercase; letter-spacing:.5px; padding:4px 12px; border-radius:99px; margin-bottom:14px;
+    }
+    .tierlabel.ask{background:var(--gray-100); color:var(--gray-600)}
+    .tierlabel.watch{background:var(--tier-watch-bg); color:var(--tier-watch)}
+    .tierlabel.warn{background:var(--tier-warn-bg); color:var(--tier-warn)}
+    .tierlabel.act{background:var(--magenta-light); color:var(--magenta)}
+    .tierlabel.urgent{background:var(--tier-urgent-bg); color:var(--tier-urgent)}
+
+    .card h2{
+      font-family:'Itim', cursive; font-size:23px; font-weight:400; line-height:1.4;
+      color:var(--tinta); margin-bottom:6px;
+    }
+    .card .note{color:var(--gray-600); font-size:16.5px; margin-top:12px; line-height:1.65; max-width:66ch}
+    .card .note b{color:var(--tinta)}
+    .card .altnote{
+      margin-top:16px; padding:13px 16px; background:var(--gray-50); border:1px solid var(--gray-200);
+      border-radius:8px; font-size:15.5px; color:var(--gray-600); line-height:1.6;
+    }
+    .card .refn{font-size:13px; color:var(--gray-600); margin-top:18px; letter-spacing:.3px; opacity:.8}
+
+    .opts{display:flex; flex-direction:column; gap:9px; margin-top:22px}
+    .optbtn{
+      text-align:left; width:100%; background:var(--white); border:1px solid var(--gray-200); color:var(--tinta);
+      border-radius:9px; padding:15px 18px; font-size:16.5px; font-family:'Itim', cursive; cursor:pointer;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      transition:border-color .15s, background .15s;
+    }
+    .optbtn:hover{border-color:var(--magenta); background:var(--magenta-light)}
+    .optbtn .arrow{color:var(--gray-600); flex:0 0 auto}
+    .optbtn:hover .arrow{color:var(--magenta)}
+
+    .terminal{
+      margin-top:22px; padding-top:18px; border-top:1px dashed var(--gray-200);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .terminal .tag{font-family:'Itim', cursive; font-size:15px}
+    .terminal button{
+      background:var(--azul); color:#fff; border:none; border-radius:7px; padding:11px 20px;
+      font-size:15.5px; font-family:'Itim', cursive; cursor:pointer; transition:background .15s;
+    }
+    .terminal button:hover{background:var(--azul-dark)}
+
+    /* reference panel (static module) */
+    .refpanel{display:flex; flex-direction:column; gap:18px; margin:0 4px}
+    .refcard{background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius); padding:22px 24px; box-shadow:var(--shadow-sm)}
+    .refcard h3{
+      font-family:'Anton', sans-serif; font-size:20px; font-weight:400; letter-spacing:.5px;
+      color:var(--azul); margin-bottom:10px; padding-bottom:8px; border-bottom:2px solid var(--azul-light);
+    }
+    .refcard p, .refcard li{font-size:16.5px; color:var(--gray-600); line-height:1.7}
+    .refcard ul{margin-top:8px; padding-left:22px}
+    .refcard code{font-family:monospace; font-size:.9em; background:var(--gray-50); padding:1px 6px; border-radius:4px; color:var(--tinta)}
+
+    .tool-colophon{
+      margin:40px 4px 0; padding-top:18px; border-top:1px solid var(--gray-200);
+      font-size:14.5px; color:var(--gray-600); line-height:1.7;
+    }
+
+    /* feedback form */
+    .fbcard{max-width:640px}
+    .fblabel{
+      display:block; font-family:'Itim', cursive; font-size:16px; color:var(--tinta); margin-bottom:9px;
+    }
+    .fbrating{margin-top:20px}
+    .fbrating-btns{display:flex; gap:8px}
+    .fbstar{
+      width:46px; height:46px; border-radius:9px; border:1px solid var(--gray-200); background:var(--gray-50);
+      color:var(--gray-600); font-size:16px; cursor:pointer; transition:border-color .15s, background .15s;
+    }
+    .fbstar:hover{border-color:var(--magenta)}
+    .fbstar.active{background:var(--magenta); border-color:var(--magenta); color:#fff; font-weight:700}
+    .fbfield{margin-top:20px}
+    .fbselect, .fbinput, .fbtextarea{
+      width:100%; background:var(--white); border:1px solid var(--gray-200); border-radius:8px; color:var(--tinta);
+      padding:12px 14px; font-size:15.5px; font-family:'Itim', cursive;
+    }
+    .fbtextarea{resize:vertical; min-height:110px; line-height:1.5}
+    .fbselect:focus, .fbinput:focus, .fbtextarea:focus{outline:2px solid var(--azul); outline-offset:1px; border-color:var(--azul)}
+    .fbactions{display:flex; gap:10px; margin-top:24px; flex-wrap:wrap}
+    .fbsend{
+      background:var(--magenta); color:#fff; border:none; border-radius:8px; padding:12px 20px;
+      font-size:15.5px; font-family:'Itim', cursive; cursor:pointer; transition:background .15s;
+    }
+    .fbsend:hover{background:var(--magenta-dark)}
+    .fbcopy{
+      background:var(--white); color:var(--tinta); border:1px solid var(--gray-200); border-radius:8px; padding:12px 20px;
+      font-size:15.5px; font-family:'Itim', cursive; cursor:pointer;
+    }
+    .fbcopy:hover{border-color:var(--azul)}
+    .fbconfirm{margin-top:16px; padding:11px 14px; background:var(--azul-light); color:var(--azul-dark); border-radius:8px; font-size:14.5px}
+    .fbconfirm.warn{background:var(--tier-warn-bg); color:var(--tier-warn)}
+
+    /* ---- resumo da diretriz (seção abaixo da ferramenta) ---- */
+    .resumo-sec{margin:48px 0 0; scroll-margin-top:24px}
+    .resumo-sec > h2{font-family:'Anton', sans-serif; font-weight:400; font-size:30px; letter-spacing:.5px; color:var(--dark); margin-bottom:8px}
+    .resumo-sec > p{font-size:18px; color:var(--tinta); max-width:68ch; margin-bottom:22px}
+    .resumo-sec .kicker{display:block; font-size:13px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--magenta); margin-bottom:6px}
+    .resumo-sec .refcard b{color:var(--tinta)}
+    .resumo-sec .mini{font-size:14px; margin-top:12px}
+    .tblwrap{overflow-x:auto; margin-top:8px}
+    .rtbl{width:100%; border-collapse:collapse; font-size:15.5px; min-width:520px}
+    .rtbl th, .rtbl td{text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600)}
+    .rtbl thead th{background:var(--azul-light); color:var(--azul-dark)}
+    .rtbl tbody th{color:var(--tinta); white-space:nowrap}
+    .rtbl td:last-child{color:var(--tinta)}
+    .flow{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:8px 0 14px}
+    .flow.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:700px){ .flow, .flow.two{grid-template-columns:1fr} }
+    .fcol{display:grid; gap:8px; align-content:start; min-width:0}
+    .fhead{background:var(--azul); color:#fff; border-radius:var(--radius); padding:10px 12px; text-align:center; font-size:15.5px}
+    .fstep{border:1px solid var(--gray-200); background:var(--gray-50); border-radius:var(--radius); padding:10px 12px; font-size:15.5px; color:var(--gray-600)}
+    .fstep.ok{border-color:var(--tier-watch); background:var(--tier-watch-bg)}
+    .fstep.warn{border-color:var(--tier-warn); background:var(--tier-warn-bg)}
+  </style>
+</head>
+<body>
+
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão — início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/#artigos">Artigos</a><a class="ativo" href="/ferramentas/">Ferramentas</a><a href="/newsletters.html">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="promo-banner-wrap" id="toolPromoBanner">
+    <div class="promo-banner">
+      <button class="promo-close" type="button" onclick="(function(){var b=document.getElementById('toolPromoBanner');if(b)b.remove();try{sessionStorage.setItem('toolPromoClosed','1')}catch(e){}})()" aria-label="Fechar aviso">&times;</button>
+      <span class="promo-badge">🔬 Novidade</span>
+      <div class="promo-content">
+        <div class="promo-text">
+          <div class="promo-label">Ferramenta interativa</div>
+          <div class="promo-title">Conduta no rastreamento do colo do útero</div>
+          <p class="promo-sub">Informe o genótipo do HPV e o achado da colposcopia — receba a conduta na hora, com base nas novas Diretrizes Brasileiras.</p>
+        </div>
+        <div class="promo-cta">
+          <a href="/ferramentas/conduta-colo-do-utero" class="promo-btn">Testar agora →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      try { if (sessionStorage.getItem('toolPromoClosed')) { var b = document.getElementById('toolPromoBanner'); if (b) b.remove(); } } catch(e){}
+    })();
+  </script>
+
+  <div class="container">
+
+    <nav class="article-breadcrumb" style="margin-top:28px">
+      <a href="/">Blog</a> › <a href="/ferramentas/">Ferramentas</a>
+    </nav>
+
+    <div class="article-header">
+      <span class="article-category">Ferramenta interativa</span>
+      <h1 class="article-title">Hipotireoidismo na gestação: do rastreio ao puerpério</h1>
+      <div class="article-meta">
+        <span>Baseada no FEBRASGO Position Statement nº 22/2026 (Febrasgo × SBEM)</span>
+      </div>
+      <div class="article-divider"></div>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-main">
+        <div class="tool-intro" id="modintro"></div>
+        <div class="tool-trail" id="trail"></div>
+        <div id="cardhost"></div>
+      </div>
+      <aside class="tool-aside" id="modnav" aria-label="Situações e consulta rápida"></aside>
+    </div>
+
+    <p class="tool-colophon">
+      Ferramenta de apoio à decisão construída a partir do FEBRASGO Position Statement nº 22/2026, "Rastreio, manejo e diagnóstico do hipotireoidismo na gestação", referendado pela Comissão Nacional Especializada em Gestação de Alto Risco da Febrasgo e pela Sociedade Brasileira de Endocrinologia e Metabologia. Não substitui a leitura do documento nem o julgamento clínico.
+    </p>
+
+  </div>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+"use strict";
+
+/* ============================================================
+   ENGINE
+   Node schema:
+   { title, tier?: 'ask'|'watch'|'warn'|'act'|'urgent', note?, altnote?, ref?,
+     opts?: [ { t, to } ] }
+   'to' may be a plain nodeId within the same module tree, or:
+     "__restart__"        -> restart current module
+     "__module:ID__"       -> jump to module ID's start node
+   Absent/empty opts => terminal node.
+   ============================================================ */
+
+const MODULES = {};
+function registerModule(m){ MODULES[m.id] = m; }
+
+let state = { moduleId: null, path: [] }; // path: [{nodeId, label}]
+
+function currentModule(){ return MODULES[state.moduleId]; }
+function currentNodeId(){
+  const p = state.path;
+  return p.length ? p[p.length-1].nodeId : currentModule().start;
+}
+function currentNode(){
+  const mod = currentModule();
+  return mod.tree[currentNodeId()];
+}
+
+function goModule(id){
+  state.moduleId = id;
+  state.path = [];
+  render();
+  window.scrollTo({top:0, behavior:'instant' in window ? undefined : undefined});
+}
+function choose(to, label){
+  if (to === "__restart__"){ state.path = []; render(); return; }
+  if (to.indexOf("__module:") === 0){
+    const inner = to.slice(9, -2); // strip "__module:" prefix and trailing "__"
+    const parts = inner.split(':'); // "ID" or "ID:nodeId"
+    state.moduleId = parts[0];
+    state.path = parts[1] ? [{ nodeId: parts[1] }] : [];
+    render();
+    return;
+  }
+  state.path.push({ nodeId: to, label: label });
+  render();
+}
+function arrToTree(nodes){
+  const t = {};
+  nodes.forEach(n => { t[n.id] = n; });
+  return t;
+}
+function jumpTrail(idx){
+  state.path = state.path.slice(0, idx);
+  render();
+}
+function back(){
+  if (state.path.length){
+    state.path.pop();
+    render();
+  }
+}
+
+function tierLabel(tier){
+  switch(tier){
+    case 'watch': return 'Vigilância / seguimento';
+    case 'warn': return 'Atenção — seguimento intensificado';
+    case 'act': return 'Tratamento indicado';
+    case 'urgent': return 'Encaminhamento prioritário';
+    default: return 'Pergunta';
+  }
+}
+
+function el(tag, attrs, children){
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    if (k === 'class') e.className = attrs[k];
+    else if (k === 'html') e.innerHTML = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  (children||[]).forEach(c => { if (c) e.appendChild(c); });
+  return e;
+}
+function textEl(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.textContent = text;
+  return e;
+}
+
+function renderNav(){
+  const nav = document.getElementById('modnav');
+  nav.innerHTML = '';
+  const all = Object.values(MODULES);
+  const special = all.filter(m => m.group === 'Populações especiais');
+  const opiniao = all.filter(m => m.group === 'Sua opinião');
+  const other = all.filter(m => m.group !== 'Populações especiais' && m.group !== 'Sua opinião' && m.id !== 'inicial');
+
+  function block(title, hint, mods, cls){
+    const b = el('div', {class: 'aside-block' + (cls ? ' '+cls : '')});
+    b.appendChild(el('h3', null, [document.createTextNode(title)]));
+    if (hint) b.appendChild(el('p', {class:'aside-hint'}, [document.createTextNode(hint)]));
+    mods.forEach(m => {
+      const btn = el('button', { class: 'aside-btn' + (state.moduleId===m.id ? ' active':''), type:'button' },
+        [ textEl('span', null, m.label) ]);
+      btn.addEventListener('click', ()=> goModule(m.id));
+      b.appendChild(btn);
+    });
+    return b;
+  }
+
+  nav.appendChild(block('Situações específicas', 'Hipotireoidismo prévio, ATPO positivo ou pós-parto: comece por aqui.', special, 'special'));
+  nav.appendChild(block('💬 Sua opinião', 'O que faltou? O que confundiu? Leva menos de 1 minuto.', opiniao, 'feedback'));
+  nav.appendChild(block('Consulta rápida', null, other));
+}
+
+function renderIntro(){
+  const box = document.getElementById('modintro');
+  const mod = currentModule();
+  box.innerHTML = '';
+  box.appendChild(el('h1', null, [document.createTextNode(mod.label)]));
+  if (mod.desc) box.appendChild(el('p', null, [document.createTextNode(mod.desc)]));
+}
+
+function renderTrail(){
+  const trail = document.getElementById('trail');
+  trail.innerHTML = '';
+  const mod = currentModule();
+  const startBtn = el('button', {class:'crumb', type:'button'}, [document.createTextNode('Início · ' + mod.label)]);
+  startBtn.addEventListener('click', ()=> jumpTrail(0));
+  trail.appendChild(startBtn);
+  state.path.forEach((step, i) => {
+    trail.appendChild(textEl('span','sep','→'));
+    const label = step.label || '…';
+    const btn = el('button', {class:'crumb', type:'button', title:label}, [document.createTextNode(label)]);
+    btn.addEventListener('click', ()=> jumpTrail(i+1));
+    trail.appendChild(btn);
+  });
+  if (state.path.length){
+    const backBtn = el('button', {class:'back', type:'button'}, [document.createTextNode('← voltar')]);
+    backBtn.addEventListener('click', back);
+    trail.appendChild(backBtn);
+    const reset = el('button', {class:'reset', type:'button'}, [document.createTextNode('reiniciar módulo')]);
+    reset.addEventListener('click', ()=> jumpTrail(0));
+    trail.appendChild(reset);
+  }
+}
+
+function renderCard(){
+  const host = document.getElementById('cardhost');
+  host.innerHTML = '';
+  const node = currentNode();
+  const tier = node.tier || 'ask';
+  const card = el('div', {class:'card tier-'+tier});
+  card.appendChild(el('div', {class:'tierlabel '+tier}, [document.createTextNode(tierLabel(tier))]));
+  card.appendChild(el('h2', null, [document.createTextNode(node.title)]));
+  if (node.note) card.appendChild(el('p', {class:'note', html: node.note}));
+  if (node.altnote) card.appendChild(el('div', {class:'altnote', html: '<b>Alternativa: </b>' + node.altnote}));
+
+  if (node.opts && node.opts.length){
+    const wrap = el('div', {class:'opts'});
+    node.opts.forEach(o => {
+      const b = el('button', {class:'optbtn', type:'button'}, [
+        textEl('span', null, o.t),
+        textEl('span', 'arrow', o.to && o.to.indexOf('__module:')===0 ? '↷' : '→')
+      ]);
+      b.addEventListener('click', () => choose(o.to, o.t));
+      wrap.appendChild(b);
+    });
+    card.appendChild(wrap);
+  } else {
+    const term = el('div', {class:'terminal'});
+    term.appendChild(textEl('span','tag','fim deste ramo do fluxo'));
+    const btn = el('button', {type:'button'}, [document.createTextNode('Reiniciar módulo')]);
+    btn.addEventListener('click', ()=> jumpTrail(0));
+    term.appendChild(btn);
+    card.appendChild(term);
+  }
+  if (node.ref) card.appendChild(el('div',{class:'refn'}, [document.createTextNode(node.ref)]));
+  host.appendChild(card);
+}
+
+function renderStatic(){
+  document.getElementById('trail').innerHTML = '';
+  const host = document.getElementById('cardhost');
+  host.innerHTML = '';
+  host.appendChild(el('div', {class:'refpanel', html: currentModule().html}));
+}
+
+/* ---- feedback tab ---- */
+const FEEDBACK_ENDPOINT = 'https://godeplantao-feedback.cae-nmartins.workers.dev';
+let feedbackState = { rating: 0, module: '', comment: '', email: '', status: '' };
+
+function buildFeedbackText(){
+  const mod = feedbackState.module && MODULES[feedbackState.module] ? MODULES[feedbackState.module].label : 'Geral / a ferramenta como um todo';
+  const stars = feedbackState.rating ? (feedbackState.rating + '/5') : 'não informado';
+  return 'Feedback — Hipotireoidismo na gestação\n\n'
+    + 'Nota (1-5): ' + stars + '\n'
+    + 'Parte da ferramenta: ' + mod + '\n'
+    + 'Comentário: ' + (feedbackState.comment.trim() || '(vazio)') + '\n'
+    + (feedbackState.email.trim() ? ('Contato de quem enviou: ' + feedbackState.email.trim() + '\n') : '');
+}
+
+function renderFeedback(){
+  document.getElementById('trail').innerHTML = '';
+  const host = document.getElementById('cardhost');
+  host.innerHTML = '';
+
+  const card = el('div', {class:'card fbcard'});
+  card.appendChild(el('h2', null, [document.createTextNode('O que podemos melhorar?')]));
+  card.appendChild(el('p', {class:'note'}, [document.createTextNode('Leva menos de um minuto e ajuda a priorizar os próximos ajustes. Não existe um banco de dados por trás desta aba: ao enviar, seu aplicativo de e-mail abre com o feedback pronto — ou copie e mande por onde preferir.')]));
+
+  const ratingWrap = el('div', {class:'fbrating'});
+  ratingWrap.appendChild(textEl('span', 'fblabel', 'De 1 a 5, o quanto essa ferramenta ajudou agora?'));
+  const ratingBtns = el('div', {class:'fbrating-btns'});
+  for (let i = 1; i <= 5; i++){
+    const b = el('button', {class:'fbstar' + (feedbackState.rating === i ? ' active' : ''), type:'button'}, [document.createTextNode(String(i))]);
+    b.addEventListener('click', () => { feedbackState.rating = i; render(); });
+    ratingBtns.appendChild(b);
+  }
+  ratingWrap.appendChild(ratingBtns);
+  card.appendChild(ratingWrap);
+
+  const selWrap = el('div', {class:'fbfield'});
+  selWrap.appendChild(textEl('label', 'fblabel', 'Sobre qual parte é o seu feedback?'));
+  const sel = document.createElement('select');
+  sel.className = 'fbselect';
+  const optAll = document.createElement('option');
+  optAll.value = ''; optAll.textContent = 'Geral / a ferramenta como um todo';
+  sel.appendChild(optAll);
+  Object.values(MODULES).forEach(m => {
+    if (m.id === 'feedback') return;
+    const o = document.createElement('option');
+    o.value = m.id; o.textContent = m.label;
+    sel.appendChild(o);
+  });
+  sel.value = feedbackState.module;
+  sel.addEventListener('change', () => { feedbackState.module = sel.value; });
+  selWrap.appendChild(sel);
+  card.appendChild(selWrap);
+
+  const commentWrap = el('div', {class:'fbfield'});
+  commentWrap.appendChild(textEl('label', 'fblabel', 'Comentário (o que funcionou, o que faltou, o que confundiu)'));
+  const ta = document.createElement('textarea');
+  ta.className = 'fbtextarea'; ta.rows = 5; ta.value = feedbackState.comment;
+  ta.placeholder = 'Ex.: no puerpério, não ficou claro o que fazer quando...';
+  ta.addEventListener('input', () => { feedbackState.comment = ta.value; });
+  commentWrap.appendChild(ta);
+  card.appendChild(commentWrap);
+
+  const emailWrap = el('div', {class:'fbfield'});
+  emailWrap.appendChild(textEl('label', 'fblabel', 'Seu e-mail (opcional, só se quiser resposta)'));
+  const emailInput = document.createElement('input');
+  emailInput.type = 'email'; emailInput.className = 'fbinput'; emailInput.value = feedbackState.email;
+  emailInput.placeholder = 'seuemail@exemplo.com';
+  emailInput.addEventListener('input', () => { feedbackState.email = emailInput.value; });
+  emailWrap.appendChild(emailInput);
+  card.appendChild(emailWrap);
+
+  const actions = el('div', {class:'fbactions'});
+  const sending = feedbackState.status === 'sending';
+  const sendBtn = el('button', {class:'fbsend', type:'button'}, [document.createTextNode(sending ? 'Enviando…' : 'Enviar feedback')]);
+  if (sending) sendBtn.disabled = true;
+  sendBtn.addEventListener('click', () => {
+    if (feedbackState.status === 'sending') return;
+    feedbackState.status = 'sending';
+    render();
+    fetch(FEEDBACK_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tool: 'conduta-hipotireoidismo-gestacao',
+        rating: feedbackState.rating || null,
+        moduleLabel: feedbackState.module && MODULES[feedbackState.module] ? MODULES[feedbackState.module].label : '',
+        comment: feedbackState.comment,
+        email: feedbackState.email
+      })
+    })
+      .then(r => { if (!r.ok) throw new Error('bad status'); feedbackState.status = 'sent'; render(); })
+      .catch(() => { feedbackState.status = 'senderror'; render(); });
+  });
+  const copyBtn = el('button', {class:'fbcopy', type:'button'}, [document.createTextNode('Copiar resumo')]);
+  copyBtn.addEventListener('click', () => {
+    const text = buildFeedbackText();
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        () => { feedbackState.status = 'copied'; render(); },
+        () => { feedbackState.status = 'copyfail'; render(); }
+      );
+    } else {
+      feedbackState.status = 'copyfail'; render();
+    }
+  });
+  actions.appendChild(sendBtn);
+  actions.appendChild(copyBtn);
+  card.appendChild(actions);
+
+  if (feedbackState.status === 'sent'){
+    card.appendChild(el('p', {class:'fbconfirm'}, [document.createTextNode('Feedback enviado, muito obrigado! Ele já foi registrado e vai ajudar a melhorar a ferramenta.')]));
+  } else if (feedbackState.status === 'senderror'){
+    card.appendChild(el('p', {class:'fbconfirm warn'}, [document.createTextNode('Não consegui enviar agora. Tente de novo em instantes ou use "Copiar resumo" e mande por e-mail/WhatsApp.')]));
+  } else if (feedbackState.status === 'copied'){
+    card.appendChild(el('p', {class:'fbconfirm'}, [document.createTextNode('Resumo copiado! Cole onde preferir (e-mail, WhatsApp etc.).')]));
+  } else if (feedbackState.status === 'copyfail'){
+    card.appendChild(el('p', {class:'fbconfirm warn'}, [document.createTextNode('Não consegui copiar automaticamente — selecione o texto do comentário manualmente.')]));
+  }
+
+  host.appendChild(card);
+}
+
+function render(){
+  renderNav();
+  renderIntro();
+  if (currentModule().type === 'static'){ renderStatic(); }
+  else if (currentModule().type === 'feedback'){ renderFeedback(); }
+  else { renderTrail(); renderCard(); }
+}
+
+/* theme toggle: cycles auto -> light -> dark -> auto, stamping data-theme on <html> */
+
+/* ============================================================
+   Hipotireoidismo na gestação — FEBRASGO Position Statement nº 22/2026
+   (Comissão de Gestação de Alto Risco da Febrasgo × SBEM).
+   Árvores construídas a partir das Figuras 2 a 5 e dos Quadros 1 e 2.
+   ============================================================ */
+
+const FATORES_RISCO = '<b>Fatores de risco para disfunção tireoidiana (Quadro 1):</b> irradiação prévia de cabeça/pescoço; cirurgia tireoidiana ou radioiodoterapia prévias; autoimunidade tireoidiana já conhecida; história de hipo ou hipertireoidismo, incluindo tireoidite pós-parto; uso de medicamentos que podem causar hipotireoidismo ou contraste iodado recente; sinais ou sintomas de disfunção tireoidiana ou bócio; infertilidade ou 2 ou mais abortos; diabetes tipo 1 ou outra doença autoimune; síndrome de Down ou de Turner; história familiar de doença tireoidiana autoimune ou disfunção tireoidiana.';
+const FATORES_DESCOMP = '<b>Fatores de maior risco para descompensação:</b> irradiação prévia de cabeça e pescoço; cirurgia tireoidiana e/ou radioiodoterapia prévias; ATPO positivo identificado antes da gestação; história prévia de hipo ou hipertireoidismo; uso de medicações que podem causar hipotireoidismo ou contraste iodado recente.';
+const ALVO = 'Meta: TSH entre <b>0,5 e &lt; 2,5 mUI/L</b> (metade inferior da referência do trimestre). Dosar TSH <b>a cada 4 semanas</b> durante o ajuste de dose.';
+const TOMADA = 'LT4 em jejum, 30 a 60 minutos antes do café da manhã ou ao deitar (3 horas ou mais após a última refeição), separada de sulfato ferroso, carbonato de cálcio, hidróxido de alumínio e sucralfato.';
+
+registerModule({
+  id:'inicial', group:'Avaliação diagnóstica', label:'Rastreio e diagnóstico — comece aqui',
+  desc:'Da decisão de pedir o TSH ao diagnóstico de hipotireoidismo clínico ou subclínico e à dose inicial de levotiroxina (Figuras 2 e 3).',
+  start:'h0',
+  tree:{
+    h0:{ title:'A gestante já tinha diagnóstico de hipotireoidismo antes da gestação?', opts:[
+      {t:'Não — avaliar a função tireoidiana nesta gestação', to:'h_cond'},
+      {t:'Sim — hipotireoidismo prévio, em tratamento ou não', to:'__module:previo__'}
+    ]},
+
+    /* ---- Figura 2: estratégia de rastreamento ---- */
+    h_cond:{ title:'O serviço tem condições técnicas e financeiras plenas para dosar o TSH de todas as gestantes?',
+      note:'A avaliação deve ser feita o mais precocemente possível, idealmente no início do 1º trimestre.', ref:'Figura 2', opts:[
+        {t:'Sim — condições plenas', to:'h_universal'},
+        {t:'Não — condições técnicas e/ou financeiras limitadas', to:'h_fr'}
+      ] },
+    h_universal:{ title:'Rastreamento universal: dosar o TSH de todas as gestantes, idealmente no início do 1º trimestre.', tier:'watch',
+      note:'Quase metade das disfunções deixa de ser diagnosticada quando só as gestantes de risco são investigadas.', ref:'Figura 2; Recomendações', opts:[
+        {t:'Já tenho o resultado do TSH', to:'h_tsh'}
+      ] },
+    h_fr:{ title:'A gestante tem algum fator de risco para disfunção tireoidiana?', note:FATORES_RISCO + ' A residência em área com deficiência de iodo não entra na lista brasileira.', ref:'Quadro 1', opts:[
+      {t:'Sim — tem pelo menos um fator de risco', to:'h_fr_sim'},
+      {t:'Não — nenhum fator de risco', to:'h_fr_nao'}
+    ]},
+    h_fr_sim:{ title:'Dosar o TSH na primeira consulta de pré-natal.', tier:'watch',
+      note:'Em cenários de maior limitação de recursos, priorize as gestantes com fatores de maior risco para descompensação. ' + FATORES_DESCOMP, ref:'Figura 2; Quadro 1', opts:[
+        {t:'Já tenho o resultado do TSH', to:'h_tsh'}
+      ] },
+    h_fr_nao:{ title:'Com condições limitadas e sem fator de risco, a dosagem de TSH não está indicada por este critério.', tier:'watch',
+      note:'Reavalie se surgirem sinais ou sintomas de disfunção tireoidiana ou bócio. Onde houver condições plenas, o rastreamento é universal.', ref:'Figura 2' },
+
+    /* ---- Figura 3: estratégia diagnóstica pelo TSH ---- */
+    h_tsh:{ title:'Qual o valor do TSH?',
+      note:'Use, de preferência, a referência específica do trimestre para gestantes da sua população. Sem referência local, considere normal o <b>TSH ≤ 4,0 mUI/L no 1º trimestre</b>. Não é preciso repetir o TSH antes de decidir a conduta (o reteste sistemático não é recomendado no Brasil).', ref:'Figura 3; Quadro 2', opts:[
+        {t:'TSH ≤ 4,0 mUI/L', to:'h_eu'},
+        {t:'TSH > 4,0 e ≤ 10,0 mUI/L', to:'h_t4l'},
+        {t:'TSH > 10,0 mUI/L', to:'h_hc10'}
+      ] },
+    h_eu:{ title:'Eutireoidismo: manter o pré-natal de risco habitual.', tier:'watch',
+      note:'Não é necessário dosar T4 livre nem ATPO, e não se recomenda repetir o TSH ao longo da gestação. <b>Exceção:</b> com autoimunidade tireoidiana conhecida antes da gestação, pode-se considerar nova dosagem de TSH ainda no 1º trimestre.', ref:'Figura 3; Quadro 2', opts:[
+        {t:'Gestante eutireoidea com ATPO positivo — o que fazer?', to:'__module:atpo__'}
+      ] },
+    h_hc10:{ title:'Hipotireoidismo clínico: iniciar levotiroxina 2 mcg/kg/dia imediatamente, em qualquer trimestre.', tier:'act',
+      note:'Não é necessário dosar T4 livre nem ATPO para decidir. Comece com a dose plena, sem escalonamento (atenção a doses maiores na obesidade). Repetir o TSH em 4 semanas até atingir o alvo. Acompanhar no pré-natal de alto risco, de preferência com o endocrinologista.', ref:'Figura 3; Quadro 2', opts:[
+        {t:'Prescrição, meta e ajuste da levotiroxina', to:'__module:lt4__'}
+      ] },
+    h_t4l:{ title:'Dosar T4 livre. Qual o resultado?',
+      note:'O ATPO não precisa ser dosado: o resultado não muda a conduta.', ref:'Figura 3; Quadro 2', opts:[
+        {t:'T4 livre abaixo do limite inferior da referência', to:'h_hc_t4l'},
+        {t:'T4 livre dentro dos valores de referência', to:'h_hsc_tri'},
+        {t:'T4 livre não disponível em tempo hábil', to:'h_t4l_indisp'}
+      ] },
+    h_hc_t4l:{ title:'Hipotireoidismo clínico: iniciar levotiroxina 2 mcg/kg/dia imediatamente.', tier:'act',
+      note:'Dose plena, sem escalonamento. Repetir o TSH em 4 semanas até atingir o alvo. Acompanhar no pré-natal de alto risco, de preferência com o endocrinologista.', ref:'Figura 3; Quadro 2', opts:[
+        {t:'Prescrição, meta e ajuste da levotiroxina', to:'__module:lt4__'}
+      ] },
+    h_t4l_indisp:{ title:'Sem acesso imediato ao T4 livre, o grupo sugere iniciar a levotiroxina de imediato.', tier:'act',
+      note:'O T4 livre é o que separa o hipotireoidismo clínico (2 mcg/kg/dia) do subclínico (1 mcg/kg/dia). Quando o resultado sair, ajuste a dose e siga o ramo correspondente.', ref:'Como avaliar laboratorialmente o hipotireoidismo?', opts:[
+        {t:'Saiu o T4 livre — reclassificar', to:'h_t4l'}
+      ] },
+    h_hsc_tri:{ title:'Hipotireoidismo subclínico. Em que trimestre foi feito o diagnóstico?',
+      note:'A decisão de tratar o subclínico independe do ATPO.', ref:'Figura 3; Recomendações', opts:[
+        {t:'1º trimestre', to:'h_hsc_1t'},
+        {t:'2º ou 3º trimestre', to:'h_hsc_23t'}
+      ] },
+    h_hsc_1t:{ title:'Iniciar levotiroxina 1 mcg/kg/dia e manter até o fim da gestação.', tier:'act',
+      note:'O 1º trimestre é a janela de oportunidade terapêutica: até 18–20 semanas o feto depende só dos hormônios tireoidianos maternos. Dose plena, sem escalonamento; repetir o TSH em 4 semanas até o alvo.', ref:'Figura 3; Recomendações', opts:[
+        {t:'Onde fazer o pré-natal?', to:'h_hsc_pn'},
+        {t:'Prescrição, meta e ajuste da levotiroxina', to:'__module:lt4__'}
+      ] },
+    h_hsc_23t:{ title:'Não iniciar levotiroxina: no 2º e no 3º trimestre, tratar só se o TSH passar de 10 mUI/L.', tier:'warn',
+      note:'Pode-se repetir o TSH em 4 a 6 semanas para identificar progressão que justifique o tratamento.', ref:'Figura 3; Recomendações', opts:[
+        {t:'TSH repetido > 10 mUI/L', to:'h_hc10'},
+        {t:'TSH repetido ≤ 10 mUI/L — manter sem tratamento', to:'h_hsc_pn'}
+      ] },
+    h_hsc_pn:{ title:'O hipotireoidismo subclínico vem com algum fator de maior risco para descompensação?', note:FATORES_DESCOMP, opts:[
+      {t:'Sim', to:'h_pn_alto'},
+      {t:'Não', to:'h_pn_hab'}
+    ]},
+    h_pn_alto:{ title:'Acompanhar no pré-natal de alto risco, de preferência em conjunto com o endocrinologista.', tier:'warn',
+      note:'Cuidado compartilhado entre obstetra e endocrinologista, com dosagens laboratoriais seriadas.', ref:'Em qual tipo de pré-natal?' },
+    h_pn_hab:{ title:'Pode permanecer no pré-natal de risco habitual.', tier:'watch',
+      note:'Se estiver em uso de levotiroxina, mantenha o TSH a cada 4 semanas até atingir o alvo.', ref:'Em qual tipo de pré-natal?' }
+  }
+});
+
+registerModule({
+  id:'previo', group:'Populações especiais', label:'Hipotireoidismo prévio à gestação',
+  desc:'Mulher que já tinha hipotireoidismo: otimizar antes de engravidar e aumentar a dose logo que a gestação for confirmada (Figura 4).',
+  start:'p0',
+  tree:{
+    p0:{ title:'Em que momento está a paciente?', opts:[
+      {t:'Planejando engravidar (pré-concepção)', to:'p_pre'},
+      {t:'Gestação recém-confirmada, em uso de levotiroxina', to:'p_aumentar'},
+      {t:'Gestação em curso, com resultado de TSH de controle', to:'p_tsh'},
+      {t:'Diagnóstico prévio, mas sem tratamento', to:'p_semtto'}
+    ]},
+    p_pre:{ title:'Otimizar a dose de levotiroxina antes da concepção, com alvo de TSH entre 0,5 e < 2,5 mUI/L.', tier:'watch',
+      note:'Quanto mais baixo o TSH pré-concepcional, menor tende a ser a elevação no 1º trimestre.', ref:'Figura 4', opts:[
+        {t:'Engravidou — o que fazer com a dose?', to:'p_aumentar'}
+      ] },
+    p_aumentar:{ title:'Aumentar imediatamente cerca de 30% da dose semanal: dobrar a dose habitual em 2 dias da semana e manter a dose usual nos demais.', tier:'act',
+      note:'A necessidade de levotiroxina aumenta já na 4ª–6ª semana e se estabiliza por volta de 16–20 semanas. Mulheres sem tecido tireoidiano funcional (tireoidectomia total ou radioablação) costumam precisar de incrementos maiores. ' + ALVO + ' Acompanhar no pré-natal de alto risco, de preferência com o endocrinologista.', ref:'Figura 4; Recomendações', opts:[
+        {t:'Já tenho o TSH de controle (4 semanas)', to:'p_tsh'}
+      ] },
+    p_tsh:{ title:'Qual o TSH de controle?', note:'Não é preciso dosar T4 livre nem ATPO: o resultado não muda a conduta.', ref:'Quadro 2', opts:[
+      {t:'TSH ≤ 2,5 mUI/L', to:'p_ok'},
+      {t:'TSH > 2,5 mUI/L', to:'p_ajustar'}
+    ]},
+    p_ok:{ title:'Hipotireoidismo adequadamente tratado: manter a dose.', tier:'watch',
+      note:'Mantenha o TSH na faixa de 0,5 a < 2,5 mUI/L, com controles periódicos. Não há indicação de antecipar o parto antes de 40 semanas por hipotireoidismo.', ref:'Quadro 2', opts:[
+        {t:'Planejar o puerpério', to:'__module:puerperio__'}
+      ] },
+    p_ajustar:{ title:'Hipotireoidismo não adequadamente tratado: aumentar a dose e repetir o TSH em 4 semanas.', tier:'warn',
+      note:'Antes de aumentar, confira a tomada (jejum, intervalo de outros medicamentos e suplementos, troca de marca). ' + TOMADA, ref:'Quadro 2; Figura 4', opts:[
+        {t:'Novo TSH de controle', to:'p_tsh'}
+      ] },
+    p_semtto:{ title:'Dosar o TSH e conduzir pelo valor encontrado, como no diagnóstico na gestação.', tier:'warn',
+      note:'Mulheres com doença tireoidiana conhecida devem ter o TSH avaliado, de preferência antes da concepção.', ref:'Cenários comuns na prática clínica', opts:[
+        {t:'Ir para a interpretação do TSH', to:'__module:inicial:h_tsh__'}
+      ] }
+  }
+});
+
+registerModule({
+  id:'atpo', group:'Populações especiais', label:'Eutireoidea com ATPO positivo',
+  desc:'Autoimunidade tireoidiana com TSH normal: o anticorpo marca risco, mas não indica levotiroxina.',
+  start:'a0',
+  tree:{
+    a0:{ title:'Não prescrever levotiroxina de rotina para gestante eutireoidea com ATPO positivo.', tier:'watch',
+      note:'O tratamento não melhora os desfechos obstétricos. A positividade do ATPO sinaliza maior risco de disfunção durante a gestação e de tireoidite pós-parto. A FPS 2022 sugeria considerar LT4 50 mcg/dia com TSH entre 2,5 e 4,0; essa conduta foi abandonada.', ref:'Recomendações; Tabela 1', opts:[
+        {t:'A autoimunidade já era conhecida antes da gestação', to:'a_conhecida'},
+        {t:'Puerpério', to:'a_puerp'}
+      ] },
+    a_conhecida:{ title:'Pode-se considerar repetir o TSH ainda no 1º trimestre.', tier:'watch',
+      note:'Há maior risco de descompensação no ciclo gravídico-puerperal. ATPO positivo identificado antes da gestação também é fator de maior risco para descompensação.', ref:'Figura 2; Quadro 2', opts:[
+        {t:'TSH repetido — interpretar', to:'__module:inicial:h_tsh__'}
+      ] },
+    a_puerp:{ title:'Manter acompanhamento clínico e laboratorial no puerpério, pelo maior risco de tireoidite pós-parto.', tier:'watch', ref:'Figura 5' }
+  }
+});
+
+registerModule({
+  id:'puerperio', group:'Populações especiais', label:'Puerpério',
+  desc:'Reavaliação e ajuste da levotiroxina após o parto (Figura 5).',
+  start:'u0',
+  tree:{
+    u0:{ title:'Quando a levotiroxina começou?', opts:[
+      {t:'Antes da gestação (hipotireoidismo prévio)', to:'u_previo'},
+      {t:'Durante a gestação', to:'u_gest'}
+    ]},
+    u_previo:{ title:'Voltar à dose usada antes da gestação e repetir o TSH em 6 semanas.', tier:'watch',
+      note:'Algumas mulheres com tireoidite de Hashimoto continuam precisando de dose maior no puerpério, se houver exacerbação autoimune pós-parto. A levotiroxina é segura na amamentação.', ref:'Figura 5', opts:[
+        {t:'Tem ATPO positivo', to:'__module:atpo:a_puerp__'}
+      ] },
+    u_gest:{ title:'Qual a dose em uso no fim da gestação?', ref:'Figura 5', opts:[
+      {t:'≤ 50 mcg/dia', to:'u_suspender'},
+      {t:'> 50 mcg/dia', to:'u_reduzir'}
+    ]},
+    u_suspender:{ title:'Considerar suspender a levotiroxina e repetir o TSH em 6 semanas.', tier:'watch',
+      note:'A decisão deve considerar o diagnóstico inicial, a dose do fim da gestação e o ATPO.', ref:'Figura 5', opts:[
+        {t:'Tem ATPO positivo', to:'__module:atpo:a_puerp__'}
+      ] },
+    u_reduzir:{ title:'Reduzir a dose em 25% a 50% e repetir o TSH em 6 semanas.', tier:'watch',
+      note:'A decisão deve considerar o diagnóstico inicial, a dose do fim da gestação e o ATPO.', ref:'Figura 5', opts:[
+        {t:'Tem ATPO positivo', to:'__module:atpo:a_puerp__'}
+      ] }
+  }
+});
+
+registerModule({
+  id:'lt4', group:'Consulta rápida', type:'static',
+  label:'Levotiroxina: dose, meta e prescrição',
+  desc:'Como iniciar, acompanhar e orientar a levotiroxina na gestação (Figuras 3 e 4).',
+  html: `
+    <div class="refcard">
+      <h3>Dose inicial — dose plena, sem escalonamento</h3>
+      <ul>
+        <li><b>TSH &gt; 10 mUI/L:</b> 2 mcg/kg/dia, em qualquer trimestre.</li>
+        <li><b>TSH &gt; 4,0 e ≤ 10,0 mUI/L com T4 livre baixo:</b> 2 mcg/kg/dia.</li>
+        <li><b>TSH &gt; 4,0 e ≤ 10,0 mUI/L com T4 livre normal:</b> 1 mcg/kg/dia, iniciado só no 1º trimestre e mantido até o fim da gestação.</li>
+        <li>Atenção às doses maiores na obesidade, com monitoramento seriado.</li>
+      </ul>
+    </div>
+    <div class="refcard">
+      <h3>Meta e controle</h3>
+      <ul>
+        <li>TSH entre <b>0,5 e &lt; 2,5 mUI/L</b>, ou na metade inferior da referência do trimestre.</li>
+        <li>TSH <b>a cada 4 semanas</b> durante o ajuste de dose.</li>
+        <li>Hipotireoidismo prévio: aumentar cerca de <b>30%</b> da dose semanal assim que a gestação for confirmada (dobrar a dose em 2 dias da semana).</li>
+      </ul>
+    </div>
+    <div class="refcard">
+      <h3>Orientações de prescrição</h3>
+      <ul>
+        <li>Tomar em jejum, 30 a 60 minutos antes do café da manhã, ou ao deitar (3 horas ou mais após a última refeição).</li>
+        <li>Separar de sulfato ferroso, carbonato de cálcio, hidróxido de alumínio e sucralfato.</li>
+        <li>Evitar trocar a marca comercial, porque a dose absorvida pode variar.</li>
+        <li>Evitar preparações com T3: o T4 materno é o que importa para o sistema nervoso fetal.</li>
+        <li>Não há indicação de antecipar o parto antes de 40 semanas por hipotireoidismo.</li>
+      </ul>
+    </div>
+  `
+});
+
+registerModule({
+  id:'referencia', group:'Consulta rápida', type:'static',
+  label:'O que mudou e fatores de risco',
+  desc:'Comparação com a FPS 2022 e a diretriz da ATA 2026, e as listas de fatores de risco usadas nos fluxos.',
+  html: `
+    <div class="refcard">
+      <h3>O que mudou em relação à FPS 2022</h3>
+      <div style="overflow-x:auto">
+      <table class="rtbl">
+        <thead><tr><th>Tópico</th><th>FPS 2022</th><th>FPS 2026 (Febrasgo × SBEM)</th></tr></thead>
+        <tbody>
+          <tr><th>Rastreio</th><td>Universal com condições plenas; por fatores de risco com condições parciais</td><td>Mantido</td></tr>
+          <tr><th>Fatores de risco</th><td>Lista da ATA 2017 (incluía idade &gt; 30 anos, IMC ≥ 40, ≥ 2 partos)</td><td>Lista da ATA 2026: entram síndrome de Down, de Turner e ≥ 2 abortos; sai deficiência de iodo</td></tr>
+          <tr><th>Eutireoidea com ATPO+ (TSH 2,5–4,0)</th><td>Considerar LT4 50 mcg/dia</td><td><b>Não tratar</b></td></tr>
+          <tr><th>Hipotireoidismo prévio</th><td>Aumentar 30% ao confirmar a gestação</td><td>Mantido</td></tr>
+          <tr><th>Doses</th><td>Clínico 2 mcg/kg; subclínico 1 mcg/kg; meta 0,5 a &lt; 2,5</td><td>Mantidas; o subclínico <b>só é tratado se diagnosticado no 1º trimestre</b>; no 2º e 3º, só com TSH ≥ 10</td></tr>
+          <tr><th>Reteste antes de tratar</th><td>Não mencionado</td><td>Não recomendado de rotina no Brasil (a ATA 2026 sugere reteste em 1–3 semanas)</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div class="refcard">
+      <h3>Fatores de risco para disfunção tireoidiana (Quadro 1)</h3>
+      <ul>
+        <li>Irradiação de cabeça e pescoço</li>
+        <li>Cirurgia tireoidiana ou radioiodoterapia prévias</li>
+        <li>Autoimunidade tireoidiana previamente conhecida</li>
+        <li>História de hipo ou hipertireoidismo, incluindo tireoidite pós-parto</li>
+        <li>Medicamentos que podem causar hipotireoidismo ou contraste iodado recente</li>
+        <li>Sinais ou sintomas de disfunção tireoidiana ou bócio</li>
+        <li>Infertilidade ou 2 ou mais abortos</li>
+        <li>Diabetes tipo 1 ou outra doença autoimune</li>
+        <li>Síndrome de Down ou síndrome de Turner</li>
+        <li>História familiar de doença tireoidiana autoimune ou disfunção tireoidiana</li>
+      </ul>
+    </div>
+    <div class="refcard">
+      <h3>Fatores de maior risco para descompensação</h3>
+      <p>Definem o pré-natal de alto risco no hipotireoidismo subclínico e a prioridade de rastreio quando os recursos são muito limitados.</p>
+      <ul>
+        <li>Irradiação prévia de cabeça e pescoço</li>
+        <li>Cirurgia tireoidiana e/ou radioiodoterapia prévias</li>
+        <li>ATPO positivo identificado antes da gestação</li>
+        <li>História prévia de hipo ou hipertireoidismo</li>
+        <li>Medicações que podem causar hipotireoidismo ou contraste iodado recente</li>
+      </ul>
+    </div>
+    <div class="refcard">
+      <h3>Sobre esta ferramenta</h3>
+      <p>Construída a partir do FEBRASGO Position Statement nº 22/2026, "Rastreio, manejo e diagnóstico do hipotireoidismo na gestação" (Comissão Nacional Especializada em Gestação de Alto Risco da Febrasgo e SBEM), que atualiza o posicionamento de 2022 com base na diretriz da American Thyroid Association de 2026. Não substitui a leitura do documento nem o julgamento clínico.</p>
+    </div>
+  `
+});
+
+/* ============================================================
+   MODULE: feedback (aba de opinião do usuário — sem backend;
+   monta um e-mail pronto ou copia um resumo para a área de
+   transferência)
+   ============================================================ */
+registerModule({
+  id:'feedback', group:'Sua opinião', type:'feedback',
+  label:'Deixar feedback',
+  desc:'Ajude a melhorar esta ferramenta: avalie, diga o que faltou ou o que confundiu.'
+});
+
+/* boot */
+goModule('inicial');
+
+</script>
+<nav class="mobile-tabbar">
+  <a href="/" class="tab-item">
+    <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+    <span class="tab-label">Artigos</span>
+  </a>
+  <a href="/newsletters.html" class="tab-item">
+    <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></span>
+    <span class="tab-label">Newsletter</span>
+  </a>
+  <a href="/ferramentas/" class="tab-item active">
+    <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+    <span class="tab-label">Ferramentas</span>
+  </a>
+</nav>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+}
+</script>
+</body>
+</html>
