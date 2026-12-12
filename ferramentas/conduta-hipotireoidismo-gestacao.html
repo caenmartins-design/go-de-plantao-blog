@@ -294,6 +294,17 @@
       <aside class="tool-aside" id="modnav" aria-label="Situações e consulta rápida"></aside>
     </div>
 
+    <div class="article-reference">
+      <div class="ref-inner">
+        <span class="ref-icon">📄</span>
+        <div class="ref-info">
+          <p class="ref-label">Documento original</p>
+          <p class="ref-title">FEBRASGO Position Statement nº 22/2026 — Rastreio, manejo e diagnóstico do hipotireoidismo na gestação (Febrasgo × SBEM)</p>
+        </div>
+        <a class="ref-btn" href="../assets/references/fps-22-2026-hipotireoidismo-gestacao.pdf" target="_blank" rel="noopener">⬇ Baixar PDF</a>
+      </div>
+    </div>
+
     <p class="tool-colophon">
       Ferramenta de apoio à decisão construída a partir do FEBRASGO Position Statement nº 22/2026, "Rastreio, manejo e diagnóstico do hipotireoidismo na gestação", referendado pela Comissão Nacional Especializada em Gestação de Alto Risco da Febrasgo e pela Sociedade Brasileira de Endocrinologia e Metabologia. Não substitui a leitura do documento nem o julgamento clínico.
     </p>
@@ -641,7 +652,7 @@ const TOMADA = 'LT4 em jejum, 30 a 60 minutos antes do café da manhã ou ao dei
 
 registerModule({
   id:'inicial', group:'Avaliação diagnóstica', label:'Rastreio e diagnóstico — comece aqui',
-  desc:'Da decisão de pedir o TSH ao diagnóstico de hipotireoidismo clínico ou subclínico e à dose inicial de levotiroxina (Figuras 2 e 3).',
+  desc:'Da decisão de pedir o TSH ao diagnóstico de hipotireoidismo clínico ou subclínico e à dose inicial de levotiroxina.',
   start:'h0',
   tree:{
     h0:{ title:'A gestante já tinha diagnóstico de hipotireoidismo antes da gestação?', opts:[
@@ -727,7 +738,7 @@ registerModule({
 
 registerModule({
   id:'previo', group:'Populações especiais', label:'Hipotireoidismo prévio à gestação',
-  desc:'Mulher que já tinha hipotireoidismo: otimizar antes de engravidar e aumentar a dose logo que a gestação for confirmada (Figura 4).',
+  desc:'Mulher que já tinha hipotireoidismo: otimizar antes de engravidar e aumentar a dose logo que a gestação for confirmada.',
   start:'p0',
   tree:{
     p0:{ title:'Em que momento está a paciente?', opts:[
@@ -783,7 +794,7 @@ registerModule({
 
 registerModule({
   id:'puerperio', group:'Populações especiais', label:'Puerpério',
-  desc:'Reavaliação e ajuste da levotiroxina após o parto (Figura 5).',
+  desc:'Reavaliação e ajuste da levotiroxina após o parto.',
   start:'u0',
   tree:{
     u0:{ title:'Quando a levotiroxina começou?', opts:[
@@ -812,7 +823,7 @@ registerModule({
 registerModule({
   id:'lt4', group:'Consulta rápida', type:'static',
   label:'Levotiroxina: dose, meta e prescrição',
-  desc:'Como iniciar, acompanhar e orientar a levotiroxina na gestação (Figuras 3 e 4).',
+  desc:'Como iniciar, acompanhar e orientar a levotiroxina na gestação.',
   html: `
     <div class="refcard">
       <h3>Dose inicial — dose plena, sem escalonamento</h3>
