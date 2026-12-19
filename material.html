@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VEG94VC9YR');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O que mudou na GO em 2026 · Go de Plantão</title>
+  <meta name="description" content="As 11 atualizações de GO em 2026, cada uma com a fonte, de presente para quem se cadastra na newsletter do GO de Plantão." />
+  <meta property="og:title" content="O que mudou na GO em 2026" />
+  <meta property="og:description" content="As 11 atualizações do ano, cada uma com a fonte, de presente para quem se cadastra na newsletter do GO de Plantão." />
+  <meta property="og:image" content="https://godeplantao.com.br/assets/material-2026-capa.png" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+  <style>
+    .mat { display:grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center;
+           max-width: 1080px; margin: 0 auto; padding: 18px var(--gut-r) 64px var(--gut); position: relative; z-index: 1; color: var(--branco); }
+    .mat-pill { display:inline-block; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #cfd3e3;
+                border: 1px solid var(--ink-line); border-radius: 999px; padding: 5px 14px; }
+    .mat h1 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 7vw, 76px); line-height: 1.02; margin: 16px 0 14px; }
+    .mat h1 .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .mat .sub { font-size: 19px; color: rgba(255,255,255,.8); max-width: 46ch; }
+    .mat-form { margin-top: 26px; background: rgba(255,255,255,.06); border: 1px solid var(--ink-line); border-radius: 18px; padding: 20px; max-width: 460px; }
+    .mat-form label { display:block; font-size: 14px; color: rgba(255,255,255,.75); margin: 0 0 6px; }
+    .mat-form input { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px;
+                      border: 1px solid rgba(255,255,255,.2); background: #fff; color: var(--tinta); margin-bottom: 12px; }
+    .mat-form button { width: 100%; font-family: var(--f-display); font-size: 21px; letter-spacing: .5px; text-transform: uppercase;
+                       color: #fff; background: var(--magenta); border: 0; border-radius: 999px; padding: 14px 18px; cursor: pointer; }
+    .mat-form button:hover { background: var(--magenta-dark); }
+    .mat-form .miuda { font-size: 13.5px; color: rgba(255,255,255,.62); margin-top: 10px; text-align: center; }
+    .mat-ok { display:none; font-size: 17px; line-height: 1.5; }
+    .mat-capa img { width: 100%; max-width: 420px; display: block; margin: 0 auto; border-radius: 10px;
+                    box-shadow: 0 18px 50px rgba(0,0,0,.45); transform: rotate(2deg); }
+    .mat-lista { max-width: 1080px; margin: 0 auto; padding: 48px var(--gut-r) 24px var(--gut); }
+    .mat-lista h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 34px; }
+    .mat-lista h2::before { content:""; display:block; width:44px; height:4px; border-radius:4px; background: var(--grad); margin-bottom: 12px; }
+    .mat-lista ol { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+    .mat-lista li { display:flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #e3e1dc; font-size: 17px; }
+    .mat-lista li span { font-family: var(--f-display); color: var(--magenta); font-size: 20px; min-width: 30px; }
+    .mat-depois { max-width: 1080px; margin: 0 auto; padding: 18px var(--gut-r) 56px var(--gut); }
+    .mat-depois .caixa { background: var(--branco); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 24px 26px; font-size: 18px; }
+    .mat-depois .assin { margin-top: 18px; font-size: 16px; color: var(--tinta-2); }
+    @media (max-width: 820px) {
+      .mat { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+      .mat .sub, .mat-form { margin-left: auto; margin-right: auto; }
+      .mat-capa { order: -1; }
+      .mat-capa img { max-width: 260px; }
+      .mat-lista ol { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gp-capa">
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão — início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/#artigos">Artigos</a><a href="/ferramentas/">Ferramentas</a><a class="ativo" href="/newsletters.html">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="mat">
+    <div>
+      <span class="mat-pill">Retrospectiva 2026 · grátis</span>
+      <h1>O que mudou <span class="g">na GO em 2026</span></h1>
+      <p class="sub">As 11 atualizações do ano, cada uma com a fonte, de presente para quem se cadastra na newsletter do GO de Plantão.</p>
+
+      <!-- Formulário: envia para o Kit. Formulário 10357141 no Kit. -->
+      <form class="mat-form" id="matForm" action="https://app.kit.com/forms/10357141/subscriptions" method="post">
+        <div id="matCampos">
+          <label for="nome">Seu primeiro nome</label>
+          <input id="nome" name="fields[first_name]" type="text" autocomplete="given-name" required>
+          <label for="email">Seu melhor e-mail</label>
+          <input id="email" name="email_address" type="email" autocomplete="email" required>
+          <button type="submit">Quero receber o material</button>
+          <p class="miuda">Grátis. Um e-mail por semana. Para sair, é só clicar no link no fim de qualquer e-mail.</p>
+        </div>
+        <p class="mat-ok" id="matOk">Pronto! Confira seu e-mail: o material "O que mudou na GO em 2026" está chegando. Se não aparecer em alguns minutos, olhe a caixa de promoções ou de spam.</p>
+      </form>
+    </div>
+    <div class="mat-capa"><img src="/assets/material-2026-capa.png" alt="Capa do material O que mudou na GO em 2026" width="420"></div>
+  </section>
+  </div>
+
+  <section class="mat-lista">
+    <h2>O que tem dentro</h2>
+    <ol>
+      <li><span>01</span>Implanon por 5 anos: o que a Anvisa aprovou.</li>
+      <li><span>02</span>Rastreamento do colo: a diretriz definitiva do Ministério da Saúde.</li>
+      <li><span>03</span>Vacina HPV: a mudança mais recente.</li>
+      <li><span>04</span>Nova Caderneta da Gestante 2026.</li>
+      <li><span>05</span>Fezolinetante aprovado pela Anvisa.</li>
+      <li><span>06</span>Menopausa: o novo manual do Ministério da Saúde.</li>
+      <li><span>07</span>Licença-paternidade: o que muda.</li>
+      <li><span>08</span>SOP: o novo nome.</li>
+      <li><span>09</span>Terapia hormonal: o novo consenso de elegibilidade.</li>
+      <li><span>10</span>Tireoide e gravidez: a nova diretriz.</li>
+      <li><span>11</span>Cálcio: a nova recomendação da Febrasgo e da RBEHG.</li>
+    </ol>
+  </section>
+
+  <section class="mat-depois">
+    <div class="caixa">
+      <b>Depois do presente:</b> toda semana, o que mudou em GO chega no seu e-mail: diretrizes e estudos resumidos, com a fonte, para você chegar ao plantão atualizado.
+      <div class="assin">Prof. Carlos Martins · CRM-SP 175773 · GO de Plantão</div>
+    </div>
+  </section>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  var f = document.getElementById('matForm');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Enviando...';
+    fetch(f.action, { method: 'POST', body: new FormData(f), mode: 'no-cors' })
+      .then(function(){ ok(); })
+      .catch(function(){ f.submit(); });
+    function ok(){
+      document.getElementById('matCampos').style.display = 'none';
+      document.getElementById('matOk').style.display = 'block';
+      try { gtag('event', 'generate_lead', { form: 'material-2026' }); } catch(_){}
+    }
+  });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+}
+</script>
+</body>
+</html>
