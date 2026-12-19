@@ -1,25 +1,32 @@
 #!/bin/bash
 # Automação semanal da newsletter GO de Plantão, rodando localmente via Claude Code.
 #
-# Substitui o antigo workflow do GitHub Actions e a rotina em nuvem (ambos
-# desativados em 2026-08-17): o GH Actions dependia de uma ANTHROPIC_API_KEY
-# quebrada, e o ambiente da rotina em nuvem bloqueia acesso a PubMed/CrossRef/
-# Google News por política de rede. Rodando aqui, localmente, a curadoria é
-# feita pelo próprio Claude Code (sem chave de API externa) e o acesso de rede
-# é o mesmo desta máquina, sem bloqueios.
-#
-# Disparado pelo launchd (br.com.godeplantao.newsletter.plist), toda segunda-feira.
+# Disparada pelo launchd (~/Library/LaunchAgents/br.com.godeplantao.newsletter.plist),
+# toda segunda-feira às 08:00. Se o Mac estiver dormindo, roda quando ele acordar.
+# Gera a edição e envia para os inscritos pelo Kit (newsletter/entrega/kit_sender.py).
+# Desde 2026-12-19 não publica mais no site.
 # Para testar manualmente: bash /Users/cae/go-de-plantao-blog/newsletter/automacao_local/rodar.sh
 
 set -euo pipefail
 
 REPO_DIR="/Users/cae/go-de-plantao-blog"
 PROMPT_FILE="$REPO_DIR/newsletter/automacao_local/prompt.txt"
-CLAUDE_BIN="/Users/cae/.antigravity-ide/extensions/anthropic.claude-code-2.1.231-darwin-arm64/resources/native-binary/claude"
+# Endereço fixo do Claude Code (não muda quando a extensão do editor é atualizada).
+CLAUDE_BIN="/Users/cae/.local/bin/claude"
 
 cd "$REPO_DIR"
 
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') — iniciando automação local da newsletter ==="
+
+# Espera a internet (até 10 minutos): logo depois de acordar, o Mac às vezes ainda não tem rede.
+for i in $(seq 1 60); do
+  if curl -s -o /dev/null --max-time 5 https://pubmed.ncbi.nlm.nih.gov/; then
+    echo "Internet ok."
+    break
+  fi
+  echo "Sem internet ainda (tentativa $i), esperando 10 s..."
+  sleep 10
+done
 
 "$CLAUDE_BIN" \
   -p "$(cat "$PROMPT_FILE")" \

@@ -234,7 +234,7 @@ footer.rodape b{color:var(--branco)}
         <a href="#artigos">Artigos</a>
         <a href="#instagram">Instagram</a>
         <a href="/ferramentas/">Ferramentas</a>
-        <a href="/newsletters.html">Newsletter</a>
+        <a href="/material">Newsletter</a>
         <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
       </nav>
 
@@ -259,10 +259,10 @@ footer.rodape b{color:var(--branco)}
           <div><div class="tipo">Ferramenta · Gestação</div><div class="tit">Hipotireoidismo na gestação: do TSH ao puerpério, pelo novo posicionamento da Febrasgo</div></div>
           <span class="ir">Abrir →</span>
         </a>
-        <a class="item" id="nov-news" href="/newsletters.html">
+        <a class="item" id="nov-news" href="/material">
           <div class="data" id="nov-news-data">GO<small>NEWS</small></div><span class="barra grad"></span>
-          <div><div class="tipo">Newsletter semanal</div><div class="tit" id="nov-news-tit">Edição mais recente da newsletter</div></div>
-          <span class="ir">Ler →</span>
+          <div><div class="tipo">Newsletter semanal</div><div class="tit" id="nov-news-tit">Receba toda semana no seu e-mail o que mudou em GO</div></div>
+          <span class="ir">Cadastrar →</span>
         </a>
       </div>
     </div>
@@ -1859,13 +1859,13 @@ terapia hormonal da menopausa</h2>
       <div class="wrap">
         <div>
           <h2>Toda semana, <span>o que mudou em GO</span></h2>
-          <p>Curadoria semanal de artigos científicos, diretrizes e notícias em Ginecologia e Obstetrícia, em poucos minutos de leitura.</p>
-          <div class="ctas ctas-esq"><a class="btn btn-cheio" href="/newsletters.html">Ver todas as edições</a></div>
+          <p>Curadoria semanal de artigos científicos, diretrizes e notícias em Ginecologia e Obstetrícia, direto no seu e-mail, em poucos minutos de leitura.</p>
+          <div class="ctas ctas-esq"><a class="btn btn-cheio" href="/material">Quero receber a newsletter</a></div>
         </div>
-        <a class="edicao" id="news-card" href="/newsletters.html">
-          <span class="tipo">Edição mais recente</span>
-          <h3 id="news-card-tit">Newsletter semanal do Go de Plantão</h3>
-          <p>Ler a newsletter →</p>
+        <a class="edicao" id="news-card" href="/material">
+          <span class="tipo">Presente para quem se cadastra</span>
+          <h3 id="news-card-tit">O que mudou na GO em 2026: as 11 atualizações do ano, com a fonte</h3>
+          <p>Cadastrar grátis →</p>
         </a>
       </div>
     </section>
@@ -1938,20 +1938,7 @@ terapia hormonal da menopausa</h2>
     if (m) dataCurta(document.getElementById('nov-artigo-data'), m[1], +m[2]);
   }
 
-  // --- novidades + seção newsletter: edição mais recente ---
-  fetch('/newsletters.html').then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(html){
-    var doc = new DOMParser().parseFromString(html, 'text/html');
-    var card = doc.querySelector('#newsletters-grid .article-card') || doc.querySelector('.article-card');
-    if (!card) return;
-    var t = ((card.querySelector('.card-title') || {}).textContent || '').trim();
-    var a = card.querySelector('a.read-more');
-    var href = a ? '/' + a.getAttribute('href').replace(/^\//, '') : '/newsletters.html';
-    var dtx = ((card.querySelectorAll('.card-meta span')[1] || {}).textContent || '').trim();
-    var mm = dtx.match(/^(\d{2})\/(\d{2})/);
-    if (t) { document.getElementById('nov-news-tit').textContent = t; document.getElementById('news-card-tit').textContent = t; }
-    document.getElementById('nov-news').href = href; document.getElementById('news-card').href = href;
-    if (mm) dataCurta(document.getElementById('nov-news-data'), mm[1], +mm[2]);
-  }).catch(function(){});
+  // A newsletter não é mais publicada no site (2026-12-19): os links levam para o cadastro em /material.
 
   // --- Instagram (via worker godeplantao-instagram) ---
   var ig = document.getElementById('insta-grid');
@@ -2001,7 +1988,7 @@ terapia hormonal da menopausa</h2>
     <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
     <span class="tab-label">Artigos</span>
   </a>
-  <a href="/newsletters.html" class="tab-item">
+  <a href="/material" class="tab-item">
     <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></span>
     <span class="tab-label">Newsletter</span>
   </a>

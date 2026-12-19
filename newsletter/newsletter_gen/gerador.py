@@ -3,7 +3,9 @@
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from config import BLOG_URL, NEWSLETTERS_DIR
+from config import NEWSLETTERS_DIR
+
+BLOG_URL = "https://godeplantao.com.br/"
 
 # Paleta GO de Plantão
 MAGENTA     = "#bf1668"
@@ -207,7 +209,7 @@ def _gerar_html(destaque: dict, demais: list[dict], semana: str, agora: datetime
       </p>
       <p style="margin:0 0 16px;font-size:12px;color:rgba(255,255,255,0.65);
                 line-height:1.6;">
-        Curadoria semanal em Ginecologia &amp; Obstetrícia<br>
+        Curadoria semanal em Ginecologia &amp; Obstetrícia · Prof. Carlos Martins · CRM-SP 175773<br>
         Conteúdo educacional para médicos e estudantes
       </p>
       <a href="{BLOG_URL}" target="_blank"
@@ -217,7 +219,7 @@ def _gerar_html(destaque: dict, demais: list[dict], semana: str, agora: datetime
       </a>
       <p style="margin:0;font-size:10px;color:rgba(255,255,255,0.4);line-height:1.5;">
         Esta newsletter tem finalidade exclusivamente educacional.<br>
-        Os resumos são gerados com auxílio de IA e revisados por médico.<br>
+        Os resumos são gerados com auxílio de IA a partir das fontes citadas.<br>
         Sempre consulte as fontes originais para decisões clínicas.
       </p>
     </td>

@@ -82,10 +82,8 @@ def cmd_gerar(artigos_curados=None):
     print(f"\n✅ Newsletter gerada: {resultado['caminho_html']}")
     print(f"   Semana: {resultado['semana']}")
 
-    print("\n════════════════════════════════════════════════")
-    print("  ETAPA 3b — PUBLICAÇÃO NA ABA NEWSLETTERS DO BLOG")
-    print("════════════════════════════════════════════════")
-    publicar_no_blog(resultado, artigos_curados)
+    # Desde 2026-12-19 a newsletter não é mais publicada no site: vai só por e-mail,
+    # pelo Kit (entrega/kit_sender.py). A aba Newsletter do site leva para o cadastro.
 
     return resultado
 
