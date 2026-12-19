@@ -59,8 +59,8 @@ def criar(enviar: bool) -> int:
 
     arquivo = Path(atual["caminho_html"])
     idade = datetime.now().timestamp() - arquivo.stat().st_mtime
-    if enviar and idade > 2 * 24 * 3600:
-        print(f"⚠️  A última edição gerada ({semana}) tem mais de 2 dias. Não envio edição velha.")
+    if enviar and idade > 6 * 3600:
+        print(f"⚠️  A última edição gerada ({semana}) foi gerada há mais de 6 horas. Não envio edição velha.")
         return 0
     html = arquivo.read_text(encoding="utf-8")
     artigos = atual.get("artigos") or []
