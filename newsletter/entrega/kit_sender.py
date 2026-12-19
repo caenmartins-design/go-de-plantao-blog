@@ -67,7 +67,7 @@ def criar(enviar: bool) -> int:
     destaque = next((a for a in artigos if a.get("destaque")), artigos[0] if artigos else {})
 
     corpo = {
-        "subject": f"GO de Plantão | O que mudou em GO ({semana})",
+        "subject": f"GO de Plantão | Newsletter ({semana})",
         "preview_text": (destaque.get("titulo_pt") or "As atualizações da semana em Ginecologia e Obstetrícia")[:140],
         "content": _corpo(html),
         "description": f"Newsletter semanal {semana}",
