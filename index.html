@@ -315,7 +315,6 @@ footer.rodape b{color:var(--branco)}
       <nav class="menu" aria-label="Principal">
         <a class="ativo" href="/">Início</a>
         <a href="#artigos">Artigos</a>
-        <a href="#instagram">Instagram</a>
         <a href="/ferramentas/">Ferramentas</a>
         <a href="/newsletter">Newsletter</a>
         <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
@@ -1969,22 +1968,6 @@ terapia hormonal da menopausa</h2>
       </div>
     </section>
 
-    <section class="bloco" id="instagram">
-      <div class="wrap">
-        <div class="secao-tit"><h2>No Instagram <em>@godeplantao</em></h2></div>
-        <p class="secao-sub">Os posts mais recentes do perfil.</p>
-        <div class="insta" id="insta-grid" aria-busy="true">
-          <span class="post esqueleto"><span class="foto"></span></span>
-          <span class="post esqueleto"><span class="foto"></span></span>
-          <span class="post esqueleto"><span class="foto"></span></span>
-          <span class="post esqueleto"><span class="foto"></span></span>
-          <span class="post esqueleto"><span class="foto"></span></span>
-          <span class="post esqueleto"><span class="foto"></span></span>
-        </div>
-        <div class="mais"><a class="btn btn-claro" href="https://www.instagram.com/godeplantao/" target="_blank" rel="noopener">Seguir @godeplantao no Instagram</a></div>
-      </div>
-    </section>
-
     <section class="news" id="newsletter">
       <div class="wrap">
         <div>
@@ -2069,37 +2052,6 @@ terapia hormonal da menopausa</h2>
   }
 
   // A newsletter não é mais publicada no site (2026-12-19): os links levam para o cadastro em /newsletter.
-
-  // --- Instagram (via worker godeplantao-instagram) ---
-  var ig = document.getElementById('insta-grid');
-  var TIPO = {VIDEO:'Reel', CAROUSEL_ALBUM:'Carrossel', IMAGE:'Post'};
-  function frase(c){
-    c = (c || '').replace(/^\s*(Fala,?\s*)?GO de plant[aã]o[!,.…]*\s*😎?\s*/i, '').trim().split('\n')[0];
-    var m = c.match(/^(.{20,140}?[?.!])(\s|$)/);
-    return m ? m[1] : (c.length > 120 ? c.slice(0, 120) + '…' : c);
-  }
-  fetch('https://godeplantao-instagram.cae-nmartins.workers.dev/posts?limit=6').then(function(r){ return r.ok ? r.json() : Promise.reject(); }).then(function(d){
-    var posts = (d.posts || []).filter(function(p){ return p.image; }).slice(0, 6);
-    if (!posts.length) throw new Error('vazio');
-    ig.innerHTML = '';
-    posts.forEach(function(p){
-      var a = document.createElement('a'); a.className = 'post'; a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener';
-      var f = document.createElement('span'); f.className = 'foto';
-      var img = document.createElement('img'); img.src = p.image; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
-      img.onerror = function(){ a.remove(); if (!ig.querySelector('.post')) { ig.hidden = true; document.querySelector('#instagram .secao-sub').textContent = 'Veja os posts mais recentes direto no perfil.'; } };
-      var tp = document.createElement('span'); tp.className = 'tp'; tp.textContent = TIPO[p.type] || 'Post';
-      f.appendChild(img); f.appendChild(tp);
-      var leg = document.createElement('span'); leg.className = 'leg';
-      var dt = document.createElement('span'); dt.className = 'dt';
-      var dd = (p.date || '').slice(0, 10).split('-'); dt.textContent = dd.length === 3 ? dd[2] + '/' + dd[1] : '';
-      leg.appendChild(dt); leg.appendChild(document.createTextNode(frase(p.caption)));
-      a.appendChild(f); a.appendChild(leg); ig.appendChild(a);
-    });
-    ig.removeAttribute('aria-busy');
-  }).catch(function(){
-    ig.hidden = true;
-    document.querySelector('#instagram .secao-sub').textContent = 'Veja os posts mais recentes direto no perfil.';
-  });
 
   // --- cupom ---
   document.getElementById('copiar').addEventListener('click', function(){
