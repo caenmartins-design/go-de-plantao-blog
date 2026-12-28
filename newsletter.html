@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VEG94VC9YR');
+  </script>
+  <meta charset="UTF-8" />
+  <link rel="canonical" href="https://godeplantao.com.br/newsletter" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newsletter semanal de GO · Go de Plantão</title>
+  <meta name="description" content="Toda segunda, as diretrizes e os estudos que importam em Ginecologia e Obstetrícia, resumidos e com a fonte. Grátis, no seu e-mail." />
+  <meta property="og:title" content="Newsletter GO de Plantão: o que mudou em GO, toda segunda" />
+  <meta property="og:description" content="Diretrizes e estudos de Ginecologia e Obstetrícia resumidos e com a fonte, toda segunda no seu e-mail. Grátis." />
+  <meta property="og:image" content="https://godeplantao.com.br/assets/material-2026-capa.png" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+  <style>
+    .nl { display:grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center;
+          max-width: 1080px; margin: 0 auto; padding: 18px var(--gut-r) 64px var(--gut); position: relative; z-index: 1; color: var(--branco); }
+    .nl-pill { display:inline-block; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #cfd3e3;
+               border: 1px solid var(--ink-line); border-radius: 999px; padding: 5px 14px; }
+    .nl h1 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(42px, 6.6vw, 72px); line-height: 1.02; margin: 16px 0 14px; }
+    .nl h1 .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nl .sub { font-size: 19px; color: rgba(255,255,255,.82); max-width: 46ch; }
+    .nl-form { margin-top: 26px; background: rgba(255,255,255,.06); border: 1px solid var(--ink-line); border-radius: 18px; padding: 20px; max-width: 460px; }
+    .nl-form label { display:block; font-size: 14px; color: rgba(255,255,255,.75); margin: 0 0 6px; }
+    .nl-form input { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px;
+                     border: 1px solid rgba(255,255,255,.2); background: #fff; color: var(--tinta); margin-bottom: 12px; }
+    .nl-form button { width: 100%; font-family: var(--f-display); font-size: 21px; letter-spacing: .5px; text-transform: uppercase;
+                      color: #fff; background: var(--magenta); border: 0; border-radius: 999px; padding: 14px 18px; cursor: pointer; }
+    .nl-form button:hover { background: var(--magenta-dark); }
+    .nl-form .miuda { font-size: 13.5px; color: rgba(255,255,255,.62); margin-top: 10px; text-align: center; }
+    .nl-ok { display:none; font-size: 17px; line-height: 1.5; }
+    .nl-brinde { display:flex; gap: 14px; align-items: center; margin-top: 16px; max-width: 460px; font-size: 15px; color: rgba(255,255,255,.78); text-align: left; }
+    .nl-brinde img { width: 54px; border-radius: 4px; box-shadow: 0 6px 16px rgba(0,0,0,.4); transform: rotate(-3deg); flex: 0 0 auto; }
+    .nl-brinde b { color: #fff; }
+    .nl-mail { background: #fff; color: var(--tinta); border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.45); overflow: hidden; max-width: 440px; margin: 0 auto; transform: rotate(1.5deg); }
+    .nl-mail .cab { background: var(--grad); color: #fff; padding: 16px 20px; }
+    .nl-mail .cab b { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 22px; letter-spacing: .5px; display:block; }
+    .nl-mail .cab span { font-size: 13.5px; opacity: .9; }
+    .nl-mail ul { list-style: none; margin: 0; padding: 6px 20px 14px; }
+    .nl-mail li { padding: 12px 0; border-bottom: 1px solid #ecebe7; font-size: 15.5px; line-height: 1.35; }
+    .nl-mail li:last-child { border-bottom: 0; }
+    .nl-mail li small { display:block; font-size: 11.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--magenta); margin-bottom: 3px; }
+    .nl-mail .rod { font-size: 12.5px; color: var(--tinta-2); padding: 0 20px 16px; }
+    .nl-sec { max-width: 1080px; margin: 0 auto; padding: 48px var(--gut-r) 8px var(--gut); }
+    .nl-sec h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 34px; margin: 0; }
+    .nl-sec h2::before { content:""; display:block; width:44px; height:4px; border-radius:4px; background: var(--grad); margin-bottom: 12px; }
+    .nl-cards { display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+    .nl-cards div { background: var(--branco); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 22px 22px; font-size: 16.5px; line-height: 1.5; }
+    .nl-cards b { display:block; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 21px; margin-bottom: 8px; color: var(--magenta); }
+    .nl-presente { display:grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: start; margin-top: 22px; background: var(--branco); border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 24px 26px; }
+    .nl-presente img { width: 150px; border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.25); transform: rotate(-2deg); }
+    .nl-presente p { font-size: 17px; margin: 0 0 10px; }
+    .nl-presente ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 28px; font-size: 15px; color: var(--tinta-2); }
+    .nl-presente li { margin-bottom: 4px; break-inside: avoid; }
+    .nl-fim { max-width: 1080px; margin: 0 auto; padding: 36px var(--gut-r) 60px var(--gut); text-align: center; }
+    .nl-fim a { display:inline-block; font-family: var(--f-display); font-size: 21px; text-transform: uppercase; color: #fff; background: var(--magenta); border-radius: 999px; padding: 14px 30px; text-decoration: none; }
+    .nl-fim .assin { margin-top: 16px; font-size: 15px; color: var(--tinta-2); }
+    @media (max-width: 820px) {
+      .nl { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+      .nl .sub, .nl-form, .nl-brinde { margin-left: auto; margin-right: auto; }
+      .nl-mail { transform: none; }
+      .nl-cards { grid-template-columns: 1fr; }
+      .nl-presente { grid-template-columns: 1fr; justify-items: center; text-align: left; }
+      .nl-presente ol { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gp-capa">
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão — início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/#artigos">Artigos</a><a href="/ferramentas/">Ferramentas</a><a class="ativo" href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="nl">
+    <div>
+      <span class="nl-pill">Newsletter semanal · grátis</span>
+      <h1>O que mudou em GO <span class="g">esta semana</span>, no seu e-mail</h1>
+      <p class="sub">Toda segunda, as diretrizes e os estudos que importam em Ginecologia e Obstetrícia, resumidos e com a fonte, para você chegar ao plantão atualizado.</p>
+
+      <!-- Formulário: envia para o Kit. Formulário 10357141 no Kit (o mesmo da antiga /material, que entrega o presente). -->
+      <form class="nl-form" id="nlForm" action="https://app.kit.com/forms/10357141/subscriptions" method="post">
+        <div id="nlCampos">
+          <label for="nome">Seu primeiro nome</label>
+          <input id="nome" name="fields[first_name]" type="text" autocomplete="given-name" required>
+          <label for="email">Seu melhor e-mail</label>
+          <input id="email" name="email_address" type="email" autocomplete="email" required>
+          <button type="submit">Quero receber a newsletter</button>
+          <p class="miuda">Grátis. Um e-mail por semana, às segundas. Para sair, é só clicar no link no fim de qualquer e-mail.</p>
+        </div>
+        <p class="nl-ok" id="nlOk">Pronto! Sua inscrição está feita. Confira seu e-mail: o presente "O que mudou na GO em 2026" está chegando, e a newsletter chega toda segunda. Se não aparecer em alguns minutos, olhe a caixa de promoções ou de spam.</p>
+      </form>
+      <div class="nl-brinde"><img src="/assets/material-2026-capa.png" alt="" width="54"><span><b>De presente ao se inscrever:</b> o material "O que mudou na GO em 2026", com as 11 atualizações do ano e a fonte de cada uma.</span></div>
+    </div>
+
+    <div class="nl-mail" aria-label="Exemplo de edição da newsletter">
+      <div class="cab"><b>GO de Plantão · Newsletter</b><span>Exemplo: edição de 28/12/2026</span></div>
+      <ul>
+        <li><small>Destaque · Obstetrícia</small>Ensaio preg-D: vitamina D em dose maior na gestação corrige a hipovitaminose da mãe e do recém-nascido</li>
+        <li><small>Diretriz · Obstetrícia</small>Ministério da Saúde coloca em consulta pública as Diretrizes Brasileiras de pré-eclâmpsia e eclâmpsia</li>
+        <li><small>Obstetrícia</small>Metanálise associa indução farmacológica do parto a maior chance de embolia por líquido amniótico</li>
+        <li><small>Saúde pública</small>Pembrolizumabe mais barato no SUS; Conitec avalia uso no câncer do colo do útero</li>
+      </ul>
+      <div class="rod">E mais 6 atualizações, cada uma com resumo, por que importa e o link da fonte.</div>
+    </div>
+  </section>
+  </div>
+
+  <section class="nl-sec">
+    <h2>Como é cada edição</h2>
+    <div class="nl-cards">
+      <div><b>As atualizações da semana</b>Até 10 artigos, diretrizes e notícias de GO, escolhidos entre as principais revistas científicas, sociedades médicas e o Ministério da Saúde.</div>
+      <div><b>Direto ao ponto</b>Cada item com um resumo curto, por que importa para a sua prática e o ponto-chave para levar ao plantão.</div>
+      <div><b>Sempre com a fonte</b>O link do artigo ou do documento original em cada atualização, para você conferir e se aprofundar.</div>
+    </div>
+  </section>
+
+  <section class="nl-sec">
+    <h2>E um presente para começar</h2>
+    <div class="nl-presente">
+      <img src="/assets/material-2026-capa.png" alt="Capa do material O que mudou na GO em 2026" width="150">
+      <div>
+        <p>Quem se inscreve recebe o material <b>"O que mudou na GO em 2026"</b>: as 11 atualizações do ano, cada uma com a fonte.</p>
+        <ol>
+          <li>Implanon por 5 anos: o que a Anvisa aprovou.</li>
+          <li>Rastreamento do colo: a diretriz definitiva do Ministério da Saúde.</li>
+          <li>Vacina HPV: a mudança mais recente.</li>
+          <li>Nova Caderneta da Gestante 2026.</li>
+          <li>Fezolinetante aprovado pela Anvisa.</li>
+          <li>Menopausa: o novo manual do Ministério da Saúde.</li>
+          <li>Licença-paternidade: o que muda.</li>
+          <li>SOP: o novo nome.</li>
+          <li>Terapia hormonal: o novo consenso de elegibilidade.</li>
+          <li>Tireoide e gravidez: a nova diretriz.</li>
+          <li>Cálcio: a nova recomendação da Febrasgo e da RBEHG.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-fim">
+    <a href="#nlForm" onclick="document.getElementById('nome').focus()">Quero receber toda segunda</a>
+    <div class="assin">Curadoria do Prof. Carlos Martins · CRM-SP 175773 · GO de Plantão</div>
+  </section>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  var f = document.getElementById('nlForm');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Enviando...';
+    fetch(f.action, { method: 'POST', body: new FormData(f), mode: 'no-cors' })
+      .then(function(){ ok(); })
+      .catch(function(){ f.submit(); });
+    function ok(){
+      document.getElementById('nlCampos').style.display = 'none';
+      document.getElementById('nlOk').style.display = 'block';
+      try { gtag('event', 'generate_lead', { form: 'newsletter' }); } catch(_){}
+    }
+  });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+}
+</script>
+</body>
+</html>
