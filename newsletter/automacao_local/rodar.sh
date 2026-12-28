@@ -32,9 +32,17 @@ done
 # Sem tirar, o Claude Code tenta usar essa chave e falha ("Invalid API key"), como em 21/12/2026.
 unset ANTHROPIC_API_KEY
 
-"$CLAUDE_BIN" \
-  -p "$(cat "$PROMPT_FILE")" \
-  --allowedTools "Bash Read Write Edit Glob Grep" \
-  --output-format text < /dev/null
+# Até 3 tentativas: em 28/12/2026 a chamada caiu no começo com "API Error: Stream idle timeout".
+# Repetir é seguro: o kit_sender não envia duas vezes a mesma semana.
+for tentativa in 1 2 3; do
+  if "$CLAUDE_BIN" \
+    -p "$(cat "$PROMPT_FILE")" \
+    --allowedTools "Bash Read Write Edit Glob Grep" \
+    --output-format text < /dev/null; then
+    break
+  fi
+  echo "Tentativa $tentativa falhou."
+  [ "$tentativa" -lt 3 ] && { echo "Nova tentativa em 5 min..."; sleep 300; }
+done
 
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') — automação finalizada ==="
