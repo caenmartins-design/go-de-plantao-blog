@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `godeplantao-${CACHE_VERSION}`;
 const APP_SHELL = [
   '/',
@@ -27,6 +27,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+  // Só guarda o que é do próprio site. Dados de fora (posts do Instagram, fotos da Meta) vêm sempre frescos:
+  // em 12/2026 a lista do Instagram ficou presa numa cópia antiga, com fotos vencidas.
+  if (new URL(request.url).origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

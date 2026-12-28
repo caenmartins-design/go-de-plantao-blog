@@ -2086,6 +2086,7 @@ terapia hormonal da menopausa</h2>
       var a = document.createElement('a'); a.className = 'post'; a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener';
       var f = document.createElement('span'); f.className = 'foto';
       var img = document.createElement('img'); img.src = p.image; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+      img.onerror = function(){ a.remove(); if (!ig.querySelector('.post')) { ig.hidden = true; document.querySelector('#instagram .secao-sub').textContent = 'Veja os posts mais recentes direto no perfil.'; } };
       var tp = document.createElement('span'); tp.className = 'tp'; tp.textContent = TIPO[p.type] || 'Post';
       f.appendChild(img); f.appendChild(tp);
       var leg = document.createElement('span'); leg.className = 'leg';
