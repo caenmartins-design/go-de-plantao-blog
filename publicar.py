@@ -175,6 +175,13 @@ def publish_article(
     # Reconstrói index
     rebuild_index(articles)
 
+    # SEO e IAs: canonical, cartão de compartilhamento, ficha JSON-LD, sitemap, robots e llms.txt
+    try:
+        import seo
+        seo.rodar()
+    except Exception as e:
+        print(f"⚠️  SEO não atualizado: {e}")
+
     # Git: add → commit → push
     _git_push(title)
 
