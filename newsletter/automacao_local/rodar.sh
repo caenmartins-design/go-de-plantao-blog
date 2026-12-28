@@ -28,9 +28,13 @@ for i in $(seq 1 60); do
   sleep 10
 done
 
+# O Mac tem uma ANTHROPIC_API_KEY antiga e inválida no ambiente do sistema (launchctl).
+# Sem tirar, o Claude Code tenta usar essa chave e falha ("Invalid API key"), como em 21/12/2026.
+unset ANTHROPIC_API_KEY
+
 "$CLAUDE_BIN" \
   -p "$(cat "$PROMPT_FILE")" \
   --allowedTools "Bash Read Write Edit Glob Grep" \
-  --output-format text
+  --output-format text < /dev/null
 
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') — automação finalizada ==="

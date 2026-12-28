@@ -48,7 +48,8 @@ def _marcar_enviada(semana: str, broadcast_id):
     ENVIADAS.write_text(json.dumps(dados, ensure_ascii=False, indent=2))
 
 
-def criar(enviar: bool) -> int:
+def criar(enviar: bool, quando: str = None) -> int:
+    """quando: horário UTC ISO (ex.: 2026-12-28T11:00:00Z) para agendar; sem ele, envia em 5 minutos."""
     if not NEWSLETTER_ATUAL.exists():
         sys.exit("❌ Nenhuma newsletter gerada (dados/newsletter_atual.json não existe).")
     atual = json.loads(NEWSLETTER_ATUAL.read_text())
@@ -75,7 +76,7 @@ def criar(enviar: bool) -> int:
         "send_at": None,
     }
     if enviar:
-        corpo["send_at"] = (datetime.now(timezone.utc) + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        corpo["send_at"] = quando or (datetime.now(timezone.utc) + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     r = requests.post(
         f"{API}/broadcasts",
@@ -97,6 +98,9 @@ def criar(enviar: bool) -> int:
 
 
 if __name__ == "__main__":
+    if "--agendar" in sys.argv:
+        # ex.: python3 -m entrega.kit_sender --agendar 2026-12-28T11:00:00Z  (horário UTC; 11:00Z = 8h de Brasília)
+        sys.exit(criar(enviar=True, quando=sys.argv[sys.argv.index("--agendar") + 1]))
     if "--enviar" in sys.argv:
         sys.exit(criar(enviar=True))
     elif "--rascunho" in sys.argv:

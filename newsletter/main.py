@@ -84,6 +84,13 @@ def cmd_gerar(artigos_curados=None):
 
     # Desde 2026-12-19 a newsletter não é mais publicada no site: vai só por e-mail,
     # pelo Kit (entrega/kit_sender.py). A aba Newsletter do site leva para o cadastro.
+    # Desde 2026-12-28 cada edição também entra no arquivo só-com-link do site
+    # (/edicoes, noindex). O commit desses arquivos é feito pela automação (prompt.txt).
+    try:
+        from newsletter_gen.arquivo import atualizar_arquivo
+        atualizar_arquivo()
+    except Exception as e:
+        print(f"⚠️  Não atualizou o arquivo de edições: {e}")
 
     return resultado
 

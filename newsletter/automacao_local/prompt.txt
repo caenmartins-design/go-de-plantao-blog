@@ -24,14 +24,14 @@ Escreva o resultado em newsletter/dados/artigos_curados.json como uma lista JSON
 
 PASSO 3 — Gerar a edição (NÃO publica mais no site):
   python3 main.py gerar
-Isso gera o HTML do e-mail em newsletter/dados/newsletters/ e grava newsletter/dados/newsletter_atual.json. Desde 2026-12-19 a newsletter não é mais publicada no site: NÃO mexa em newsletters.html nem em newsletters/, e não faça commit deles.
+Isso gera o HTML do e-mail em newsletter/dados/newsletters/, grava newsletter/dados/newsletter_atual.json e atualiza o arquivo de edições do site (edicoes.html e edicoes/, páginas noindex só para quem tem o link). NÃO mexa em newsletters.html nem em newsletters/ (são só redirecionamentos para o cadastro).
 
 PASSO 4 — Marcar artigos como vistos (evita repetição nas próximas semanas):
 Depois que o PASSO 3 gerar a edição, rode:
   python3 -c "from buscador import marcar_vistos; import json; from pathlib import Path; marcar_vistos(json.loads(Path('dados/artigos_brutos.json').read_text()))"
-Depois, faça commit + push SÓ do arquivo newsletter/dados/vistos.json (ele é rastreado propositalmente, apesar do resto de dados/ ser ignorado pelo git):
+Depois, faça commit + push SÓ do arquivo newsletter/dados/vistos.json (ele é rastreado propositalmente, apesar do resto de dados/ ser ignorado pelo git) e do arquivo de edições do site (edicoes.html e a pasta edicoes/):
   cd /Users/cae/go-de-plantao-blog
-  git add newsletter/dados/vistos.json
+  git add newsletter/dados/vistos.json edicoes.html edicoes/
   git -c user.name="Go de Plantão Bot" -c user.email="bot@godeplantao.com" commit -m "Atualiza vistos.json (edição $(date +%Y-%m-%d))"
   git push origin main
 

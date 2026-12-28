@@ -216,6 +216,11 @@ def _gerar_html(destaque: dict, demais: list[dict], semana: str, agora: datetime
          style="display:inline-block;color:{WHITE};font-size:12px;
                 text-decoration:underline;margin-bottom:16px;">
         Acesse o blog completo →
+      </a><br>
+      <a href="https://godeplantao.com.br/edicoes" target="_blank"
+         style="display:inline-block;color:{WHITE};font-size:12px;
+                text-decoration:underline;margin-bottom:16px;">
+        Todas as edições anteriores da newsletter →
       </a>
       <p style="margin:0;font-size:10px;color:rgba(255,255,255,0.4);line-height:1.5;">
         Esta newsletter tem finalidade exclusivamente educacional.<br>
