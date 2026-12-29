@@ -20,6 +20,8 @@ Público: residentes e médicos de Ginecologia e Obstetrícia no Brasil. Uso edu
 - [Hipotireoidismo na gestação: do rastreio ao puerpério](https://godeplantao.com.br/aplicativo/ferramentas/hipotireoidismo-gestacao): Fluxograma interativo para rastreio, diagnóstico e manejo do hipotireoidismo na gestação, com base no FEBRASGO Position Statement nº 22/2026 (Febrasgo × SBEM).
 - [Sangramento pós-menopausa: espessura endometrial e quando biopsiar (Febrasgo 2025) · Go de Plantão](https://godeplantao.com.br/aplicativo/ferramentas/sangramento-pos-menopausa): Informe se a paciente usa terapia hormonal e a espessura do endométrio na ultrassonografia transvaginal. Sai se é atrofia e seguimento ou biópsia, pelo fluxograma dos Protocolos Febrasgo 2025.
 - [Pílula anticoncepcional: como tomar e o que fazer se esquecer · Go de Plantão](https://godeplantao.com.br/aplicativo/orientacoes/pilula-esqueci): Tome 1 comprimido por dia. Sempre no mesmo horário. Siga a ordem da cartela. Faça pausa só se a bula da sua pílula mandar.
+- [Pré-eclâmpsia com sinais de deterioração: sulfato de magnésio e anti-hipertensivo · Go de Plantão](https://godeplantao.com.br/aplicativo/prescricoes/pre-eclampsia-grave): Prescrição pronta para pré-eclâmpsia com sinais de deterioração: sulfato de magnésio (Zuspan ou Pritchard), crise hipertensiva, antídoto, manutenção e monitorização, pela RBEHG 2025.
+- [Vaginites: vaginose bacteriana, candidíase e tricomoníase · Go de Plantão](https://godeplantao.com.br/aplicativo/prescricoes/vaginites): Prescrições prontas para vaginose bacteriana, candidíase vulvovaginal e tricomoníase, incluindo gestante, recorrência e parceria, pelo PCDT IST 2022 do Ministério da Saúde.
 
 ## Artigos
 
