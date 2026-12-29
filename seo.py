@@ -132,19 +132,24 @@ def _alterados():
 
 
 def _ferramentas():
-    pasta = BASE / "ferramentas"
+    """Páginas do Aplicativo: aplicativo/<seção>/<página>.html (só o que já está no git)."""
     out = []
-    for f in sorted(pasta.glob("*.html")):
+    for f in sorted((BASE / "aplicativo").glob("*/*.html")):
         if f.name == "index.html" or f.stem in FERRAMENTAS_FORA:
             continue
-        # Só o que já está no git (ferramenta nova em construção fica de fora até ser publicada).
         r = subprocess.run(["git", "-C", str(BASE), "ls-files", "--error-unmatch", str(f)],
                            capture_output=True, text=True)
         if r.returncode != 0:
             continue
         t = f.read_text(encoding="utf-8")
-        out.append({"arquivo": f, "slug": f.stem, "titulo": _title(t), "desc": _meta_tag(t, "description")})
+        out.append({"arquivo": f, "slug": f"{f.parent.name}/{f.stem}", "titulo": _title(t), "desc": _meta_tag(t, "description")})
     return out
+
+
+def _indices_app():
+    """Página de entrada do Aplicativo e as páginas de cada seção."""
+    pags = [BASE / "aplicativo" / "index.html"] + sorted((BASE / "aplicativo").glob("*/index.html"))
+    return [p for p in pags if p.exists()]
 
 
 def rodar(pular_alterados=False):
@@ -202,7 +207,7 @@ def rodar(pular_alterados=False):
     for f in ferramentas:
         if not ok(f["arquivo"]):
             continue
-        url = f"{SITE}/ferramentas/{f['slug']}"
+        url = f"{SITE}/aplicativo/{f['slug']}"
         ld = [{
             "@type": ["MedicalWebPage", "WebApplication"],
             "@id": f"{url}#ferramenta",
@@ -220,13 +225,16 @@ def rodar(pular_alterados=False):
         }, ORG, WEBSITE]
         mexidos += _injetar(f["arquivo"], _bloco(url, f["titulo"], f["desc"], "website", ld))
 
-    idx_f = BASE / "ferramentas" / "index.html"
-    if idx_f.exists() and ok(idx_f):
+    for idx_f in _indices_app():
+        if not ok(idx_f):
+            continue
+        rel = idx_f.parent.relative_to(BASE).as_posix()
+        url = f"{SITE}/{rel}/"
         t = idx_f.read_text(encoding="utf-8")
-        ld = [{"@type": "CollectionPage", "@id": f"{SITE}/ferramentas/#pagina", "name": _title(t),
-               "description": _meta_tag(t, "description"), "url": f"{SITE}/ferramentas/",
+        ld = [{"@type": "CollectionPage", "@id": f"{url}#pagina", "name": _title(t),
+               "description": _meta_tag(t, "description"), "url": url,
                "inLanguage": "pt-BR", "isPartOf": {"@id": f"{SITE}/#site"}, "author": AUTOR}, ORG, WEBSITE]
-        mexidos += _injetar(idx_f, _bloco(f"{SITE}/ferramentas/", _title(t), _meta_tag(t, "description"), "website", ld))
+        mexidos += _injetar(idx_f, _bloco(url, _title(t), _meta_tag(t, "description"), "website", ld))
 
     # Página inicial
     home = BASE / "index.html"
@@ -251,8 +259,9 @@ def rodar(pular_alterados=False):
 
     # sitemap.xml
     hoje = datetime.now().strftime("%Y-%m-%d")
-    urls = [(f"{SITE}/", hoje, "1.0"), (f"{SITE}/ferramentas/", hoje, "0.9"), (f"{SITE}/newsletter", hoje, "0.8")]
-    urls += [(f"{SITE}/ferramentas/{f['slug']}", hoje, "0.9") for f in ferramentas]
+    urls = [(f"{SITE}/", hoje, "1.0"), (f"{SITE}/newsletter", hoje, "0.8")]
+    urls += [(f"{SITE}/{p.parent.relative_to(BASE).as_posix()}/", hoje, "0.9") for p in _indices_app()]
+    urls += [(f"{SITE}/aplicativo/{f['slug']}", hoje, "0.9") for f in ferramentas]
     urls += [(f"{SITE}/artigos/{a['slug']}", _iso(a.get("date", "")), "0.7") for a in artigos]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -278,8 +287,8 @@ def rodar(pular_alterados=False):
          "não substitui o julgamento clínico nem a consulta às fontes originais.", "",
          f"- Instagram: {INSTAGRAM}",
          f"- Newsletter semanal por e-mail (toda segunda): {SITE}/newsletter", "",
-         "## Ferramentas interativas de conduta", ""]
-    l += [f"- [{f['titulo']}]({SITE}/ferramentas/{f['slug']}): {f['desc']}" for f in ferramentas]
+         "## Aplicativo: ferramentas, condutas, modelos de prescrição e orientações à paciente", ""]
+    l += [f"- [{f['titulo']}]({SITE}/aplicativo/{f['slug']}): {f['desc']}" for f in ferramentas]
     l += ["", "## Artigos", ""]
     for cat in sorted(porcat, key=lambda c: -len(porcat[c])):
         l += [f"### {cat}", ""]

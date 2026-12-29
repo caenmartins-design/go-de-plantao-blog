@@ -11,8 +11,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ferramentas — Go de Plantão</title>
-  <meta name="description" content="Ferramentas interativas de apoio à decisão clínica em Ginecologia e Obstetrícia, baseadas nas diretrizes brasileiras." />
+  <title>Condutas · Go de Plantão</title>
+  <meta name="description" content="Condutas de plantão em Ginecologia e Obstetrícia, com a diretriz de cada recomendação: pré-eclâmpsia, hemorragia pós-parto, sangramento no 1º trimestre, sífilis na gestação e mais." />
 
   <link rel="stylesheet" href="/style.css" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -24,6 +24,82 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Go de Plantão" />
 
+<!-- seo:inicio -->
+  <link rel="canonical" href="https://godeplantao.com.br/aplicativo/condutas/" />
+  <meta property="og:site_name" content="GO de Plantão" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Condutas · Go de Plantão" />
+  <meta property="og:description" content="Condutas de plantão em Ginecologia e Obstetrícia, com a diretriz de cada recomendação: pré-eclâmpsia, hemorragia pós-parto, sangramento no 1º trimestre, sífilis na gestação e mais." />
+  <meta property="og:url" content="https://godeplantao.com.br/aplicativo/condutas/" />
+  <meta property="og:image" content="https://godeplantao.com.br/assets/og-godeplantao.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://godeplantao.com.br/aplicativo/condutas/#pagina",
+   "name": "Condutas · Go de Plantão",
+   "description": "Condutas de plantão em Ginecologia e Obstetrícia, com a diretriz de cada recomendação: pré-eclâmpsia, hemorragia pós-parto, sangramento no 1º trimestre, sífilis na gestação e mais.",
+   "url": "https://godeplantao.com.br/aplicativo/condutas/",
+   "inLanguage": "pt-BR",
+   "isPartOf": {
+    "@id": "https://godeplantao.com.br/#site"
+   },
+   "author": {
+    "@type": "Person",
+    "@id": "https://godeplantao.com.br/#autor",
+    "name": "Carlos Martins",
+    "honorificPrefix": "Prof.",
+    "jobTitle": "Médico e professor de Ginecologia e Obstetrícia",
+    "identifier": {
+     "@type": "PropertyValue",
+     "propertyID": "CRM-SP",
+     "value": "175773"
+    },
+    "url": "https://godeplantao.com.br/",
+    "sameAs": [
+     "https://www.instagram.com/godeplantao/"
+    ]
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://godeplantao.com.br/#org",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://godeplantao.com.br/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.instagram.com/godeplantao/"
+   ],
+   "founder": {
+    "@id": "https://godeplantao.com.br/#autor"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://godeplantao.com.br/#site",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "inLanguage": "pt-BR",
+   "description": "Evidência em Ginecologia e Obstetrícia, pronta para o plantão: artigos, diretrizes, ferramentas interativas de conduta e newsletter semanal para residentes e médicos.",
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   }
+  }
+ ]
+}
+  </script>
+<!-- seo:fim -->
 </head>
 <body>
 
@@ -35,58 +111,20 @@
         <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
       </a>
       <nav class="gp-menu" aria-label="Principal">
-        <a href="/">Início</a><a href="/#artigos">Artigos</a><a class="ativo" href="/ferramentas/">Ferramentas</a><a href="/newsletters.html">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+        <a href="/">Início</a><a href="/#artigos">Artigos</a><a class="ativo" href="/aplicativo/">Aplicativo</a><a href="/newsletters.html">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
       </nav>
     </div>
   </header>
   <section class="hero">
-    <h1>Ferramentas <span class="g">interativas</span></h1>
-    <p>Responda o que a paciente tem e receba a conduta da diretriz, com a referência em cada passo.</p>
+    <h1>Condutas</h1>
+    <p>A conduta da diretriz, passo a passo, com a fonte de cada recomendação.</p>
   </section>
   </div>
 
   <div class="container">
+    <nav class="article-breadcrumb" style="margin-top:28px"><a href="/">Blog</a> › <a href="/aplicativo/">Aplicativo</a> › Condutas</nav>
     <section class="section">
       <div class="articles-grid">
-        <article class="article-card">
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="card-category">Intercorrências do 1º trimestre</span>
-              <span>MS 2022 · ISUOG 2013 · FIGO 2023</span>
-            </div>
-            <h2 class="card-title">Sangramento no primeiro trimestre</h2>
-            <p class="card-excerpt">Critérios de inviabilidade na USTV, gestação de localização desconhecida, conduta expectante, misoprostol, esvaziamento, anti-D e abortamento infectado.</p>
-            <div class="card-footer">
-              <a class="read-more" href="/ferramentas/conduta-sangramento-primeiro-trimestre">Abrir conduta →</a>
-            </div>
-          </div>
-        </article>
-        <article class="article-card">
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="card-category">Medicina fetal</span>
-              <span>FMF · Figueras-Gratacós 2014</span>
-            </div>
-            <h2 class="card-title">Doppler fetal por semana</h2>
-            <p class="card-excerpt">Digite a idade gestacional e o IP de cada vaso. Sai o percentil, o p5, o p50 e o p95 da semana, se está alterado e o estágio da restrição de crescimento.</p>
-            <div class="card-footer">
-              <a class="read-more" href="/ferramentas/doppler-fetal">Abrir ferramenta →</a>
-            </div>
-          </div>
-        </article>
-        <article class="article-card">
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="card-category">Contracepção</span>
-              <span>CDC 2024 · OMS 2025</span>
-            </div>
-            <h2 class="card-title">Critérios de elegibilidade dos métodos contraceptivos</h2>
-            <p class="card-excerpt">Marque as condições da paciente e veja a categoria de 1 a 4 de cada método, com as diferenças da OMS 2025 onde houver.</p>
-            <div class="card-footer">
-              <a class="read-more" href="/ferramentas/contracepcao-elegibilidade">Abrir ferramenta →</a>
-            </div>
-          </div>
-        </article>
         <article class="article-card">
           <div class="card-body">
             <div class="card-meta">
@@ -96,7 +134,7 @@
             <h2 class="card-title">Pré-eclâmpsia, eclâmpsia e crise hipertensiva</h2>
             <p class="card-excerpt">Critérios, HELLP, sFlt-1/PlGF, anti-hipertensivos, sulfato de magnésio, corticoide e momento do parto, pelo protocolo RBEHG 2025.</p>
             <div class="card-footer">
-              <a class="read-more" href="/ferramentas/conduta-pre-eclampsia">Abrir conduta →</a>
+              <a class="read-more" href="/aplicativo/condutas/pre-eclampsia">Abrir conduta →</a>
             </div>
           </div>
         </article>
@@ -109,7 +147,20 @@
             <h2 class="card-title">Hemorragia pós-parto: prevenção e tratamento</h2>
             <p class="card-excerpt">Prevenção, diagnóstico, pacote de primeira resposta, uterotônicos, ácido tranexâmico, HPP refratária e transfusão, com OPAS 2018 e OMS 2025 lado a lado.</p>
             <div class="card-footer">
-              <a class="read-more" href="/ferramentas/conduta-hemorragia-pos-parto">Abrir conduta →</a>
+              <a class="read-more" href="/aplicativo/condutas/hemorragia-pos-parto">Abrir conduta →</a>
+            </div>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-category">Intercorrências do 1º trimestre</span>
+              <span>MS 2022 · ISUOG 2013 · FIGO 2023</span>
+            </div>
+            <h2 class="card-title">Sangramento no primeiro trimestre</h2>
+            <p class="card-excerpt">Critérios de inviabilidade na USTV, gestação de localização desconhecida, conduta expectante, misoprostol, esvaziamento, anti-D e abortamento infectado.</p>
+            <div class="card-footer">
+              <a class="read-more" href="/aplicativo/condutas/sangramento-primeiro-trimestre">Abrir conduta →</a>
             </div>
           </div>
         </article>
@@ -122,20 +173,7 @@
             <h2 class="card-title">Sífilis na gestação</h2>
             <p class="card-excerpt">Diagnóstico, tratamento, intervalo entre as doses e seguimento, pelo Ministério da Saúde.</p>
             <div class="card-footer">
-              <a class="read-more" href="/ferramentas/conduta-sifilis-gestacao">Abrir conduta →</a>
-            </div>
-          </div>
-        </article>
-        <article class="article-card">
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="card-category">Para a paciente</span>
-              <span>CDC 2024 · FSRH</span>
-            </div>
-            <h2 class="card-title">Pílula: como tomar e o que fazer se esquecer</h2>
-            <p class="card-excerpt">Orientação em linguagem simples para entregar à paciente: pílula combinada, minipílula e quando procurar a pílula do dia seguinte.</p>
-            <div class="card-footer">
-              <a class="read-more" href="/ferramentas/orientacao-pilula-esqueci">Abrir orientação →</a>
+              <a class="read-more" href="/aplicativo/condutas/sifilis-gestacao">Abrir conduta →</a>
             </div>
           </div>
         </article>
@@ -148,7 +186,7 @@
             <h2 class="card-title">Hipotireoidismo na gestação: do rastreio ao puerpério</h2>
             <p class="card-excerpt">Quando pedir o TSH, como diferenciar hipotireoidismo clínico e subclínico, a dose de levotiroxina por trimestre, o ajuste no hipotireoidismo prévio e o manejo no puerpério.</p>
             <div class="card-footer">
-              <a class="read-more" href="/ferramentas/conduta-hipotireoidismo-gestacao">Abrir ferramenta →</a>
+              <a class="read-more" href="/aplicativo/condutas/hipotireoidismo-gestacao">Abrir conduta →</a>
             </div>
           </div>
         </article>
@@ -159,9 +197,9 @@
               <span>Consenso SOBRAC 2024</span>
             </div>
             <h2 class="card-title">Terapêutica hormonal no climatério: da indicação à prescrição</h2>
-            <p class="card-excerpt">Indicação, contraindicações, janela de oportunidade e risco cardiovascular até a escolha de via e esquema — com composições e nomes comerciais para prescrever. Inclui tratamento não hormonal, síndrome geniturinária e populações especiais. Nova aba: <a href="/ferramentas/conduta-climaterio#menomec">MenoMEC 2026</a> — TH ou não hormonal por comorbidade, com as tabelas de elegibilidade traduzidas.</p>
+            <p class="card-excerpt">Indicação, contraindicações, janela de oportunidade e risco cardiovascular até a escolha de via e esquema — com composições e nomes comerciais para prescrever. Inclui tratamento não hormonal, síndrome geniturinária e populações especiais. Nova aba: <a href="/aplicativo/condutas/climaterio#menomec">MenoMEC 2026</a> — TH ou não hormonal por comorbidade, com as tabelas de elegibilidade traduzidas.</p>
             <div class="card-footer">
-              <a class="read-more" href="/ferramentas/conduta-climaterio">Abrir ferramenta →</a>
+              <a class="read-more" href="/aplicativo/condutas/climaterio">Abrir conduta →</a>
             </div>
           </div>
         </article>
@@ -175,7 +213,7 @@
             <h2 class="card-title">Fluxograma de condutas no rastreamento do câncer de colo do útero</h2>
             <p class="card-excerpt">Informe o genótipo do HPV, a colposcopia e os resultados de biópsia ou citologia — receba a conduta na hora, incluindo populações especiais (HIV, gestantes, histerectomizadas).</p>
             <div class="card-footer">
-              <a class="read-more" href="/ferramentas/conduta-colo-do-utero">Abrir ferramenta →</a>
+              <a class="read-more" href="/aplicativo/condutas/colo-do-utero">Abrir conduta →</a>
             </div>
           </div>
         </article>
@@ -199,9 +237,9 @@
     <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></span>
     <span class="tab-label">Newsletter</span>
   </a>
-  <a href="/ferramentas/" class="tab-item active">
+  <a href="/aplicativo/" class="tab-item active">
     <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-    <span class="tab-label">Ferramentas</span>
+    <span class="tab-label">Aplicativo</span>
   </a>
 </nav>
 <script>

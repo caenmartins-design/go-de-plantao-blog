@@ -2,7 +2,7 @@
   "name": "Go de Plantão — Ginecologia & Obstetrícia",
   "short_name": "Go de Plantão",
   "description": "Estudos, guidelines e revisões clínicas em Ginecologia e Obstetrícia para residentes e médicos.",
-  "start_url": "/",
+  "start_url": "/aplicativo/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
