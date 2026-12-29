@@ -122,7 +122,7 @@ function buildArticleHTML(slug, title, category, date, readTime, articleBody, me
         <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
       </a>
       <nav class="gp-menu" aria-label="Principal">
-        <a href="/">Início</a><a class="ativo" href="/#artigos">Artigos</a><a href="/ferramentas/">Ferramentas</a><a href="/newsletters.html">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+        <a href="/">Início</a><a class="ativo" href="/artigos/">Artigos</a><a href="/aplicativo/">Aplicativo</a><a href="/newsletters.html">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
       </nav>
     </div>
   </header>
@@ -194,7 +194,11 @@ ${articleBody}
   </footer>
 
 <nav class="mobile-tabbar">
-  <a href="/" class="tab-item active">
+  <a href="/" class="tab-item">
+    <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
+    <span class="tab-label">Início</span>
+  </a>
+  <a href="/artigos/" class="tab-item active">
     <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
     <span class="tab-label">Artigos</span>
   </a>
@@ -202,9 +206,9 @@ ${articleBody}
     <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></span>
     <span class="tab-label">Newsletter</span>
   </a>
-  <a href="/ferramentas/" class="tab-item">
+  <a href="/aplicativo/" class="tab-item">
     <span class="icon-wrap"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-    <span class="tab-label">Ferramentas</span>
+    <span class="tab-label">Aplicativo</span>
   </a>
 </nav>
 <script>

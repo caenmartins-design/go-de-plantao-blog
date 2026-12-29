@@ -147,8 +147,9 @@ def _ferramentas():
 
 
 def _indices_app():
-    """Página de entrada do Aplicativo e as páginas de cada seção."""
+    """Página de entrada do Aplicativo, as páginas de cada seção e a aba Artigos."""
     pags = [BASE / "aplicativo" / "index.html"] + sorted((BASE / "aplicativo").glob("*/index.html"))
+    pags.append(BASE / "artigos" / "index.html")
     return [p for p in pags if p.exists()]
 
 
@@ -193,7 +194,7 @@ def rodar(pular_alterados=False):
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": NOME, "item": f"{SITE}/"},
-                {"@type": "ListItem", "position": 2, "name": a.get("category", "Artigos"), "item": f"{SITE}/#artigos"},
+                {"@type": "ListItem", "position": 2, "name": a.get("category", "Artigos"), "item": f"{SITE}/artigos/"},
                 {"@type": "ListItem", "position": 3, "name": a["title"], "item": url},
             ],
         }]

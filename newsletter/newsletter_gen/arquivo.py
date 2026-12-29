@@ -104,7 +104,7 @@ def _pagina_lista(itens):
         <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
       </a>
       <nav class="gp-menu" aria-label="Principal">
-        <a href="/">Início</a><a href="/#artigos">Artigos</a><a href="/aplicativo/">Aplicativo</a><a class="ativo" href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+        <a href="/">Início</a><a href="/artigos/">Artigos</a><a href="/aplicativo/">Aplicativo</a><a class="ativo" href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
       </nav>
     </div>
   </header>
