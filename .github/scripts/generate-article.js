@@ -117,7 +117,7 @@ function buildArticleHTML(slug, title, category, date, readTime, articleBody, me
 
   <header class="gp-topo">
     <div class="gp-wrap">
-      <a class="gp-marca" href="/" aria-label="Go de Plantão — início">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão, início">
         <img src="/assets/logo-home.png" alt="" width="72" height="35">
         <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
       </a>
