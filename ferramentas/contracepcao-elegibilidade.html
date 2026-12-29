@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VEG94VC9YR');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qual método contraceptivo pode? Critérios de elegibilidade · Go de Plantão</title>
+  <meta name="description" content="Marque as condições da paciente e veja a categoria de cada método contraceptivo (1 a 4) pelos critérios de elegibilidade do CDC 2024, com as diferenças da OMS 2025." />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <style>
+    :root{--c1:#2f8f5b;--c1bg:#e4f3ea;--c2:#3a78b2;--c2bg:#e4eef7;--c3:#b5790a;--c3bg:#fbf0d9;--c4:#c0392b;--c4bg:#fbe4e1}
+    .mec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;margin:8px 0 28px}
+    @media(max-width:900px){.mec{grid-template-columns:1fr}}
+    .painel{background:var(--white);border:1px solid var(--borda);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+    .painel h2{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.5px;text-transform:uppercase;color:var(--azul);margin:0 0 10px}
+    .busca{width:100%;padding:10px 12px;border:1px solid var(--borda);border-radius:10px;font:inherit;margin-bottom:10px}
+    .grupo{border-top:1px solid var(--borda);padding:8px 0}
+    .grupo>button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;font-weight:700;color:var(--tinta);padding:4px 0}
+    .grupo>button .n{color:var(--magenta);font-weight:700}
+    .grupo .itens{display:none;padding:4px 0 2px}
+    .grupo.aberto .itens{display:block}
+    .grupo.busca-ativa .itens{display:block}
+    .item{display:flex;gap:8px;align-items:flex-start;padding:5px 2px;font-size:15px;line-height:1.35;cursor:pointer}
+    .item input{margin-top:3px;accent-color:var(--magenta);flex:none}
+    .escondido{display:none!important}
+    .resumo{position:sticky;top:16px}
+    @media(max-width:900px){.resumo{position:static}}
+    .marcadas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:20px}
+    .chip{background:var(--magenta-light);color:var(--magenta-dark);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
+    .chip:after{content:" ×"}
+    .vazio{color:#6b6b72;font-size:14px}
+    .metodos{display:grid;gap:10px}
+    .met{border-radius:12px;padding:10px 12px;border-left:6px solid #bbb;background:#f6f6f4}
+    .met .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .met .nome{font-weight:700}
+    .met .cat{font-family:var(--f-display);font-size:26px;line-height:1;min-width:44px;text-align:right}
+    .met .porque{font-size:13.5px;margin-top:6px;line-height:1.4}
+    .met .porque div{margin-top:3px}
+    .met .oms{font-size:12.5px;margin-top:6px;color:#5b4a00;background:#fff6d6;border-radius:8px;padding:4px 8px}
+    .k1{border-color:var(--c1);background:var(--c1bg)}.k1 .cat{color:var(--c1)}
+    .k2{border-color:var(--c2);background:var(--c2bg)}.k2 .cat{color:var(--c2)}
+    .k3{border-color:var(--c3);background:var(--c3bg)}.k3 .cat{color:var(--c3)}
+    .k4{border-color:var(--c4);background:var(--c4bg)}.k4 .cat{color:var(--c4)}
+    .legenda{display:grid;gap:4px;font-size:13px;margin-top:14px}
+    .legenda span b{display:inline-block;width:20px;text-align:center;border-radius:6px;color:#fff;margin-right:6px}
+    .uso{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 12px}
+    .limpar{all:unset;cursor:pointer;color:var(--azul);font-size:14px;text-decoration:underline;margin-left:auto}
+  </style>
+<!-- seo:inicio -->
+  <link rel="canonical" href="https://godeplantao.com.br/ferramentas/contracepcao-elegibilidade" />
+  <meta property="og:site_name" content="GO de Plantão" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Qual método contraceptivo pode? Critérios de elegibilidade · Go de Plantão" />
+  <meta property="og:description" content="Marque as condições da paciente e veja a categoria de cada método contraceptivo (1 a 4) pelos critérios de elegibilidade do CDC 2024, com as diferenças da OMS 2025." />
+  <meta property="og:url" content="https://godeplantao.com.br/ferramentas/contracepcao-elegibilidade" />
+  <meta property="og:image" content="https://godeplantao.com.br/assets/og-godeplantao.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "MedicalWebPage",
+    "WebApplication"
+   ],
+   "@id": "https://godeplantao.com.br/ferramentas/contracepcao-elegibilidade#ferramenta",
+   "name": "Qual método contraceptivo pode? Critérios de elegibilidade · Go de Plantão",
+   "description": "Marque as condições da paciente e veja a categoria de cada método contraceptivo (1 a 4) pelos critérios de elegibilidade do CDC 2024, com as diferenças da OMS 2025.",
+   "url": "https://godeplantao.com.br/ferramentas/contracepcao-elegibilidade",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Qualquer navegador",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+   },
+   "inLanguage": "pt-BR",
+   "audience": {
+    "@type": "MedicalAudience",
+    "audienceType": "Clinician"
+   },
+   "author": {
+    "@type": "Person",
+    "@id": "https://godeplantao.com.br/#autor",
+    "name": "Carlos Martins",
+    "honorificPrefix": "Prof.",
+    "jobTitle": "Médico e professor de Ginecologia e Obstetrícia",
+    "identifier": {
+     "@type": "PropertyValue",
+     "propertyID": "CRM-SP",
+     "value": "175773"
+    },
+    "url": "https://godeplantao.com.br/",
+    "sameAs": [
+     "https://www.instagram.com/godeplantao/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   },
+   "isPartOf": {
+    "@id": "https://godeplantao.com.br/#site"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://godeplantao.com.br/#org",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://godeplantao.com.br/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.instagram.com/godeplantao/"
+   ],
+   "founder": {
+    "@id": "https://godeplantao.com.br/#autor"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://godeplantao.com.br/#site",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "inLanguage": "pt-BR",
+   "description": "Evidência em Ginecologia e Obstetrícia, pronta para o plantão: artigos, diretrizes, ferramentas interativas de conduta e newsletter semanal para residentes e médicos.",
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   }
+  }
+ ]
+}
+  </script>
+<!-- seo:fim -->
+</head>
+<body>
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão, início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/#artigos">Artigos</a><a class="ativo" href="/ferramentas/">Ferramentas</a><a href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="article-breadcrumb" style="margin-top:28px"><a href="/">Blog</a> › <a href="/ferramentas/">Ferramentas</a></nav>
+    <div class="article-header">
+      <span class="article-category">Ferramenta interativa · Contracepção</span>
+      <h1 class="article-title">Qual método contraceptivo pode?</h1>
+      <div class="article-meta"><span>Critérios de elegibilidade do CDC 2024, com as diferenças da OMS 2025</span><span>✍️ Prof. Carlos Martins · CRM-SP 175773</span></div>
+      <div class="article-divider"></div>
+    </div>
+
+    <p style="margin:0 0 14px">Marque as condições da paciente. Para cada método aparece a categoria mais restritiva entre as condições marcadas e qual condição puxou essa categoria. Quando a OMS, que o Brasil segue, classifica diferente, o valor dela aparece em amarelo.</p>
+
+    <div class="mec">
+      <section class="painel">
+        <h2>Condições da paciente</h2>
+        <input class="busca" id="busca" type="search" placeholder="Buscar condição (ex.: enxaqueca, hipertensão, amamentando)" autocomplete="off">
+        <div id="lista"></div>
+      </section>
+      <section class="painel resumo">
+        <h2>Resultado por método</h2>
+        <div class="uso"><label><input type="checkbox" id="continua"> Ela já usa o método (vale a categoria de continuação)</label><button class="limpar" id="limpar" type="button">Limpar</button></div>
+        <div class="marcadas" id="marcadas"></div>
+        <div class="metodos" id="metodos"></div>
+        <div class="legenda" id="legenda"></div>
+      </section>
+    </div>
+
+    <p class="tool-colophon">Fonte principal: Nguyen AT, Curtis KM, Tepper NK et al. U.S. Medical Eligibility Criteria for Contraceptive Use, 2024. MMWR Recomm Rep 2024;73(RR-4) (<a href="https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1.htm" target="_blank" rel="noopener">CDC</a>), Apêndice K, Tabela K1. Comparação: WHO Medical eligibility criteria for contraceptive use, 6ª edição, 2025 (<a href="https://www.who.int/publications/i/item/9789240115583" target="_blank" rel="noopener">OMS</a>). Ferramenta de apoio à decisão; não substitui a leitura das fontes nem o julgamento clínico.</p>
+  </div>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+const DADOS = {"metodos": [{"id": "cobre", "nome": "DIU de cobre"}, {"id": "lng", "nome": "DIU hormonal (SIU-LNG)"}, {"id": "implante", "nome": "Implante de etonogestrel"}, {"id": "dmpa", "nome": "Injetável trimestral (AMPD)"}, {"id": "pop", "nome": "Pílula só de progestagênio"}, {"id": "combinado", "nome": "Combinado hormonal (pílula, adesivo, anel)"}], "condicoes": [{"id": "idade_menarca_18", "grupo": "Idade e paridade", "nome": "Idade da menarca a menos de 18 anos", "categorias": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "2", "pop": "1", "combinado": "1"}}, {"id": "idade_18_20", "grupo": "Idade e paridade", "nome": "Idade de 18 a menos de 20 anos", "categorias": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "Para DIU a faixa da fonte é da menarca a menos de 20 anos (categoria 2)."}, {"id": "idade_40_45", "grupo": "Idade e paridade", "nome": "Idade de 40 a 45 anos", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}}, {"id": "idade_45", "grupo": "Idade e paridade", "nome": "Idade acima de 45 anos", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "2", "pop": "1", "combinado": "2"}}, {"id": "nulipara", "grupo": "Idade e paridade", "nome": "Nuliparidade", "categorias": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "amam_lt21", "grupo": "Pós-parto e amamentação", "nome": "Amamentando, menos de 21 dias pós-parto", "categorias": {"cobre": null, "lng": null, "implante": "2", "dmpa": "2", "pop": "2", "combinado": "4"}, "nota": "Para DIU, usar as linhas de pós-parto para DIU (tempo desde a dequitação)."}, {"id": "amam_21_30", "grupo": "Pós-parto e amamentação", "nome": "Amamentando, 21 a menos de 30 dias pós-parto (com ou sem fatores de risco para TEV)", "categorias": {"cobre": null, "lng": null, "implante": "2", "dmpa": "2", "pop": "2", "combinado": "3"}, "nota": "Para DIU, usar as linhas de pós-parto para DIU.", "diverge_oms_cdc": {"oms": {"implante": "2", "dmpa": "2", "pop": "2", "combinado": "4"}, "nota": "A OMS usa outros cortes: amamentando com menos de 6 semanas, combinado 4."}}, {"id": "amam_30_42_com_risco", "grupo": "Pós-parto e amamentação", "nome": "Amamentando, 30 a 42 dias pós-parto, com outros fatores de risco para TEV", "categorias": {"cobre": null, "lng": null, "implante": "1", "dmpa": "2", "pop": "1", "combinado": "3"}, "nota": "Fatores de risco para TEV: idade 35 anos ou mais, TEV prévio, trombofilia, imobilidade, transfusão no parto, cardiomiopatia periparto, IMC 30 ou mais, hemorragia pós-parto, cesárea, pré-eclâmpsia ou tabagismo. Para DIU, usar as linhas de pós-parto para DIU.", "diverge_oms_cdc": {"oms": {"implante": "2", "dmpa": "2", "pop": "2", "combinado": "4"}, "nota": "OMS: amamentando com menos de 6 semanas, progestagênios 2 e combinado 4."}}, {"id": "amam_30_42_sem_risco", "grupo": "Pós-parto e amamentação", "nome": "Amamentando, 30 a 42 dias pós-parto, sem outros fatores de risco para TEV", "categorias": {"cobre": null, "lng": null, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}, "nota": "Para DIU, usar as linhas de pós-parto para DIU.", "diverge_oms_cdc": {"oms": {"implante": "2", "dmpa": "2", "pop": "2", "combinado": "4"}, "nota": "OMS: amamentando com menos de 6 semanas, progestagênios 2 e combinado 4."}}, {"id": "amam_gt42", "grupo": "Pós-parto e amamentação", "nome": "Amamentando, mais de 42 dias pós-parto", "categorias": {"cobre": null, "lng": null, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}, "nota": "Para DIU, usar as linhas de pós-parto para DIU.", "diverge_oms_cdc": {"oms": {"implante": "1", "dmpa": "1", "pop": "1", "combinado": "3"}, "nota": "OMS: de 6 semanas a menos de 6 meses (amamentação predominante) combinado 3; a partir de 6 meses combinado 2."}}, {"id": "nao_amam_lt21", "grupo": "Pós-parto e amamentação", "nome": "Não amamentando, menos de 21 dias pós-parto", "categorias": {"cobre": null, "lng": null, "implante": "1", "dmpa": "2", "pop": "1", "combinado": "4"}, "nota": "Para DIU, usar as linhas de pós-parto para DIU.", "diverge_oms_cdc": {"oms": {"implante": "1", "dmpa": "1", "pop": "1", "combinado": "3 sem outros fatores de risco para TEV; 4 com fatores de risco"}, "nota": "OMS: AMPD 1; combinado 3 ou 4 conforme fatores de risco para TEV."}}, {"id": "nao_amam_21_42_com_risco", "grupo": "Pós-parto e amamentação", "nome": "Não amamentando, 21 a 42 dias pós-parto, com outros fatores de risco para TEV", "categorias": {"cobre": null, "lng": null, "implante": "1", "dmpa": "2", "pop": "1", "combinado": "3"}, "nota": "Para DIU, usar as linhas de pós-parto para DIU.", "diverge_oms_cdc": {"oms": {"implante": "1", "dmpa": "1", "pop": "1", "combinado": "3"}, "nota": "OMS: AMPD 1."}}, {"id": "nao_amam_21_42_sem_risco", "grupo": "Pós-parto e amamentação", "nome": "Não amamentando, 21 a 42 dias pós-parto, sem outros fatores de risco para TEV", "categorias": {"cobre": null, "lng": null, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}, "nota": "Para DIU, usar as linhas de pós-parto para DIU."}, {"id": "nao_amam_gt42", "grupo": "Pós-parto e amamentação", "nome": "Não amamentando, mais de 42 dias pós-parto", "categorias": {"cobre": null, "lng": null, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "pp_diu_lt10min", "grupo": "Pós-parto e amamentação", "nome": "Pós-parto para DIU: inserção em menos de 10 minutos após a dequitação (inclui cesárea)", "categorias": {"cobre": "2", "lng": "2", "implante": null, "dmpa": null, "pop": null, "combinado": null}, "nota": "Linha específica de DIU; para os demais métodos, usar as linhas de amamentação ou não amamentação.", "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "1 se não amamenta; 2 se amamenta"}, "nota": "OMS usa o corte de menos de 48 horas, incluindo inserção imediata após a dequitação."}}, {"id": "pp_diu_10min_4sem", "grupo": "Pós-parto e amamentação", "nome": "Pós-parto para DIU: de 10 minutos após a dequitação a menos de 4 semanas", "categorias": {"cobre": "2", "lng": "2", "implante": null, "dmpa": null, "pop": null, "combinado": null}, "diverge_oms_cdc": {"oms": {"cobre": "3", "lng": "3"}, "nota": "OMS: de 48 horas a menos de 4 semanas, categoria 3 (até 48 horas, ver linha anterior)."}}, {"id": "pp_diu_ge4sem", "grupo": "Pós-parto e amamentação", "nome": "Pós-parto para DIU: 4 semanas ou mais", "categorias": {"cobre": "1", "lng": "1", "implante": null, "dmpa": null, "pop": null, "combinado": null}}, {"id": "sepse_puerperal", "grupo": "Pós-parto e amamentação", "nome": "Sepse puerperal", "categorias": {"cobre": "4", "lng": "4", "implante": null, "dmpa": null, "pop": null, "combinado": null}}, {"id": "aborto_1tri", "grupo": "Pós-aborto", "nome": "Pós-aborto de primeiro trimestre (cirúrgico ou espontâneo sem intervenção)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "aborto_1tri_medicamentoso", "grupo": "Pós-aborto", "nome": "Pós-aborto medicamentoso de primeiro trimestre", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1/2", "pop": "1", "combinado": "1"}, "nota": "AMPD: categoria 1 após completar o aborto ou se o esquema não teve mifepristona; categoria 2 se aplicado junto com o início da mifepristona (pode reduzir levemente a eficácia do aborto)."}, {"id": "aborto_2tri", "grupo": "Pós-aborto", "nome": "Pós-aborto de segundo trimestre", "categorias": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "aborto_septico", "grupo": "Pós-aborto", "nome": "Imediatamente após aborto séptico", "categorias": {"cobre": "4", "lng": "4", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "tabag_lt35", "grupo": "Tabagismo e obesidade", "nome": "Tabagista com menos de 35 anos", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}}, {"id": "tabag_35_lt15", "grupo": "Tabagismo e obesidade", "nome": "Tabagista com 35 anos ou mais, menos de 15 cigarros por dia", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "3"}}, {"id": "tabag_35_ge15", "grupo": "Tabagismo e obesidade", "nome": "Tabagista com 35 anos ou mais, 15 ou mais cigarros por dia", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "4"}}, {"id": "imc30", "grupo": "Tabagismo e obesidade", "nome": "Obesidade (IMC 30 kg/m² ou mais)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}, "nota": "O risco de trombose sobe com a soma de fatores (obesidade, idade 40 ou mais, diabetes, tabagismo, história familiar de trombose, dislipidemia); não se somam categorias de forma simples."}, {"id": "imc30_adolescente", "grupo": "Tabagismo e obesidade", "nome": "Obesidade (IMC 30 ou mais) da menarca a menos de 18 anos", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "2", "pop": "1", "combinado": "2"}}, {"id": "bariatrica_restritiva", "grupo": "Cirurgia", "nome": "Cirurgia bariátrica restritiva (banda, gastroplastia, sleeve)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "bariatrica_disabsortiva", "grupo": "Cirurgia", "nome": "Cirurgia bariátrica disabsortiva (bypass em Y de Roux, derivação biliopancreática)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "3", "combinado": {"oral": "3", "adesivo_anel": "1"}}, "nota": "Preocupação com redução da absorção dos métodos orais."}, {"id": "cirurgia_maior_imobilizacao", "grupo": "Cirurgia", "nome": "Cirurgia de grande porte com imobilização prolongada", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "2", "pop": "1", "combinado": "4"}, "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "4"}, "nota": "OMS: progestagênios e DIU hormonal categoria 2."}}, {"id": "cirurgia_maior_sem_imob", "grupo": "Cirurgia", "nome": "Cirurgia de grande porte sem imobilização prolongada", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}}, {"id": "multiplos_fr_cv", "grupo": "Doença cardiovascular", "nome": "Múltiplos fatores de risco para doença cardiovascular aterosclerótica (idade, tabagismo, diabetes, hipertensão, dislipidemia)", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "3/4"}, "nota": "Combinado 3 ou 4 conforme o número e a gravidade dos fatores; não se somam categorias de forma simples."}, {"id": "has_controlada", "grupo": "Doença cardiovascular", "nome": "Hipertensão adequadamente controlada", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "2", "pop": "1", "combinado": "3"}, "nota": "Classificações de hipertensão pressupõem ausência de outros fatores de risco cardiovascular. Uma única medida não basta para classificar como hipertensa."}, {"id": "has_140_159", "grupo": "Doença cardiovascular", "nome": "Pressão sistólica 140 a 159 ou diastólica 90 a 99 mmHg", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "2", "pop": "1", "combinado": "3"}}, {"id": "has_160_100", "grupo": "Doença cardiovascular", "nome": "Pressão sistólica 160 ou mais ou diastólica 100 ou mais mmHg", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "4"}}, {"id": "has_doenca_vascular", "grupo": "Doença cardiovascular", "nome": "Hipertensão com doença vascular", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "4"}}, {"id": "has_gestacional_previa", "grupo": "Doença cardiovascular", "nome": "História de hipertensão na gestação (pressão atual normal)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}}, {"id": "cardiopatia_isquemica", "grupo": "Doença cardiovascular", "nome": "Cardiopatia isquêmica atual ou prévia", "categorias": {"cobre": "1", "lng": {"I": "2", "C": "3"}, "implante": {"I": "2", "C": "3"}, "dmpa": "3", "pop": {"I": "2", "C": "3"}, "combinado": "4"}}, {"id": "avc", "grupo": "Doença cardiovascular", "nome": "AVC prévio", "categorias": {"cobre": "1", "lng": "2", "implante": {"I": "2", "C": "3"}, "dmpa": "3", "pop": {"I": "2", "C": "3"}, "combinado": "4"}}, {"id": "valvopatia_nao_complicada", "grupo": "Doença cardiovascular", "nome": "Valvopatia não complicada", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}}, {"id": "valvopatia_complicada", "grupo": "Doença cardiovascular", "nome": "Valvopatia complicada (hipertensão pulmonar, risco de fibrilação atrial, endocardite prévia)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "2", "pop": "1", "combinado": "4"}, "diverge_oms_cdc": {"oms": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "4"}, "nota": "OMS: DIUs categoria 2 (com esclarecimento sobre profilaxia de endocardite); AMPD 1."}}, {"id": "tev_anticoag_terapeutica", "grupo": "Tromboembolismo venoso", "nome": "TVP/TEP atual ou prévia em anticoagulação terapêutica (inclui TEV agudo)", "categorias": {"cobre": "2", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "3"}, "nota": "Na anticoagulação, o DIU de cobre pode piorar o sangramento; o DIU hormonal pode ajudar a controlá-lo. O CDC 2024 não tem linha separada para TEV agudo sem anticoagulação.", "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "4"}, "nota": "OMS, TEV em anticoagulação estabelecida: combinado 4, cobre 1. OMS, TEV agudo: cobre 1, DIU hormonal 3, implante 3, AMPD 3, pílula de progestagênio 3, combinado 4."}}, {"id": "tev_profilatica_alto_risco", "grupo": "Tromboembolismo venoso", "nome": "TVP/TEP prévia em anticoagulação profilática, alto risco de recorrência", "categorias": {"cobre": "2", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "4"}, "nota": "Alto risco: trombofilia, câncer ativo (exceto pele não melanoma) ou TEV recorrente."}, {"id": "tev_profilatica_baixo_risco", "grupo": "Tromboembolismo venoso", "nome": "TVP/TEP prévia em anticoagulação profilática, baixo risco de recorrência", "categorias": {"cobre": "2", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "3"}}, {"id": "tev_previo_alto_risco", "grupo": "Tromboembolismo venoso", "nome": "TVP/TEP prévia sem anticoagulação, alto risco de recorrência", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "4"}, "nota": "Alto risco: TEV associado a estrogênio, à gestação ou idiopático, trombofilia, câncer ativo ou TEV recorrente.", "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "4"}, "nota": "OMS (história de TVP/TEP, sem subdivisão por risco): AMPD 2."}}, {"id": "tev_previo_baixo_risco", "grupo": "Tromboembolismo venoso", "nome": "TVP/TEP prévia sem anticoagulação, baixo risco de recorrência", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "3"}, "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "4"}, "nota": "OMS: qualquer história de TVP/TEP, combinado 4."}}, {"id": "tev_historia_familiar", "grupo": "Tromboembolismo venoso", "nome": "História familiar de TVP/TEP (parente de primeiro grau)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}}, {"id": "trombofilia", "grupo": "Tromboembolismo venoso", "nome": "Mutações trombogênicas conhecidas (fator V de Leiden, mutação da protrombina, deficiência de proteína C, S ou antitrombina, síndrome antifosfolípide)", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "4"}, "nota": "Rastreio de rotina para trombofilia antes de iniciar contracepção não é indicado.", "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "4"}, "nota": "OMS: AMPD 2."}}, {"id": "varizes", "grupo": "Tromboembolismo venoso", "nome": "Varizes", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "tvs", "grupo": "Tromboembolismo venoso", "nome": "Trombose venosa superficial (aguda ou prévia)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "2", "pop": "1", "combinado": "3"}, "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}, "nota": "OMS: combinado 2 e AMPD 1."}}, {"id": "les_aaf", "grupo": "Doenças reumáticas", "nome": "LES com anticorpos antifosfolípides positivos ou desconhecidos", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "4"}, "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "3", "implante": "3", "dmpa": "3", "pop": "3", "combinado": "4"}, "nota": "OMS: DIU hormonal, implante e pílula de progestagênio categoria 3."}}, {"id": "les_plaquetopenia", "grupo": "Doenças reumáticas", "nome": "LES com plaquetopenia grave", "categorias": {"cobre": {"I": "3", "C": "2"}, "lng": "2", "implante": "2", "dmpa": {"I": "3", "C": "2"}, "pop": "2", "combinado": "2"}}, {"id": "les_imunossupressao", "grupo": "Doenças reumáticas", "nome": "LES em imunossupressão", "categorias": {"cobre": {"I": "2", "C": "1"}, "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "2"}}, {"id": "les_sem_outros", "grupo": "Doenças reumáticas", "nome": "LES sem anticorpos antifosfolípides, plaquetopenia grave ou imunossupressão", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "2"}}, {"id": "enxaqueca_sem_aura", "grupo": "Condições neurológicas", "nome": "Enxaqueca sem aura (inclui enxaqueca menstrual)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}, "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": {"I": "1", "C": "2"}, "combinado": "menos de 35 anos: I 2, C 3; 35 anos ou mais: I 3, C 4"}, "nota": "A OMS separa por idade no combinado e mantém categoria 2 para a maioria dos progestagênios."}}, {"id": "enxaqueca_com_aura", "grupo": "Condições neurológicas", "nome": "Enxaqueca com aura", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "4"}, "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": {"I": "2", "C": "3"}, "implante": {"I": "2", "C": "3"}, "dmpa": {"I": "2", "C": "3"}, "pop": {"I": "2", "C": "3"}, "combinado": "4"}, "nota": "OMS: progestagênios e DIU hormonal I 2, C 3."}}, {"id": "epilepsia", "grupo": "Condições neurológicas", "nome": "Epilepsia (sem anticonvulsivante indutor enzimático)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "Se usa anticonvulsivante, ver interações medicamentosas."}, {"id": "anticonvulsivante_indutor", "grupo": "Interações medicamentosas", "nome": "Anticonvulsivantes indutores enzimáticos (fenitoína, carbamazepina, barbitúricos, primidona, topiramato, oxcarbazepina)", "categorias": {"cobre": "1", "lng": "1", "implante": "2", "dmpa": "1", "pop": "3", "combinado": "3"}, "nota": "A interação não é prejudicial, mas reduz a eficácia dos métodos orais e do implante."}, {"id": "lamotrigina", "grupo": "Interações medicamentosas", "nome": "Lamotrigina em monoterapia", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "3"}, "nota": "Vale só para lamotrigina em monoterapia junto com o combinado. Esquemas que associam lamotrigina a antiepiléptico não indutor (ex.: valproato) não interagem com o combinado."}, {"id": "rifampicina", "grupo": "Interações medicamentosas", "nome": "Rifampicina ou rifabutina", "categorias": {"cobre": "1", "lng": "1", "implante": "2", "dmpa": "1", "pop": "3", "combinado": "3"}, "nota": "Reduz a eficácia de pílulas e implante; a do AMPD não é afetada. Se escolher pílula combinada, usar ao menos 30 mcg de etinilestradiol."}, {"id": "sangramento_inexplicado", "grupo": "Trato reprodutivo", "nome": "Sangramento vaginal inexplicado (suspeito de doença grave) antes da avaliação", "categorias": {"cobre": {"I": "4", "C": "2"}, "lng": {"I": "4", "C": "2"}, "implante": "3", "dmpa": "3", "pop": "2", "combinado": "2"}, "nota": "Avaliar antes de iniciar; se houver suspeita de gestação ou doença grave, investigar."}, {"id": "sangramento_intenso", "grupo": "Trato reprodutivo", "nome": "Sangramento intenso ou prolongado (padrão regular ou irregular)", "categorias": {"cobre": "2", "lng": {"I": "1", "C": "2"}, "implante": "2", "dmpa": "2", "pop": "2", "combinado": "1"}}, {"id": "endometriose", "grupo": "Trato reprodutivo", "nome": "Endometriose", "categorias": {"cobre": "2", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "dismenorreia_grave", "grupo": "Trato reprodutivo", "nome": "Dismenorreia grave", "categorias": {"cobre": "2", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "miomas", "grupo": "Trato reprodutivo", "nome": "Miomas uterinos", "categorias": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "Se o mioma distorce a cavidade de forma incompatível com o DIU, usar a linha de cavidade uterina distorcida (DIU 4). Com sangramento intenso, usar também essa condição.", "diverge_oms_cdc": {"oms": {"cobre": "1 sem distorção da cavidade; 4 com distorção", "lng": "1 sem distorção da cavidade; 4 com distorção", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "A OMS separa mioma com e sem distorção da cavidade."}}, {"id": "cavidade_distorcida", "grupo": "Trato reprodutivo", "nome": "Cavidade uterina distorcida (anomalia congênita ou adquirida, incluindo mioma, incompatível com o DIU)", "categorias": {"cobre": "4", "lng": "4", "implante": null, "dmpa": null, "pop": null, "combinado": null}, "nota": "Linha específica de DIU; não restringe os outros métodos."}, {"id": "nic", "grupo": "Trato reprodutivo", "nome": "Neoplasia intraepitelial cervical (NIC)", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "1", "combinado": "2"}}, {"id": "cancer_colo", "grupo": "Trato reprodutivo", "nome": "Câncer de colo do útero aguardando tratamento", "categorias": {"cobre": {"I": "4", "C": "2"}, "lng": {"I": "4", "C": "2"}, "implante": "2", "dmpa": "2", "pop": "1", "combinado": "2"}}, {"id": "hiperplasia_endometrial", "grupo": "Trato reprodutivo", "nome": "Hiperplasia endometrial", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "cancer_endometrio", "grupo": "Trato reprodutivo", "nome": "Câncer de endométrio", "categorias": {"cobre": {"I": "4", "C": "2"}, "lng": {"I": "4", "C": "2"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "cancer_ovario", "grupo": "Trato reprodutivo", "nome": "Câncer de ovário", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "diverge_oms_cdc": {"oms": {"cobre": {"I": "3", "C": "2"}, "lng": {"I": "3", "C": "2"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "OMS: DIUs I 3, C 2."}}, {"id": "dtg_suspeita_1tri", "grupo": "Trato reprodutivo", "nome": "Doença trofoblástica gestacional suspeita, logo após esvaziamento, útero de primeiro trimestre", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "A OMS não tem esta subdivisão."}, {"id": "dtg_suspeita_2tri", "grupo": "Trato reprodutivo", "nome": "Doença trofoblástica gestacional suspeita, logo após esvaziamento, útero de segundo trimestre", "categorias": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "A OMS não tem esta subdivisão."}, {"id": "dtg_hcg_indetectavel", "grupo": "Trato reprodutivo", "nome": "Doença trofoblástica gestacional confirmada com beta-hCG indetectável", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "diverge_oms_cdc": {"oms": {"cobre": "3", "lng": "3", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "OMS: beta-hCG decrescente ou indetectável, DIUs 3."}}, {"id": "dtg_hcg_decrescente", "grupo": "Trato reprodutivo", "nome": "Doença trofoblástica gestacional confirmada com beta-hCG em queda", "categorias": {"cobre": {"I": "2", "C": "1"}, "lng": {"I": "2", "C": "1"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "diverge_oms_cdc": {"oms": {"cobre": "3", "lng": "3", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "OMS: DIUs 3."}}, {"id": "dtg_persistente_sem_intrauterina", "grupo": "Trato reprodutivo", "nome": "Beta-hCG persistentemente elevado ou doença maligna, sem evidência de doença intrauterina", "categorias": {"cobre": {"I": "2", "C": "1"}, "lng": {"I": "2", "C": "1"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "diverge_oms_cdc": {"oms": {"cobre": "4", "lng": "4", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "OMS: beta-hCG persistentemente elevado ou doença maligna, DIUs 4 (sem subdivisão por doença intrauterina)."}}, {"id": "dtg_persistente_com_intrauterina", "grupo": "Trato reprodutivo", "nome": "Beta-hCG persistentemente elevado ou doença maligna, com evidência ou suspeita de doença intrauterina", "categorias": {"cobre": {"I": "4", "C": "2"}, "lng": {"I": "4", "C": "2"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "diverge_oms_cdc": {"oms": {"cobre": "4", "lng": "4", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "OMS: DIUs 4, sem separar início e continuação."}}, {"id": "nodulo_mama", "grupo": "Mama", "nome": "Nódulo mamário sem diagnóstico", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "2"}, "nota": "Avaliar o nódulo o quanto antes."}, {"id": "historia_familiar_cancer_mama", "grupo": "Mama", "nome": "História familiar de câncer de mama", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "cancer_mama_atual", "grupo": "Mama", "nome": "Câncer de mama atual", "categorias": {"cobre": "1", "lng": "4", "implante": "4", "dmpa": "4", "pop": "4", "combinado": "4"}}, {"id": "cancer_mama_previo", "grupo": "Mama", "nome": "Câncer de mama prévio, sem evidência de doença há 5 anos", "categorias": {"cobre": "1", "lng": "3", "implante": "3", "dmpa": "3", "pop": "3", "combinado": "3"}}, {"id": "dip_atual", "grupo": "Infecções", "nome": "Doença inflamatória pélvica atual", "categorias": {"cobre": {"I": "4", "C": "2"}, "lng": {"I": "4", "C": "2"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "Em usuária de DIU, tratar a DIP com antibiótico; em geral o DIU não precisa ser retirado se ela quiser continuar."}, {"id": "dip_previa_sem_gestacao", "grupo": "Infecções", "nome": "DIP prévia sem gestação posterior", "categorias": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "ist_cervicite", "grupo": "Infecções", "nome": "Cervicite purulenta atual ou infecção por clamídia ou gonococo", "categorias": {"cobre": {"I": "4", "C": "2"}, "lng": {"I": "4", "C": "2"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "Em usuária de DIU, tratar a infecção; o DIU pode permanecer."}, {"id": "vaginite", "grupo": "Infecções", "nome": "Vaginite (inclui tricomoníase e vaginose bacteriana)", "categorias": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "alto_risco_hiv", "grupo": "Infecções", "nome": "Alto risco de infecção pelo HIV", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "hiv_tarv_bem", "grupo": "Infecções", "nome": "HIV, clinicamente bem, em terapia antirretroviral", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "Para métodos hormonais, conferir interações com o esquema antirretroviral (ex.: efavirenz e alguns inibidores de protease reduzem a eficácia de implante e pílulas).", "diverge_oms_cdc": {"oms": {"cobre": "2", "lng": "2", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "OMS: HIV assintomático ou leve (estágio 1 ou 2), DIUs 2; com antirretrovirais (ITRN, ITRNN, IP, inibidores de integrase), DIUs I 2/3 e C 2."}}, {"id": "hiv_nao_bem", "grupo": "Infecções", "nome": "HIV, não clinicamente bem ou sem terapia antirretroviral", "categorias": {"cobre": {"I": "2", "C": "1"}, "lng": {"I": "2", "C": "1"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "diverge_oms_cdc": {"oms": {"cobre": {"I": "3", "C": "2"}, "lng": {"I": "3", "C": "2"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "OMS: HIV grave ou avançado (estágio 3 ou 4), DIUs I 3, C 2."}}, {"id": "tb_pelvica", "grupo": "Infecções", "nome": "Tuberculose pélvica", "categorias": {"cobre": {"I": "4", "C": "3"}, "lng": {"I": "4", "C": "3"}, "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}, "nota": "Se em uso de rifampicina, ver interações medicamentosas."}, {"id": "diabetes_sem_vascular", "grupo": "Endócrinas", "nome": "Diabetes sem doença vascular (insulinodependente ou não)", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "2"}}, {"id": "diabetes_nefro_retino_neuro", "grupo": "Endócrinas", "nome": "Diabetes com nefropatia, retinopatia ou neuropatia", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "3/4"}, "nota": "Combinado 3 ou 4 conforme a gravidade da doença."}, {"id": "diabetes_vascular_20anos", "grupo": "Endócrinas", "nome": "Diabetes com outra doença vascular ou com mais de 20 anos de duração", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "3/4"}, "nota": "Combinado 3 ou 4 conforme a gravidade da doença."}, {"id": "vesicula_sintomatica_atual", "grupo": "Gastrointestinais e hepáticas", "nome": "Doença da vesícula sintomática atual", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "3"}}, {"id": "vesicula_tratamento_clinico", "grupo": "Gastrointestinais e hepáticas", "nome": "Doença da vesícula sintomática em tratamento clínico", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "3"}}, {"id": "vesicula_colecistectomia", "grupo": "Gastrointestinais e hepáticas", "nome": "Doença da vesícula tratada com colecistectomia", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "2"}}, {"id": "colestase_aco", "grupo": "Gastrointestinais e hepáticas", "nome": "História de colestase associada a anticoncepcional combinado", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "3"}}, {"id": "hepatite_aguda", "grupo": "Gastrointestinais e hepáticas", "nome": "Hepatite viral aguda ou em crise", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": {"I": "3/4", "C": "2"}}, "nota": "Início do combinado 3 ou 4 conforme a gravidade."}, {"id": "cirrose_compensada", "grupo": "Gastrointestinais e hepáticas", "nome": "Cirrose compensada (função hepática normal)", "categorias": {"cobre": "1", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "cirrose_descompensada", "grupo": "Gastrointestinais e hepáticas", "nome": "Cirrose descompensada (função hepática alterada)", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "4"}, "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "3", "implante": "3", "dmpa": "3", "pop": "3", "combinado": "4"}, "nota": "OMS: DIU hormonal, implante e pílula de progestagênio 3."}}, {"id": "hiperplasia_nodular_focal", "grupo": "Gastrointestinais e hepáticas", "nome": "Hiperplasia nodular focal hepática", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "2", "pop": "2", "combinado": "2"}}, {"id": "adenoma_hepatocelular", "grupo": "Gastrointestinais e hepáticas", "nome": "Adenoma hepatocelular", "categorias": {"cobre": "1", "lng": "2", "implante": "2", "dmpa": "3", "pop": "2", "combinado": "4"}, "diverge_oms_cdc": {"oms": {"cobre": "1", "lng": "3", "implante": "3", "dmpa": "3", "pop": "3", "combinado": "4"}, "nota": "OMS: DIU hormonal, implante e pílula de progestagênio 3."}}, {"id": "tumor_hepatico_maligno", "grupo": "Gastrointestinais e hepáticas", "nome": "Tumor hepático maligno (carcinoma hepatocelular)", "categorias": {"cobre": "1", "lng": "3", "implante": "3", "dmpa": "3", "pop": "3", "combinado": "4"}}, {"id": "talassemia", "grupo": "Hematológicas", "nome": "Talassemia", "categorias": {"cobre": "2", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}, {"id": "falciforme", "grupo": "Hematológicas", "nome": "Doença falciforme", "categorias": {"cobre": "2", "lng": "1", "implante": "1", "dmpa": "2/3", "pop": "1", "combinado": "4"}, "nota": "AMPD 2 ou 3 conforme a gravidade da doença e o risco de trombose. DIU de cobre 2 pela preocupação com perda sanguínea.", "diverge_oms_cdc": {"oms": {"cobre": "2", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "2"}, "nota": "OMS: combinado 2 e AMPD 1 (o CDC 2024 elevou o combinado para 4)."}}, {"id": "anemia_ferropriva", "grupo": "Hematológicas", "nome": "Anemia ferropriva", "categorias": {"cobre": "2", "lng": "1", "implante": "1", "dmpa": "1", "pop": "1", "combinado": "1"}}], "definicoes_categorias": {"1": "Sem restrição ao uso do método.", "2": "Benefícios geralmente superam os riscos teóricos ou comprovados.", "3": "Riscos teóricos ou comprovados geralmente superam os benefícios.", "4": "Risco inaceitável para a saúde: o método não deve ser usado."}};
+(function(){
+  const M = DADOS.metodos, C = DADOS.condicoes, DEF = DADOS.definicoes_categorias;
+  const marcadas = new Set();
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // valor -> {txt, n} ; n = número usado para comparar (o pior dígito)
+  function ler(v, cont){
+    if (v === null || v === undefined) return null;
+    if (typeof v === 'object'){
+      if ('I' in v || 'C' in v){
+        const x = cont ? v.C : v.I;
+        return {txt: (cont ? 'C' : 'I') + ' ' + x + ' (I ' + v.I + ' · C ' + v.C + ')', n: maior(x)};
+      }
+      const partes = Object.entries(v).map(([k,x]) => k.replace('_',' / ') + ': ' + x);
+      return {txt: partes.join(' · '), n: Math.max(...Object.values(v).map(maior))};
+    }
+    return {txt: String(v), n: maior(v)};
+  }
+  function maior(s){ const d = String(s).match(/[1-4]/g); return d ? Math.max(...d.map(Number)) : 0; }
+
+  // lista de condições por grupo
+  const grupos = {};
+  C.forEach(c => (grupos[c.grupo] = grupos[c.grupo] || []).push(c));
+  const lista = $('lista');
+  Object.keys(grupos).forEach(g => {
+    const div = document.createElement('div'); div.className = 'grupo';
+    div.innerHTML = '<button type="button"><span>' + esc(g) + '</span><span class="n" data-n></span></button><div class="itens"></div>';
+    div.querySelector('button').onclick = () => div.classList.toggle('aberto');
+    const itens = div.querySelector('.itens');
+    grupos[g].forEach(c => {
+      const l = document.createElement('label'); l.className = 'item'; l.dataset.busca = (c.nome + ' ' + g).toLowerCase();
+      l.innerHTML = '<input type="checkbox" value="' + c.id + '"><span>' + esc(c.nome) + '</span>';
+      l.querySelector('input').onchange = e => { e.target.checked ? marcadas.add(c.id) : marcadas.delete(c.id); render(); };
+      itens.appendChild(l);
+    });
+    lista.appendChild(div);
+  });
+
+  $('busca').oninput = e => {
+    const q = e.target.value.trim().toLowerCase();
+    lista.querySelectorAll('.grupo').forEach(g => {
+      let algum = false;
+      g.querySelectorAll('.item').forEach(i => { const ok = !q || i.dataset.busca.includes(q); i.classList.toggle('escondido', !ok); if (ok) algum = true; });
+      g.classList.toggle('busca-ativa', !!q); g.classList.toggle('escondido', !!q && !algum);
+    });
+  };
+  $('continua').onchange = render;
+  $('limpar').onclick = () => { marcadas.clear(); lista.querySelectorAll('input').forEach(i => i.checked = false); render(); };
+
+  $('legenda').innerHTML = ['1','2','3','4'].map(k => '<span><b style="background:var(--c' + k + ')">' + k + '</b>' + esc(DEF[k]) + '</span>').join('');
+
+  function render(){
+    const cont = $('continua').checked;
+    const sel = C.filter(c => marcadas.has(c.id));
+    lista.querySelectorAll('.grupo').forEach(g => {
+      const n = [...g.querySelectorAll('input')].filter(i => i.checked).length;
+      g.querySelector('[data-n]').textContent = n ? n : '';
+    });
+    $('marcadas').innerHTML = sel.length ? sel.map(c => '<span class="chip" data-id="' + c.id + '">' + esc(c.nome) + '</span>').join('') : '<span class="vazio">Nenhuma condição marcada: todos os métodos são categoria 1 até você marcar algo.</span>';
+    $('marcadas').querySelectorAll('.chip').forEach(ch => ch.onclick = () => { marcadas.delete(ch.dataset.id); const i = lista.querySelector('input[value="' + ch.dataset.id + '"]'); if (i) i.checked = false; render(); });
+
+    $('metodos').innerHTML = M.map(m => {
+      let pior = 1, motivos = [], oms = [], naoAplica = [];
+      sel.forEach(c => {
+        const r = ler(c.categorias[m.id], cont);
+        if (!r){ naoAplica.push(c); return; }
+        if (r.n > pior){ pior = r.n; motivos = []; }
+        if (r.n === pior && r.n > 1) motivos.push({c, r});
+        const d = c.diverge_oms_cdc;
+        if (d && d.oms && d.oms[m.id] !== undefined){
+          const vo = typeof d.oms[m.id] === 'object' ? JSON.stringify(d.oms[m.id]).replace(/[{}"]/g,'').replace(/,/g,' · ') : d.oms[m.id];
+          const rc = ler(c.categorias[m.id], cont);
+          if (!rc || String(vo) !== String(c.categorias[m.id])) oms.push(esc(c.nome) + ': OMS ' + esc(vo));
+        }
+      });
+      let porque = motivos.map(x => '<div>• ' + esc(x.c.nome) + ': <b>' + esc(x.r.txt) + '</b>' + (x.c.nota ? '<br><small>' + esc(x.c.nota) + '</small>' : '') + '</div>').join('');
+      if (naoAplica.length) porque += '<div><small>Sem classificação para este método em: ' + naoAplica.map(c => esc(c.nome)).join('; ') + (naoAplica[0].nota ? ' (' + esc(naoAplica[0].nota) + ')' : '') + '</small></div>';
+      return '<div class="met k' + pior + '"><div class="top"><span class="nome">' + esc(m.nome) + '</span><span class="cat">' + pior + '</span></div>' +
+        (porque ? '<div class="porque">' + porque + '</div>' : '') +
+        (oms.length ? '<div class="oms">Diferença na OMS 2025: ' + oms.join('; ') + '</div>' : '') + '</div>';
+    }).join('');
+  }
+  render();
+})();
+</script>
+</body>
+</html>

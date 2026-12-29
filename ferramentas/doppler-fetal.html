@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VEG94VC9YR');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doppler fetal por semana: percentil de cada vaso (curvas FMF) · Go de Plantão</title>
+  <meta name="description" content="Digite a idade gestacional e o IP de cada vaso: artéria umbilical, cerebral média, relação cerebroplacentária, uterinas e ducto venoso. Sai o percentil, se está alterado e o estágio da restrição de crescimento (protocolo de Barcelona)." />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <style>
+    .dop{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;margin:8px 0 28px}
+    @media(max-width:900px){.dop{grid-template-columns:1fr}}
+    .painel{background:var(--white);border:1px solid var(--borda);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+    .painel h2{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.5px;text-transform:uppercase;color:var(--azul);margin:0 0 10px}
+    .campo{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--borda)}
+    .campo:first-of-type{border-top:0}
+    .campo label{font-weight:700;font-size:15px}
+    .campo small{display:block;font-weight:400;color:#6b6b72;font-size:12.5px}
+    .campo input,.campo select{font:inherit;padding:8px 10px;border:1px solid var(--borda);border-radius:10px;width:120px;background:#fff}
+    .campo select{width:170px}
+    .ig{display:flex;gap:6px;align-items:center}
+    .ig input{width:64px}
+    .res{display:grid;gap:10px}
+    .vaso{border-radius:12px;padding:10px 12px;border-left:6px solid #bbb;background:#f6f6f4}
+    .vaso.ok{border-color:#2f8f5b;background:#e4f3ea}
+    .vaso.alt{border-color:#c0392b;background:#fbe4e1}
+    .vaso .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+    .vaso .nome{font-weight:700}
+    .vaso .pct{font-family:var(--f-display);font-size:22px}
+    .vaso.ok .pct{color:#2f8f5b}.vaso.alt .pct{color:#c0392b}
+    .vaso .det{font-size:13px;margin-top:4px;color:#3a3a40}
+    .estagio{border-radius:12px;padding:14px;margin-top:4px;background:var(--azul-light);border-left:6px solid var(--azul)}
+    .estagio.e1{background:#fbf0d9;border-color:#b5790a}
+    .estagio.e2,.estagio.e3,.estagio.e4{background:#fbe4e1;border-color:#c0392b}
+    .estagio h3{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+    .estagio ul{margin:6px 0 0 18px;padding:0;font-size:14.5px}
+    .aviso{font-size:13px;color:#6b6b72;margin-top:10px}
+  </style>
+<!-- seo:inicio -->
+  <link rel="canonical" href="https://godeplantao.com.br/ferramentas/doppler-fetal" />
+  <meta property="og:site_name" content="GO de Plantão" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Doppler fetal por semana: percentil de cada vaso (curvas FMF) · Go de Plantão" />
+  <meta property="og:description" content="Digite a idade gestacional e o IP de cada vaso: artéria umbilical, cerebral média, relação cerebroplacentária, uterinas e ducto venoso. Sai o percentil, se está alterado e o estágio da restrição de crescimento (protocolo de Barcelona)." />
+  <meta property="og:url" content="https://godeplantao.com.br/ferramentas/doppler-fetal" />
+  <meta property="og:image" content="https://godeplantao.com.br/assets/og-godeplantao.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "MedicalWebPage",
+    "WebApplication"
+   ],
+   "@id": "https://godeplantao.com.br/ferramentas/doppler-fetal#ferramenta",
+   "name": "Doppler fetal por semana: percentil de cada vaso (curvas FMF) · Go de Plantão",
+   "description": "Digite a idade gestacional e o IP de cada vaso: artéria umbilical, cerebral média, relação cerebroplacentária, uterinas e ducto venoso. Sai o percentil, se está alterado e o estágio da restrição de crescimento (protocolo de Barcelona).",
+   "url": "https://godeplantao.com.br/ferramentas/doppler-fetal",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Qualquer navegador",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+   },
+   "inLanguage": "pt-BR",
+   "audience": {
+    "@type": "MedicalAudience",
+    "audienceType": "Clinician"
+   },
+   "author": {
+    "@type": "Person",
+    "@id": "https://godeplantao.com.br/#autor",
+    "name": "Carlos Martins",
+    "honorificPrefix": "Prof.",
+    "jobTitle": "Médico e professor de Ginecologia e Obstetrícia",
+    "identifier": {
+     "@type": "PropertyValue",
+     "propertyID": "CRM-SP",
+     "value": "175773"
+    },
+    "url": "https://godeplantao.com.br/",
+    "sameAs": [
+     "https://www.instagram.com/godeplantao/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   },
+   "isPartOf": {
+    "@id": "https://godeplantao.com.br/#site"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://godeplantao.com.br/#org",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://godeplantao.com.br/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.instagram.com/godeplantao/"
+   ],
+   "founder": {
+    "@id": "https://godeplantao.com.br/#autor"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://godeplantao.com.br/#site",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "inLanguage": "pt-BR",
+   "description": "Evidência em Ginecologia e Obstetrícia, pronta para o plantão: artigos, diretrizes, ferramentas interativas de conduta e newsletter semanal para residentes e médicos.",
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   }
+  }
+ ]
+}
+  </script>
+<!-- seo:fim -->
+</head>
+<body>
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão, início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/#artigos">Artigos</a><a class="ativo" href="/ferramentas/">Ferramentas</a><a href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="article-breadcrumb" style="margin-top:28px"><a href="/">Blog</a> › <a href="/ferramentas/">Ferramentas</a></nav>
+    <div class="article-header">
+      <span class="article-category">Ferramenta interativa · Medicina fetal</span>
+      <h1 class="article-title">Doppler fetal por semana</h1>
+      <div class="article-meta"><span>Curvas de referência da Fetal Medicine Foundation · estágios pelo protocolo de Barcelona</span><span>✍️ Prof. Carlos Martins · CRM-SP 175773</span></div>
+      <div class="article-divider"></div>
+    </div>
+
+    <p style="margin:0 0 14px">Digite a idade gestacional e o IP de cada vaso que você mediu. Os campos podem ficar em branco. Para cada vaso sai o percentil, o p5, o p50 e o p95 daquela semana e se está alterado. Com o percentil do peso fetal, a ferramenta mostra o estágio da restrição de crescimento.</p>
+
+    <div class="dop">
+      <section class="painel">
+        <h2>Dados do exame</h2>
+        <div class="campo"><label>Idade gestacional<small>de 20+0 a 41+6 semanas</small></label><div class="ig"><input id="sem" type="number" min="20" max="41" placeholder="sem" inputmode="numeric"> + <input id="dia" type="number" min="0" max="6" placeholder="dias" inputmode="numeric"></div></div>
+        <div class="campo"><label>IP da artéria umbilical</label><input id="ua" type="number" step="0.01" min="0" inputmode="decimal"></div>
+        <div class="campo"><label>Diástole na umbilical</label><select id="uad"><option value="presente">Presente</option><option value="ausente">Ausente</option><option value="reversa">Reversa</option></select></div>
+        <div class="campo"><label>IP da artéria cerebral média</label><input id="mca" type="number" step="0.01" min="0" inputmode="decimal"></div>
+        <div class="campo"><label>IP da uterina direita</label><input id="utd" type="number" step="0.01" min="0" inputmode="decimal"></div>
+        <div class="campo"><label>IP da uterina esquerda<small>a ferramenta calcula o IP médio</small></label><input id="ute" type="number" step="0.01" min="0" inputmode="decimal"></div>
+        <div class="campo"><label>IPV do ducto venoso</label><input id="dv" type="number" step="0.01" min="0" inputmode="decimal"></div>
+        <div class="campo"><label>Onda a do ducto venoso</label><select id="dva"><option value="presente">Presente</option><option value="ausente">Ausente</option><option value="reversa">Reversa</option></select></div>
+        <div class="campo"><label>Istmo aórtico<small>opcional; só o sentido do fluxo diastólico</small></label><select id="aoi"><option value="">Não avaliado ou anterógrado</option><option value="reverso">Fluxo diastólico reverso</option></select></div>
+        <div class="campo"><label>Percentil do peso fetal estimado<small>da curva que você usa no laudo</small></label><select id="pfe"><option value="">Não informado</option><option value="ge10">Igual ou acima do p10</option><option value="3a10">Entre o p3 e o p10</option><option value="lt3">Abaixo do p3</option></select></div>
+        <div class="campo"><label>Cardiotocografia</label><select id="ctg"><option value="">Não feita ou normal</option><option value="alt">Alterada (STV menor que 3 ms na computadorizada ou desacelerações espontâneas)</option></select></div>
+      </section>
+      <section class="painel">
+        <h2>Resultado</h2>
+        <div class="res" id="res"><p class="aviso" style="margin:0">Preencha a idade gestacional e pelo menos um vaso.</p></div>
+        <div id="est"></div>
+        <p class="aviso">Alterado: umbilical acima do p95, cerebral média abaixo do p5, relação cerebroplacentária abaixo do p5, uterinas acima do p95 e ducto venoso acima do p95. Pelo protocolo, todo sinal de Doppler deve ser confirmado pelo menos 2 vezes, de preferência com 12 h de intervalo. Com pré-eclâmpsia grave, a vigilância fetal é rigorosa em qualquer estágio.</p>
+      </section>
+    </div>
+
+    <p class="tool-colophon">Curvas: Ciobanu A, Wright A, Syngelaki A, Wright D, Akolekar R, Nicolaides KH. Fetal Medicine Foundation reference ranges for umbilical artery and middle cerebral artery pulsatility index and cerebroplacental ratio. Ultrasound Obstet Gynecol 2019;53:465-472; artérias uterinas e ducto venoso pelas equações do calculador público da Fetal Medicine Foundation. Estágios: Figueras F, Gratacós E. Update on the diagnosis and classification of fetal growth restriction and proposal of a stage-based management protocol. Fetal Diagn Ther 2014;36:86-98. Ferramenta de apoio à decisão; não substitui o julgamento clínico.</p>
+  </div>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+// Núcleo de cálculo do Doppler fetal (curvas FMF, equações do calculador público da FMF / Ciobanu 2019).
+const DOP = (function(){
+  const l10 = Math.log10;
+  function phi(z){ // CDF normal (Abramowitz-Stegun 7.1.26 via erf)
+    const t = 1/(1+0.3275911*Math.abs(z)/Math.SQRT2);
+    const y = 1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-z*z/2);
+    return z >= 0 ? (1+y)/2 : (1-y)/2;
+  }
+  // percentil como no calculador da FMF: menor n (1 a 99) com z arredondado a 3 casas <= z do percentil n; acima do p99 = 100
+  const Z3 = [-2326,-2054,-1881,-1751,-1645,-1555,-1476,-1405,-1341,-1282,-1227,-1175,-1126,-1080,-1036,-994,-954,-915,-878,-842,-806,-772,-739,-706,-674,-643,-613,-583,-553,-524,-496,-468,-440,-412,-385,-358,-332,-305,-279,-253,-228,-202,-176,-151,-126,-100,-75,-50,-25,0,25,50,75,100,126,151,176,202,228,253,279,305,332,358,385,412,440,468,496,524,553,583,613,643,674,706,739,772,806,842,878,915,954,994,1036,1080,1126,1175,1227,1282,1341,1405,1476,1555,1645,1751,1881,2054,2326];
+  function cent(z){ const r = Math.round(1000*z); for (let n=1; n<=99; n++) if (r <= Z3[n-1]) return n; return 100; }
+  const V = {
+    ua:  {nome:'Artéria umbilical (IP)', min:140, max:293,
+          med:t=>l10(1.64737123-0.003004566*t),
+          sd:t=>0.0871258999174847-0.000293587139447361*t+9.35493584242832e-7*t*t, alto:true},
+    mca: {nome:'Artéria cerebral média (IP)', min:140, max:293,
+          med:t=>0.3117131-0.007099515*t+6.345179e-5*t*t-1.442668e-7*t*t*t,
+          sd:t=>0.1707559-0.001199194*t+3.211353e-6*t*t, alto:false},
+    cpr: {nome:'Relação cerebroplacentária', min:140, max:293,
+          med:t=>-0.3564455+0.0003969296*t+3.199398e-5*t*t-9.265749e-8*t*t*t,
+          sd:t=>0.1948405-0.001220327*t+3.26213e-6*t*t, alto:false},
+    uta: {nome:'Artérias uterinas (IP médio)', min:140, max:293,
+          med:t=>0.625710181487661-0.0053761907652857*t+8.86906485714508e-6*t*t,
+          sd:t=>0.132424838-0.000104066*t, alto:true}
+  };
+  function calc(id, t, pi){
+    const v = V[id]; if (!(t>=v.min && t<=v.max) || !(pi>0)) return null;
+    const m = v.med(t), s = v.sd(t), z = (l10(pi)-m)/s;
+    const lim = k => Math.pow(10, m+k*s);
+    const pct = 100*phi(z);
+    const alterado = v.alto ? pct > 95 : pct < 5;
+    return {z, pct, c:cent(z), p5:lim(-1.645), p50:Math.pow(10,m), p95:lim(1.645), alterado};
+  }
+  function dv(t, piv){ // ducto venoso, escala raiz quadrada, IG em semanas (18 a 42)
+    const w = t/7; if (!(w>=18 && w<=42) || !(piv>0)) return null;
+    const m = 0.0002*w*w-0.019*w+1.0847, s = 0.00005*w+0.0912, z = (Math.sqrt(piv)-m)/s;
+    const lim = k => Math.pow(m+k*s,2);
+    const pct = 100*phi(z);
+    return {z, pct, c:cent(z), p5:lim(-1.645), p50:m*m, p95:lim(1.645), alterado: pct > 95};
+  }
+  return {calc, dv, V, phi, cent};
+})();
+
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return v > 0 ? v : null; };
+  const f2 = x => x.toFixed(2).replace('.', ',');
+  const pctTxt = c => c > 99 ? 'acima do p99' : 'p' + c;
+
+  const ESTAGIOS = {
+    0: {t:'Pequeno para a idade gestacional (PIG)', c:'', itens:['Peso entre o p3 e o p10 com Doppler normal (afastadas causas infecciosas e genéticas).','Doppler e crescimento a cada 2 semanas.','Indução do parto com 40 semanas; preparo do colo com sonda de Foley pode ser recomendado.']},
+    1: {t:'Restrição de crescimento: estágio I', c:'e1', itens:['Pequenez grave ou insuficiência placentária leve (peso abaixo do p3, relação cerebroplacentária ou cerebral média abaixo do p5, umbilical ou uterinas acima do p95).','Vigilância semanal.','Parto com 37 semanas, por indução (sonda de Foley recomendada). O risco de sofrimento fetal intraparto é maior.']},
+    2: {t:'Restrição de crescimento: estágio II', c:'e2', itens:['Insuficiência placentária grave (diástole ausente na umbilical ou fluxo diastólico reverso no istmo aórtico).','Vigilância 2 vezes por semana (a cada 2 a 3 dias).','Parto com 34 semanas. A cesárea eletiva é uma opção razoável: na indução, mais de 50% acabam em cesárea de urgência.']},
+    3: {t:'Restrição de crescimento: estágio III', c:'e3', itens:['Baixa suspeita de acidose fetal (diástole reversa na umbilical ou IP do ducto venoso acima do p95).','Vigilância a cada 24 a 48 h.','Parto com 30 semanas, por cesárea.']},
+    4: {t:'Restrição de crescimento: estágio IV', c:'e4', itens:['Alta suspeita de acidose fetal (onda a ausente ou reversa no ducto venoso, STV menor que 3 ms ou desacelerações espontâneas).','Vigilância a cada 12 a 24 h até o parto.','Parto a partir de 26 semanas, por cesárea, em centro terciário, com corticoide. Antes de 26 a 28 semanas, aconselhar os pais com equipe multiprofissional; o limite pode ser ajustado à sobrevida sem sequelas do serviço.']}
+  };
+
+  function linha(nome, r, valor){
+    return '<div class="vaso ' + (r.alterado ? 'alt' : 'ok') + '"><div class="top"><span class="nome">' + nome + ': ' + f2(valor) + '</span><span class="pct">' + pctTxt(r.c) + '</span></div>' +
+      '<div class="det">' + (r.alterado ? 'Alterado' : 'Normal') + ' · nesta semana: p5 ' + f2(r.p5) + ' · p50 ' + f2(r.p50) + ' · p95 ' + f2(r.p95) + ' · z ' + r.z.toFixed(2).replace('.', ',') + '</div></div>';
+  }
+
+  function render(){
+    const s = parseInt($('sem').value, 10), d = parseInt($('dia').value || '0', 10);
+    const out = [], est = $('est'); est.innerHTML = '';
+    if (!(s >= 20 && s <= 41) || !(d >= 0 && d <= 6)){ $('res').innerHTML = '<p class="aviso" style="margin:0">Preencha a idade gestacional (20+0 a 41+6) e pelo menos um vaso.</p>'; return; }
+    const t = s*7 + d;
+    const ua = num('ua'), mca = num('mca'), utd = num('utd'), ute = num('ute'), dv = num('dv');
+    const R = {};
+    if (ua){ R.ua = DOP.calc('ua', t, ua); out.push(linha('Artéria umbilical (IP)', R.ua, ua)); }
+    if (mca){ R.mca = DOP.calc('mca', t, mca); out.push(linha('Artéria cerebral média (IP)', R.mca, mca)); }
+    if (ua && mca){ const c = mca/ua; R.cpr = DOP.calc('cpr', t, c); out.push(linha('Relação cerebroplacentária', R.cpr, c)); }
+    if (utd || ute){ const m = utd && ute ? (utd+ute)/2 : (utd || ute); R.uta = DOP.calc('uta', t, m); out.push(linha('Uterinas, IP ' + (utd && ute ? 'médio' : 'de um lado só'), R.uta, m)); }
+    if (dv){ R.dv = DOP.dv(t, dv); out.push(linha('Ducto venoso (IPV)', R.dv, dv)); }
+    const uad = $('uad').value, dva = $('dva').value;
+    if (uad !== 'presente') out.push('<div class="vaso alt"><div class="top"><span class="nome">Diástole da umbilical</span><span class="pct">' + uad + '</span></div></div>');
+    if ($('aoi').value === 'reverso') out.push('<div class="vaso alt"><div class="top"><span class="nome">Istmo aórtico</span><span class="pct">reverso</span></div></div>');
+    if (dva !== 'presente') out.push('<div class="vaso alt"><div class="top"><span class="nome">Onda a do ducto venoso</span><span class="pct">' + dva + '</span></div></div>');
+    $('res').innerHTML = out.length ? out.join('') : '<p class="aviso" style="margin:0">Digite o IP de pelo menos um vaso.</p>';
+
+    const pfe = $('pfe').value;
+    if (!pfe){ est.innerHTML = '<p class="aviso">Informe o percentil do peso fetal para ver o estágio da restrição de crescimento.</p>'; return; }
+    if (pfe === 'ge10'){ est.innerHTML = '<div class="estagio"><h3>Peso adequado</h3>Peso igual ou acima do p10: o protocolo de Barcelona de restrição de crescimento não se aplica. Interprete cada vaso pelo quadro clínico.</div>'; return; }
+    const alt = k => R[k] && R[k].alterado;
+    let e = 0;
+    if (pfe === 'lt3' || alt('cpr') || alt('ua') || alt('mca') || alt('uta')) e = 1;
+    if (uad === 'ausente' || $('aoi').value === 'reverso') e = 2;
+    if (uad === 'reversa' || alt('dv')) e = 3;
+    if (dva !== 'presente' || $('ctg').value === 'alt') e = 4;
+    const E = ESTAGIOS[e];
+    est.innerHTML = '<div class="estagio ' + E.c + '"><h3>' + E.t + '</h3><ul>' + E.itens.map(i => '<li>' + i + '</li>').join('') + '</ul></div>' +
+      (e === 0 && !(R.ua && R.mca) ? '<p class="aviso">Para afastar o estágio I, meça também a umbilical, a cerebral média e as uterinas.</p>' : '');
+  }
+  document.querySelectorAll('input,select').forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
+})();
+</script>
+</body>
+</html>
