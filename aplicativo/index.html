@@ -24,6 +24,99 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Go de Plantão" />
 
+
+  <style>
+    .app-capa{padding:10px var(--gut-r) 64px var(--gut);position:relative;overflow:hidden}
+    .app-hero{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
+    .app-selo{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid var(--ink-line);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+    .app-selo i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+    .app-hero h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;color:#fff;font-size:clamp(42px,6.4vw,78px);line-height:.98;margin:18px 0 16px;letter-spacing:.5px}
+    .app-hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .app-hero .lead{color:rgba(255,255,255,.8);font-size:19px;max-width:46ch;margin:0 0 26px}
+    .app-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .app-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:18px;border:0;cursor:pointer;text-decoration:none;border-radius:16px;padding:15px 24px;transition:transform .15s,box-shadow .15s}
+    .app-btn:hover{transform:translateY(-2px)}
+    .app-btn-cheio{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(191,22,104,.35)}
+    .app-btn-vazio{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
+    .app-ok{display:none;color:#fff;background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.4);border-radius:14px;padding:12px 16px}
+    .app-mini{color:rgba(255,255,255,.6);font-size:14px;margin:16px 0 0}
+    /* celular */
+    .app-cel-wrap{display:flex;justify-content:center;position:relative}
+    .app-cel-wrap::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:var(--grad);filter:blur(70px);opacity:.45;top:50%;left:50%;transform:translate(-50%,-50%)}
+    .app-cel{position:relative;width:268px;height:548px;border-radius:44px;background:#0a0d1a;padding:11px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.12);animation:flutua 6s ease-in-out infinite}
+    .app-tela{height:100%;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#1a2140,#121729);position:relative;padding:40px 16px 16px;color:#fff}
+    .app-tela::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0a0d1a}
+    .app-tela-topo{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+    .app-tela-topo img{width:40px;height:auto}
+    .app-tela-topo b{font-family:var(--f-display);font-weight:400;font-size:17px;letter-spacing:.5px}
+    .app-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .app-tile{border-radius:18px;padding:12px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.15}
+    .app-tile svg{width:24px;height:24px}
+    .app-res{margin-top:12px;background:rgba(255,255,255,.07);border:1px solid var(--ink-line);border-radius:16px;padding:12px}
+    .app-res small{color:rgba(255,255,255,.6);font-size:11px;display:block}
+    .app-res b{font-size:15px;font-weight:400}
+    .app-barra{height:8px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+    .app-barra i{display:block;height:100%;width:72%;background:var(--grad);border-radius:5px}
+    .app-res .lin{display:flex;justify-content:space-between;align-items:baseline}
+    .app-res .pill{font-size:11px;background:rgba(74,222,128,.18);color:#86efac;border-radius:999px;padding:2px 8px}
+    @keyframes flutua{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(-2deg)}}
+    /* cores */
+    .c-azul{--c1:#2f6fb0;--c2:#5fa0d9}.c-magenta{--c1:#bf1668;--c2:#e2468f}.c-roxo{--c1:#6a58a0;--c2:#9b86d6}.c-rosa{--c1:#c23d84;--c2:#7b6aa8}
+    .app-tile{background:linear-gradient(140deg,var(--c1),var(--c2))}
+    /* vantagens */
+    .app-vant{max-width:1120px;margin:-34px auto 0;padding:0 var(--gut-r) 0 var(--gut);position:relative;z-index:2}
+    .app-vant ul{list-style:none;margin:0;padding:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(18,23,41,.12)}
+    .app-vant li{display:flex;gap:12px;align-items:center;padding:6px 8px;font-size:15px;color:var(--tinta);line-height:1.25}
+    .app-vant li span.i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--magenta);background:#fbe7f0}
+    /* seções */
+    .app-tit{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,42px);color:var(--ink);margin:0 0 6px;letter-spacing:.3px}
+    .app-sub{color:var(--tinta-2);margin:0 0 24px;font-size:17px}
+    .app-secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .app-sec{background:#fff;border-radius:22px;border:1px solid var(--borda);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+    .app-sec:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(18,23,41,.1)}
+    .app-sec-topo{display:flex;gap:16px;align-items:flex-start;padding:22px 22px 16px;text-decoration:none;color:inherit;position:relative}
+    .app-sec-topo::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+    .app-ico{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:0 10px 20px color-mix(in srgb,var(--c1) 35%,transparent)}
+    .app-conta{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c1);background:color-mix(in srgb,var(--c2) 14%,#fff);border-radius:999px;padding:2px 10px}
+    .app-sec h3{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:26px;margin:6px 0 4px;color:var(--ink);letter-spacing:.3px}
+    .app-sec p{margin:0;color:var(--tinta-2);font-size:15px;line-height:1.45}
+    .app-itens{list-style:none;margin:0;padding:0 14px 14px;display:flex;flex-direction:column;gap:6px}
+    .app-itens a,.app-itens li.breve{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--papel-2);color:var(--tinta);text-decoration:none;font-size:15.5px}
+    .app-itens a:hover{background:color-mix(in srgb,var(--c2) 14%,#fff);color:var(--c1)}
+    .app-itens a span{color:var(--c1);font-size:20px;line-height:1}
+    .app-itens li.breve{color:var(--tinta-2)}
+    .app-itens li.breve span{font-size:12px;border:1px dashed var(--borda);border-radius:999px;padding:2px 8px}
+    /* instalar */
+    .app-inst{background-color:var(--ink);background-image:var(--brilhos);border-radius:28px;color:#fff;padding:36px;display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}
+    .app-inst h2{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,44px);margin:0 0 10px;line-height:1}
+    .app-inst h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .app-inst p{color:rgba(255,255,255,.78);margin:0 0 18px}
+    .app-abas{display:inline-flex;background:rgba(255,255,255,.08);border-radius:14px;padding:4px;margin-bottom:16px}
+    .app-abas button{font:inherit;font-size:15px;border:0;background:none;color:rgba(255,255,255,.7);padding:8px 18px;border-radius:10px;cursor:pointer}
+    .app-abas button.on{background:#fff;color:var(--ink)}
+    .app-passos{list-style:none;margin:0;padding:0;display:none;flex-direction:column;gap:10px;counter-reset:p}
+    .app-passos.on{display:flex}
+    .app-passos li{counter-increment:p;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid var(--ink-line);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.35}
+    .app-passos li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--grad);font-family:var(--f-display);font-size:18px}
+    .app-passos b{color:#fff}
+    .app-pc{font-size:14px;color:rgba(255,255,255,.6);margin:14px 0 0}
+    @media (max-width:900px){
+      .app-hero{grid-template-columns:1fr;text-align:center}
+      .app-hero .lead{margin-left:auto;margin-right:auto}
+      .app-ctas{justify-content:center}
+      .app-cel{transform:scale(.86);animation:none}
+      .app-cel-wrap{margin:-30px 0 -50px}
+      .app-vant ul{grid-template-columns:repeat(2,1fr)}
+      .app-inst{grid-template-columns:1fr;padding:26px 20px}
+    }
+    @media (max-width:640px){
+      .app-secs{grid-template-columns:1fr}
+      .app-vant ul{grid-template-columns:1fr 1fr;padding:12px;gap:4px}
+      .app-vant li{font-size:13.5px;flex-direction:column;text-align:center;gap:6px}
+      .app-btn{width:100%;justify-content:center}
+    }
+    @media (prefers-reduced-motion:reduce){.app-cel{animation:none}}
+  </style>
 <!-- seo:inicio -->
   <link rel="canonical" href="https://godeplantao.com.br/aplicativo/" />
   <meta property="og:site_name" content="GO de Plantão" />
@@ -115,96 +208,134 @@
       </nav>
     </div>
   </header>
-  <section class="hero">
-    <h1>Aplicativo <span class="g">GO de Plantão</span></h1>
-    <p>Ferramentas, condutas, modelos de prescrição e orientações à paciente, com a fonte de cada recomendação.</p>
+  <section class="app-capa">
+    <div class="app-hero">
+      <div>
+        <span class="app-selo"><i></i>Aplicativo GO de Plantão · sem loja de aplicativos</span>
+        <h1>O plantão de GO <span class="g">no seu bolso</span></h1>
+        <p class="lead">Ferramentas, condutas, modelos de prescrição e orientações à paciente, com a fonte de cada recomendação. Instale na tela inicial e abra com um toque.</p>
+        <div class="app-ctas" id="app-ctas">
+          <button class="app-btn app-btn-cheio" type="button" id="inst-btn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4 15.5a1.8 1.8 0 0 1 2.8-2.3L9 15"/></svg><span id="inst-btn-txt">Instalar no celular</span></button>
+          <a class="app-btn app-btn-vazio" href="#conteudo">Ver o que tem dentro</a>
+        </div>
+        <p class="app-ok" id="inst-ok">Você já está usando o aplicativo do GO de Plantão.</p>
+        <p class="app-mini">Funciona no Android e no iPhone. Leva menos de um minuto.</p>
+      </div>
+      <div class="app-cel-wrap" aria-hidden="true">
+        <div class="app-cel"><div class="app-tela">
+          <div class="app-tela-topo"><img src="/assets/logo-home.png" alt=""><b>GO DE PLANTÃO</b></div>
+          <div class="app-grade"><div class="app-tile c-azul"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><rect x="7" y="5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>Ferramentas</span></div><div class="app-tile c-magenta"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></svg><span>Condutas</span></div><div class="app-tile c-roxo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><path d="m8.5 8.5 7 7"/></svg><span>Prescrição</span></div><div class="app-tile c-rosa"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 15.5s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/></svg><span>Orientações</span></div></div>
+          <div class="app-res">
+            <div class="lin"><small>Doppler fetal · 32 semanas</small><span class="pill">exemplo</span></div>
+            <b>IP da artéria umbilical</b>
+            <div class="app-barra"><i></i></div>
+          </div>
+          <div class="app-res">
+            <small>Conduta</small>
+            <b>Hemorragia pós-parto</b>
+            <div class="app-barra"><i style="width:45%"></i></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
   </section>
   </div>
 
+  <div class="app-vant">
+    <ul>
+      <li><span class="i"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4 15.5a1.8 1.8 0 0 1 2.8-2.3L9 15"/></svg></span>Abre com um toque, como aplicativo</li>
+      <li><span class="i"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-1.5 11a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/><path d="m4 4 16 16"/></svg></span>Sem baixar nada na loja</li>
+      <li><span class="i"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span>Atualiza sozinho a cada conteúdo novo</li>
+      <li><span class="i"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 17v4H6a2 2 0 0 1 0-4"/><path d="M9 7h6M9 11h4"/></svg></span>A fonte em cada recomendação</li>
+    </ul>
+  </div>
+
   <div class="container">
-    <section class="section" id="instalar" style="padding-bottom:0">
-      <div style="background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 6px 20px rgba(0,0,0,.06);max-width:760px">
-        <h2 style="margin:0 0 8px;font-size:22px">Leve para o plantão</h2>
-        <p id="inst-txt" style="margin:0 0 14px">Instale o GO de Plantão na tela inicial do celular e abra como um aplicativo, sem baixar nada na loja.</p>
-        <button id="inst-btn" class="btn btn-cheio" type="button" style="display:none;border:0;cursor:pointer">Instalar no celular</button>
-        <ol id="inst-ios" style="display:none;margin:6px 0 0;padding-left:22px;line-height:1.7">
-          <li>Abra esta página no <b>Safari</b>.</li>
-          <li>Toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima).</li>
-          <li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li>
-        </ol>
-        <p id="inst-outro" style="display:none;margin:0">No celular, abra <b>godeplantao.com.br/aplicativo</b> e toque em <b>Instalar no celular</b>. No Chrome do computador, use o ícone de instalar na barra de endereço.</p>
+    <section class="section" id="conteudo">
+      <h2 class="app-tit">O que tem dentro</h2>
+      <p class="app-sub">Toque numa seção para ver tudo, ou vá direto ao que precisa.</p>
+      <div class="app-secs">
+        <article class="app-sec c-azul">
+          <a class="app-sec-topo" href="/aplicativo/ferramentas/">
+            <span class="app-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><rect x="7" y="5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></span>
+            <span class="app-sec-txt"><h3>Ferramentas</h3><p>Calculadoras e fluxogramas interativos: você informa os dados e recebe o resultado na hora.</p></span>
+          </a>
+          <ul class="app-itens"><li><a href="/aplicativo/ferramentas/doppler-fetal">Doppler fetal por semana (curvas FMF)<span aria-hidden="true">›</span></a></li><li><a href="/aplicativo/ferramentas/contracepcao-elegibilidade">Elegibilidade contraceptiva<span aria-hidden="true">›</span></a></li><li><a href="/aplicativo/ferramentas/climaterio">Terapêutica hormonal no climatério<span aria-hidden="true">›</span></a></li><li><a href="/aplicativo/ferramentas/colo-do-utero">Rastreamento do colo do útero<span aria-hidden="true">›</span></a></li><li><a href="/aplicativo/ferramentas/hipotireoidismo-gestacao">Hipotireoidismo na gestação<span aria-hidden="true">›</span></a></li></ul>
+        </article>
+        <article class="app-sec c-magenta">
+          <a class="app-sec-topo" href="/aplicativo/condutas/">
+            <span class="app-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></svg></span>
+            <span class="app-sec-txt"><h3>Condutas</h3><p>A conduta da diretriz, passo a passo, com a fonte de cada recomendação.</p></span>
+          </a>
+          <ul class="app-itens"><li><a href="/aplicativo/condutas/pre-eclampsia">Pré-eclâmpsia<span aria-hidden="true">›</span></a></li><li><a href="/aplicativo/condutas/hemorragia-pos-parto">Hemorragia pós-parto<span aria-hidden="true">›</span></a></li><li><a href="/aplicativo/condutas/sangramento-primeiro-trimestre">Sangramento no 1º trimestre<span aria-hidden="true">›</span></a></li><li><a href="/aplicativo/condutas/sifilis-gestacao">Sífilis na gestação<span aria-hidden="true">›</span></a></li></ul>
+        </article>
+        <article class="app-sec c-roxo">
+          <a class="app-sec-topo" href="/aplicativo/prescricoes/">
+            <span class="app-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><path d="m8.5 8.5 7 7"/></svg></span>
+            <span class="app-sec-txt"><h3>Modelos de prescrição</h3><p>Prescrições prontas para adaptar à paciente e ao protocolo do seu serviço.</p></span>
+          </a>
+          <ul class="app-itens"><li class="breve">Pré-eclâmpsia grave<span>em breve</span></li><li class="breve">Vaginites<span>em breve</span></li></ul>
+        </article>
+        <article class="app-sec c-rosa">
+          <a class="app-sec-topo" href="/aplicativo/orientacoes/">
+            <span class="app-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 15.5s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/></svg></span>
+            <span class="app-sec-txt"><h3>Orientações à paciente</h3><p>Textos em linguagem simples para mandar à paciente.</p></span>
+          </a>
+          <ul class="app-itens"><li><a href="/aplicativo/orientacoes/pilula-esqueci">Pílula: como tomar e o que fazer se esquecer<span aria-hidden="true">›</span></a></li></ul>
+        </article>
       </div>
     </section>
-<script>
-(function(){
-  var btn=document.getElementById('inst-btn'), ios=document.getElementById('inst-ios'), outro=document.getElementById('inst-outro'), txt=document.getElementById('inst-txt'), ev=null;
-  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(standalone){txt.textContent='Você já está usando o aplicativo do GO de Plantão.';return;}
-  if(isIOS){ios.style.display='block';return;}
-  outro.style.display='block';
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;btn.style.display='inline-block';outro.style.display='none';});
-  btn.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;btn.style.display='none';});});
-  window.addEventListener('appinstalled',function(){btn.style.display='none';txt.textContent='Pronto: o GO de Plantão está na tela inicial do seu celular.';});
-})();
-</script>
-    <section class="section">
-      <div class="articles-grid">
-        <article class="article-card">
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="card-category">Ferramentas</span>
-              <span>2 peças</span>
-            </div>
-            <h2 class="card-title">Ferramentas</h2>
-            <p class="card-excerpt">Calculadoras interativas, como o Doppler fetal por semana e os critérios de elegibilidade contraceptiva.</p>
-            <div class="card-footer">
-              <a class="read-more" href="/aplicativo/ferramentas/">Abrir →</a>
-            </div>
+
+    <section class="section" id="instalar">
+      <div class="app-inst">
+        <div>
+          <h2>Instale em <span class="g">3 passos</span></h2>
+          <p>O GO de Plantão vira um ícone na tela inicial do seu celular e abre em tela cheia, sem barra do navegador.</p>
+          <button class="app-btn app-btn-cheio" type="button" id="inst-btn2" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 9.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4 15.5a1.8 1.8 0 0 1 2.8-2.3L9 15"/></svg>Instalar agora</button>
+        </div>
+        <div>
+          <div class="app-abas" role="tablist">
+            <button type="button" class="on" data-aba="android" role="tab">Android</button>
+            <button type="button" data-aba="ios" role="tab">iPhone</button>
           </div>
-        </article>
-        <article class="article-card">
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="card-category">Condutas</span>
-              <span>7 peças</span>
-            </div>
-            <h2 class="card-title">Condutas</h2>
-            <p class="card-excerpt">A conduta da diretriz, passo a passo, com a fonte de cada recomendação.</p>
-            <div class="card-footer">
-              <a class="read-more" href="/aplicativo/condutas/">Abrir →</a>
-            </div>
-          </div>
-        </article>
-        <article class="article-card">
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="card-category">Modelos de prescrição</span>
-              <span>em breve</span>
-            </div>
-            <h2 class="card-title">Modelos de prescrição</h2>
-            <p class="card-excerpt">Prescrições prontas para adaptar à paciente e ao protocolo do seu serviço.</p>
-            <div class="card-footer">
-              <a class="read-more" href="/aplicativo/prescricoes/">Abrir →</a>
-            </div>
-          </div>
-        </article>
-        <article class="article-card">
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="card-category">Orientações à paciente</span>
-              <span>1 peça</span>
-            </div>
-            <h2 class="card-title">Orientações à paciente</h2>
-            <p class="card-excerpt">Textos em linguagem simples para entregar à paciente.</p>
-            <div class="card-footer">
-              <a class="read-more" href="/aplicativo/orientacoes/">Abrir →</a>
-            </div>
-          </div>
-        </article>
+          <ol class="app-passos on" id="passos-android">
+            <li><span>Abra <b>godeplantao.com.br/aplicativo</b> no <b>Chrome</b>.</span></li>
+            <li><span>Toque em <b>Instalar no celular</b> ou, no menu <b>⋮</b>, em <b>Instalar aplicativo</b>.</span></li>
+            <li><span>Confirme. O ícone do GO de Plantão aparece na tela inicial.</span></li>
+          </ol>
+          <ol class="app-passos" id="passos-ios">
+            <li><span>Abra <b>godeplantao.com.br/aplicativo</b> no <b>Safari</b>.</span></li>
+            <li><span>Toque em <b>Compartilhar</b>, o quadrado com a seta para cima.</span></li>
+            <li><span>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</span></li>
+          </ol>
+          <p class="app-pc">No computador: no Chrome, use o ícone de instalar na barra de endereço.</p>
+        </div>
       </div>
     </section>
   </div>
+<script>
+(function(){
+  var b1=document.getElementById('inst-btn'), b2=document.getElementById('inst-btn2'), txt=document.getElementById('inst-btn-txt'), ev=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  function aba(n){
+    document.querySelectorAll('.app-abas button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-aba')===n);});
+    document.getElementById('passos-android').classList.toggle('on',n==='android');
+    document.getElementById('passos-ios').classList.toggle('on',n==='ios');
+  }
+  document.querySelectorAll('.app-abas button').forEach(function(x){x.addEventListener('click',function(){aba(x.getAttribute('data-aba'));});});
+  function irPassos(){document.getElementById('instalar').scrollIntoView({behavior:'smooth',block:'start'});}
+  if(standalone){b1.style.display='none';document.getElementById('inst-ok').style.display='block';document.getElementById('instalar').style.display='none';return;}
+  if(isIOS){aba('ios');txt.textContent='Instalar no iPhone';}
+  function instalar(){
+    if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;b2.style.display='none';});}
+    else irPassos();
+  }
+  b1.addEventListener('click',instalar); b2.addEventListener('click',instalar);
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b2.style.display='inline-flex';});
+  window.addEventListener('appinstalled',function(){b1.style.display='none';b2.style.display='none';var ok=document.getElementById('inst-ok');ok.textContent='Pronto: o GO de Plantão está na tela inicial do seu celular.';ok.style.display='block';});
+})();
+</script>
 
   <footer class="gp-rodape">
     <div class="gp-wrap">
