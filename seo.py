@@ -258,12 +258,24 @@ def rodar(pular_alterados=False):
         mexidos += _injetar(nl, _bloco(f"{SITE}/newsletter", _title(t), _meta_tag(t, "description"),
                                        "website", ld, canonical=False))
 
+    # Arquivo da newsletter: a lista (edicoes.html) e cada edição (edicoes/AAAA-MM-DD.html)
+    edicoes = sorted((BASE / "edicoes").glob("[0-9]*.html"), reverse=True)
+    ed_idx = BASE / "edicoes.html"
+    if ed_idx.exists() and ok(ed_idx):
+        mexidos += _injetar(ed_idx, f'{INI}\n  <link rel="canonical" href="{SITE}/edicoes" />\n{FIM}')
+    for e in edicoes:
+        if ok(e):
+            mexidos += _injetar(e, f'{INI}\n  <link rel="canonical" href="{SITE}/edicoes/{e.stem}" />\n{FIM}')
+
     # sitemap.xml
     hoje = datetime.now().strftime("%Y-%m-%d")
     urls = [(f"{SITE}/", hoje, "1.0"), (f"{SITE}/newsletter", hoje, "0.8")]
     urls += [(f"{SITE}/{p.parent.relative_to(BASE).as_posix()}/", hoje, "0.9") for p in _indices_app()]
     urls += [(f"{SITE}/aplicativo/{f['slug']}", hoje, "0.9") for f in ferramentas]
     urls += [(f"{SITE}/artigos/{a['slug']}", _iso(a.get("date", "")), "0.7") for a in artigos]
+    if ed_idx.exists():
+        urls.append((f"{SITE}/edicoes", hoje, "0.6"))
+    urls += [(f"{SITE}/edicoes/{e.stem}", e.stem, "0.5") for e in edicoes]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f"  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>" for u, d, p in urls]

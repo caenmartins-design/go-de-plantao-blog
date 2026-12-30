@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VEG94VC9YR');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Massa anexial: regras simples da IOTA e O-RADS US 2022 · Go de Plantão</title>
+  <meta name="description" content="Marque os achados do ultrassom. Sai o resultado das regras simples da IOTA (benigno, maligno ou inconclusivo), a categoria O-RADS US v2022 com a conduta e quando encaminhar para a oncoginecologia." />
+  <link rel="stylesheet" href="https://godeplantao.com.br/style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="https://godeplantao.com.br/icons/apple-touch-icon.png" />
+  <style>
+    .ma{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin:8px 0 28px}
+    @media(max-width:900px){.ma{grid-template-columns:1fr}}
+    .painel{background:var(--white);border:1px solid var(--borda);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+    .painel h2{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.5px;text-transform:uppercase;color:var(--azul);margin:0 0 10px}
+    .painel h3{font-size:15px;margin:14px 0 4px;color:var(--azul)}
+    .item{display:flex;gap:8px;align-items:flex-start;padding:7px 2px;font-size:15px;line-height:1.35;border-top:1px solid var(--borda);cursor:pointer}
+    .item input{margin-top:3px;accent-color:var(--magenta);flex:none}
+    .item small{display:block;color:#6b6b72;font-size:12.5px;margin-top:2px}
+    .item .cod{font-weight:700;min-width:28px}
+    .campo{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--borda)}
+    .campo label{font-weight:700;font-size:15px}
+    .campo small{display:block;font-weight:400;color:#6b6b72;font-size:12.5px}
+    .campo input,.campo select{font:inherit;padding:8px 10px;border:1px solid var(--borda);border-radius:10px;width:190px;background:#fff}
+    .oculto{display:none!important}
+    .card{border-radius:12px;padding:10px 12px;border-left:6px solid #bbb;background:#f6f6f4;margin-top:10px}
+    .card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+    .card .nome{font-weight:700}
+    .card .val{font-family:var(--f-display);font-size:24px}
+    .card .det{font-size:13.5px;margin-top:4px;color:#3a3a40;line-height:1.45}
+    .card ul{margin:6px 0 0 18px;padding:0;font-size:14px}
+    .c1{border-color:#3a78b2;background:#e4eef7}.c2{border-color:#2f8f5b;background:#e4f3ea}.c3{border-color:#b5790a;background:#fbf0d9}.c4{border-color:#d35400;background:#fbe7d6}.c5{border-color:#c0392b;background:#fbe4e1}.c0{border-color:#8a8a90;background:#efefef}
+    .c1 .val{color:#3a78b2}.c2 .val{color:#2f8f5b}.c3 .val{color:#b5790a}.c4 .val{color:#d35400}.c5 .val{color:#c0392b}
+    .fonte{font-size:12px;color:#6b6b72;margin-top:4px}
+    .aviso{font-size:13px;color:#6b6b72;margin-top:10px}
+    .diverge{font-size:12.5px;margin-top:6px;color:#5b4a00;background:#fff6d6;border-radius:8px;padding:4px 8px}
+    .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 8px}
+    @media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .figs figure{margin:0}
+    .figs img{width:100%;height:auto;border-radius:10px;display:block}
+    .figs figcaption{font-size:12.5px;line-height:1.35;margin-top:4px;color:#3a3a40}
+    .figs figcaption span{display:block;color:#6b6b72;font-size:11.5px}
+    .lista{margin:6px 0 0 18px;padding:0;font-size:14.5px;line-height:1.5}
+  </style>
+<!-- seo:inicio -->
+  <link rel="canonical" href="https://godeplantao.com.br/aplicativo/ferramentas/massa-anexial" />
+  <meta property="og:site_name" content="GO de Plantão" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Massa anexial: regras simples da IOTA e O-RADS US 2022 · Go de Plantão" />
+  <meta property="og:description" content="Marque os achados do ultrassom. Sai o resultado das regras simples da IOTA (benigno, maligno ou inconclusivo), a categoria O-RADS US v2022 com a conduta e quando encaminhar para a oncoginecologia." />
+  <meta property="og:url" content="https://godeplantao.com.br/aplicativo/ferramentas/massa-anexial" />
+  <meta property="og:image" content="https://godeplantao.com.br/assets/og-godeplantao.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "MedicalWebPage",
+    "WebApplication"
+   ],
+   "@id": "https://godeplantao.com.br/aplicativo/ferramentas/massa-anexial#ferramenta",
+   "name": "Massa anexial: regras simples da IOTA e O-RADS US 2022 · Go de Plantão",
+   "description": "Marque os achados do ultrassom. Sai o resultado das regras simples da IOTA (benigno, maligno ou inconclusivo), a categoria O-RADS US v2022 com a conduta e quando encaminhar para a oncoginecologia.",
+   "url": "https://godeplantao.com.br/aplicativo/ferramentas/massa-anexial",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Qualquer navegador",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+   },
+   "inLanguage": "pt-BR",
+   "audience": {
+    "@type": "MedicalAudience",
+    "audienceType": "Clinician"
+   },
+   "author": {
+    "@type": "Person",
+    "@id": "https://godeplantao.com.br/#autor",
+    "name": "Carlos Martins",
+    "honorificPrefix": "Prof.",
+    "jobTitle": "Médico e professor de Ginecologia e Obstetrícia",
+    "identifier": {
+     "@type": "PropertyValue",
+     "propertyID": "CRM-SP",
+     "value": "175773"
+    },
+    "url": "https://godeplantao.com.br/",
+    "sameAs": [
+     "https://www.instagram.com/godeplantao/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   },
+   "isPartOf": {
+    "@id": "https://godeplantao.com.br/#site"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://godeplantao.com.br/#org",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://godeplantao.com.br/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.instagram.com/godeplantao/"
+   ],
+   "founder": {
+    "@id": "https://godeplantao.com.br/#autor"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://godeplantao.com.br/#site",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "inLanguage": "pt-BR",
+   "description": "Evidência em Ginecologia e Obstetrícia, pronta para o plantão: artigos, diretrizes, ferramentas interativas de conduta e newsletter semanal para residentes e médicos.",
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   }
+  }
+ ]
+}
+  </script>
+<!-- seo:fim -->
+</head>
+<body>
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão, início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/artigos/">Artigos</a><a class="ativo" href="/aplicativo/">Aplicativo</a><a href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="article-breadcrumb" style="margin-top:28px"><a href="https://godeplantao.com.br/">Blog</a> › <a href="/aplicativo/ferramentas/">Ferramentas</a></nav>
+    <div class="article-header">
+      <span class="article-category">Ferramenta interativa · Ginecologia</span>
+      <h1 class="article-title">Massa anexial no ultrassom</h1>
+      <div class="article-meta"><span>Regras simples da IOTA, O-RADS US v2022 e quando encaminhar</span><span>✍️ Prof. Carlos Martins · CRM-SP 175773</span></div>
+      <div class="article-divider"></div>
+    </div>
+
+    <p style="margin:0 0 14px">Em dois passos. Primeiro, marque as características B (benignas) e M (malignas) das regras simples da IOTA. Depois, descreva a lesão pelo léxico do O-RADS para ver a categoria de risco e a conduta. As duas classificações se completam: as regras simples dizem benigno, maligno ou inconclusivo; o O-RADS dá a faixa de risco e o seguimento.</p>
+
+    <div class="ma">
+      <section class="painel">
+        <h2>Passo 1 · Regras simples da IOTA</h2>
+        <h3>Características B (benignidade)</h3>
+        <label class="item"><input type="checkbox" data-b="1"><span class="cod">B1</span><span>Cisto unilocular<small>Uma só loja, sem septos e sem componente sólido. Estroma ovariano normal não conta como sólido.</small></span></label>
+        <label class="item"><input type="checkbox" data-b="2"><span class="cod">B2</span><span>Componente sólido com maior diâmetro menor que 7 mm<small>Só conta como sólido o que tem pelo menos 3 mm em alguma medida.</small></span></label>
+        <label class="item"><input type="checkbox" data-b="3"><span class="cod">B3</span><span>Sombra acústica<small>Perda real de sinal vinda de dentro da lesão. Sombra de borda (refração na parede arredondada) não conta.</small></span></label>
+        <label class="item"><input type="checkbox" data-b="4"><span class="cod">B4</span><span>Tumor multilocular liso com maior diâmetro menor que 100 mm<small>Multilocular: pelo menos um septo e nenhum componente sólido.</small></span></label>
+        <label class="item"><input type="checkbox" data-b="5"><span class="cod">B5</span><span>Sem fluxo ao Doppler (escore de cor 1)<small>Nenhum sinal de Doppler colorido ou de amplitude na lesão.</small></span></label>
+        <h3>Características M (malignidade)</h3>
+        <label class="item"><input type="checkbox" data-m="1"><span class="cod">M1</span><span>Tumor sólido irregular<small>Sólido: 80% ou mais do volume. Irregular: ângulos agudos, lobulações ou espículas no contorno, ou cisto interno com parede irregular.</small></span></label>
+        <label class="item"><input type="checkbox" data-m="2"><span class="cod">M2</span><span>Ascite<small>Líquido fora do fundo de saco: entre bexiga e útero, acima do fundo uterino ou no espaço hepatorrenal (Morrison).</small></span></label>
+        <label class="item"><input type="checkbox" data-m="3"><span class="cod">M3</span><span>Pelo menos 4 projeções papilares<small>Projeção papilar: componente sólido que se projeta para dentro do cisto com altura de 3 mm ou mais.</small></span></label>
+        <label class="item"><input type="checkbox" data-m="4"><span class="cod">M4</span><span>Tumor multilocular-sólido irregular com maior diâmetro de 100 mm ou mais<small>Multilocular-sólido: pelo menos um septo e um ou mais componentes sólidos.</small></span></label>
+        <label class="item"><input type="checkbox" data-m="5"><span class="cod">M5</span><span>Fluxo muito intenso (escore de cor 4)<small>Sinal de Doppler abundante. Vale a área mais vascularizada da lesão.</small></span></label>
+        <p class="fonte">Características: Timmerman et al., BMJ 2010 (validação prospectiva das regras de 2008). Definições dos termos: consenso IOTA atualizado, Ultrasound Obstet Gynecol 2026.</p>
+      </section>
+
+      <section class="painel">
+        <h2>Resultado das regras simples</h2>
+        <div id="iota"><p class="aviso" style="margin:0">Marque as características encontradas.</p></div>
+
+        <h2 style="margin-top:22px">Passo 2 · O-RADS US v2022</h2>
+        <div class="campo"><label>Status menopausal<small>pós: 1 ano ou mais de amenorreia</small></label><select id="menop"><option value="pre">Pré-menopausa</option><option value="posI">Pós-menopausa inicial (menos de 5 anos)</option><option value="posT">Pós-menopausa tardia (5 anos ou mais)</option></select></div>
+        <div class="campo"><label>Tipo de lesão</label><select id="tipo">
+          <option value="">Escolha</option>
+          <optgroup label="Sem lesão ou fisiológico">
+            <option value="incompleta">Avaliação incompleta (limitação técnica)</option>
+            <option value="normal">Ovário normal, sem lesão</option>
+            <option value="fisiologico">Folículo (até 3 cm) ou corpo lúteo</option>
+          </optgroup>
+          <optgroup label="Lesões benignas clássicas">
+            <option value="hemorragico">Cisto hemorrágico típico</option>
+            <option value="dermoide">Cisto dermoide típico</option>
+            <option value="endometrioma">Endometrioma típico</option>
+            <option value="paraovariano">Cisto paraovariano típico</option>
+            <option value="inclusao">Cisto de inclusão peritoneal típico</option>
+            <option value="hidrossalpinge">Hidrossalpinge típica</option>
+          </optgroup>
+          <optgroup label="Cisto sem componente sólido">
+            <option value="simples">Cisto simples (unilocular, anecoico, parede lisa)</option>
+            <option value="uniNaoSimples">Unilocular liso, não simples (ecos internos ou septo incompleto)</option>
+            <option value="uniIrreg">Unilocular com parede irregular (menos de 3 mm)</option>
+            <option value="biloc">Bilocular (2 lojas)</option>
+            <option value="multi">Multilocular (3 lojas ou mais)</option>
+          </optgroup>
+          <optgroup label="Com componente sólido">
+            <option value="uniSol">Unilocular com componente sólido</option>
+            <option value="multiSol">Bi ou multilocular com componente sólido</option>
+            <option value="solido">Lesão sólida (80% ou mais sólida)</option>
+          </optgroup>
+        </select></div>
+        <div class="campo oculto" id="f-tam"><label>Maior diâmetro (cm)</label><input id="tam" type="number" step="0.1" min="0" inputmode="decimal"></div>
+        <div class="campo oculto" id="f-cont"><label>Contorno<small>parede interna ou septos nos cistos; contorno externo nos sólidos</small></label><select id="cont"><option value="liso">Liso</option><option value="irreg">Irregular</option></select></div>
+        <div class="campo oculto" id="f-cs"><label>Escore de cor</label><select id="cs"><option value="1">1 · sem fluxo</option><option value="2">2 · fluxo mínimo</option><option value="3">3 · fluxo moderado</option><option value="4">4 · fluxo muito intenso</option></select></div>
+        <div class="campo oculto" id="f-pap"><label>Componente sólido</label><select id="pap"><option value="lt4">Menos de 4 projeções papilares, ou sólido que não é papila</option><option value="ge4">4 ou mais projeções papilares</option></select></div>
+        <div class="campo oculto" id="f-som"><label>Sombra acústica<small>difusa ou ampla, não artefato de refração</small></label><select id="som"><option value="nao">Não</option><option value="sim">Sim</option></select></div>
+        <div class="campo"><label>Ascite ou nódulos peritoneais<small>sem outra causa que explique</small></label><select id="asc"><option value="nao">Não</option><option value="sim">Sim</option></select></div>
+        <div id="orads"></div>
+        <p class="aviso">Escore de cor: 1 sem fluxo, 2 fluxo mínimo, 3 moderado, 4 muito intenso. Bilocular: 2 lojas; multilocular: 3 ou mais. Componente sólido: projeta-se 3 mm ou mais para dentro do cisto; coágulo e conteúdo de dermoide não contam como sólido. Status menopausal incerto ou histerectomia: use idade acima de 50 anos como pós-menopausa (inicial de 50 a 54 anos, tardia a partir de 55).</p>
+      </section>
+    </div>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Exemplos no ultrassom</h2>
+      <div class="figs">
+        <figure><img src="/assets/figuras/09-unilocular.jpg" alt="Cisto unilocular com conteúdo homogêneo em vidro fosco" loading="lazy"><figcaption>Cisto unilocular com conteúdo em vidro fosco (endometrioma). Exemplo de B1.<span>Imagem: Estratégia MED, aula Tumores anexiais.</span></figcaption></figure>
+        <figure><img src="/assets/figuras/09-sombra-acustica.jpg" alt="Massa ovariana com sombra acústica posterior" loading="lazy"><figcaption>Massa com sombra acústica posterior (teratoma). Exemplo de B3.<span>Imagem: Estratégia MED, aula Tumores anexiais.</span></figcaption></figure>
+        <figure><img src="/assets/figuras/09-multilocular.jpg" alt="Cisto multilocular com septos finos" loading="lazy"><figcaption>Cisto multilocular de septos finos, sem componente sólido. Se liso e menor que 100 mm, é B4.<span>Imagem: Estratégia MED, aula Tumores anexiais.</span></figcaption></figure>
+        <figure><img src="/assets/figuras/09-unilocular-solido-papilas.jpg" alt="Cisto unilocular com projeções papilares" loading="lazy"><figcaption>Cisto unilocular com componentes sólidos que se projetam para dentro do cisto. Conte as papilas: 4 ou mais é M3.<span>Imagem: Estratégia MED, aula Tumores anexiais.</span></figcaption></figure>
+        <figure><img src="/assets/figuras/09-multilocular-solido.jpg" alt="Cisto multilocular com componente sólido" loading="lazy"><figcaption>Cisto multilocular-sólido. Se irregular e com 100 mm ou mais, é M4.<span>Imagem: Estratégia MED, aula Tumores anexiais.</span></figcaption></figure>
+        <figure><img src="/assets/figuras/09-solido.jpg" alt="Massa ovariana sólida" loading="lazy"><figcaption>Lesão sólida. Com contorno irregular, é M1.<span>Imagem: Estratégia MED, aula Tumores anexiais.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Quando encaminhar para a oncoginecologia</h2>
+      <p style="margin:0;font-size:14.5px">O posicionamento da Febrasgo (2020) reproduz os critérios do ACOG. Encaminhe quando houver um ou mais:</p>
+      <ul class="lista">
+        <li>CA-125 elevado, características de malignidade no ultrassom, ascite, massa pélvica nodular ou fixa, ou sinais de metástase abdominal ou a distância (vale para pré e pós-menopausa).</li>
+        <li>Escore alto em um teste formal de risco: índice de risco de malignidade (IRM), ROMA, ensaio de índice multivariado ou um dos modelos de ultrassom da IOTA.</li>
+        <li>Pelo O-RADS US: categoria 4, conduta do ginecologista com consulta ao oncoginecologista ou só pelo oncoginecologista; categoria 5, oncoginecologista.</li>
+        <li>Regras simples da IOTA com resultado maligno.</li>
+      </ul>
+      <p class="fonte">Febrasgo Position Statement nº 1, julho de 2020; ACR O-RADS US v2022.</p>
+      <h3>CA-125</h3>
+      <ul class="lista">
+        <li>Não precisa ser pedido em toda mulher na pré-menopausa com diagnóstico de cisto simples no ultrassom.</li>
+        <li>Acima de 200 U/mL: discutir com o oncoginecologista.</li>
+        <li>É inespecífico: sobe em doenças benignas da pré-menopausa e está normal em menos da metade dos carcinomas iniciais. Um valor normal não afasta câncer. Use junto com a imagem e a clínica, não sozinho.</li>
+      </ul>
+      <p class="fonte">Febrasgo Position Statement nº 1, 2020. O IRM combina ultrassom, status menopausal e CA-125; no ponto de corte 200, sensibilidade de 85% e especificidade de 97% nos estudos citados pela Febrasgo.</p>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Pré-menopausa e pós-menopausa</h2>
+      <ul class="lista">
+        <li><b>Risco:</b> o câncer de ovário é raro antes dos 50 anos e o risco sobe depois da menopausa. Mesmo assim, a maioria das massas da pós-menopausa é benigna (cistoadenomas, por exemplo). Na menacme, cistos simples e hemorrágicos são em geral fisiológicos (Febrasgo 2020).</li>
+        <li><b>Cisto simples pelo O-RADS:</b> até 3 cm na pré-menopausa é folículo (O-RADS 1). Na pós-menopausa, até 3 cm não precisa de seguimento; de 3 a 5 cm, ultrassom em 12 meses (na pré, nenhum seguimento); de 5 a menos de 10 cm, ultrassom em 12 meses nas duas fases.</li>
+        <li><b>Cisto hemorrágico:</b> na pós-menopausa inicial pede confirmação (ultrassom em 2 a 3 meses, especialista ou ressonância); na pós-menopausa tardia não deveria existir, então reclassifique pelos outros descritores.</li>
+        <li><b>Endometrioma:</b> na pós-menopausa o primeiro exame pede confirmação. O ACR lembra que o risco de malignidade aumenta no endometrioma após a menopausa e quando ele existe há mais de 10 anos.</li>
+        <li><b>Sintomas:</b> na pós-menopausa com sintomas inespecíficos nos últimos 12 meses (intestino irritável, sintomas gástricos, perda de peso, aumento do volume abdominal), investigue câncer de ovário, sobretudo acima dos 50 anos (Febrasgo 2020).</li>
+      </ul>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>E o modelo ADNEX?</h2>
+      <p style="margin:0;font-size:14.5px">O ADNEX, também da IOTA, usa idade, CA-125, tipo de centro e seis achados do ultrassom e estima o risco de a massa ser benigna, borderline, câncer invasivo em estágio inicial ou avançado, ou metástase. É a base do O-RADS pela linha da IOTA: risco abaixo de 1% corresponde a O-RADS 2, de 1% a menos de 10% a O-RADS 3, de 10% a menos de 50% a O-RADS 4 e 50% ou mais a O-RADS 5. Esta ferramenta não calcula o ADNEX: use a calculadora oficial da IOTA.</p>
+      <p class="fonte">Van Calster B et al. BMJ 2014;349:g5920; consenso IOTA, Ultrasound Obstet Gynecol 2026.</p>
+    </section>
+
+    <p class="tool-colophon">Fontes: Timmerman D, Ameye L, Fischerova D et al. Simple ultrasound rules to distinguish between benign and malignant adnexal masses before surgery: prospective validation by IOTA group. BMJ 2010;341:c6839 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3001703/" target="_blank" rel="noopener">PMC</a>), validação das regras de Timmerman et al., Ultrasound Obstet Gynecol 2008;31:681-90. Timmerman D et al. Terms, definitions and measurements to describe the sonographic features of adnexal tumors: updated consensus opinion from the IOTA Group. Ultrasound Obstet Gynecol 2026;67:702-24 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13136064/" target="_blank" rel="noopener">PMC</a>). American College of Radiology. O-RADS US v2022 Assessment Categories e Classic Benign Lesions, novembro de 2022 (<a href="https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/O-RADS/O-RADS-US" target="_blank" rel="noopener">ACR</a>). Febrasgo. Adnexal mass: diagnosis and management. Position Statement nº 1, julho de 2020. Rev Bras Ginecol Obstet 2020;42(7):438-43 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10316833/" target="_blank" rel="noopener">PMC</a>). Van Calster B et al. Evaluating the risk of ovarian cancer before surgery using the ADNEX model. BMJ 2014;349:g5920 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4198550/" target="_blank" rel="noopener">PMC</a>). Ferramenta de apoio à decisão; não substitui a leitura das fontes nem o julgamento clínico.</p>
+  </div>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+// <nucleo>
+// Núcleo: regras simples da IOTA (Timmerman 2008/2010) e O-RADS US v2022 (ACR, léxico).
+const MA = (function(){
+  // b, m: listas (ou contagens) de características presentes
+  function iota(b, m){
+    const nb = Array.isArray(b) ? b.length : b, nm = Array.isArray(m) ? m.length : m;
+    if (nb === 0 && nm === 0) return null;            // nada marcado ainda
+    if (nm > 0 && nb === 0) return 'maligno';         // regra 1
+    if (nb > 0 && nm === 0) return 'benigno';         // regra 2
+    return 'inconclusivo';                            // regra 3 (B e M juntos)
+  }
+  const NOME = {0:'Avaliação incompleta', 1:'Ovário normal', 2:'Quase certamente benigno', 3:'Baixo risco', 4:'Risco intermediário', 5:'Alto risco'};
+  const RISCO = {0:'', 1:'', 2:'menos de 1%', 3:'1% a menos de 10%', 4:'10% a menos de 50%', 5:'50% ou mais'};
+  const C3 = ['Se não for operada, considere ultrassom de controle em até 6 meses.', 'Se for sólida, pode-se considerar ultrassonografista especialista (se houver) ou ressonância com escore O-RADS RM.', 'Conduta clínica: ginecologista.'];
+  const C4 = ['Imagem: ultrassonografista especialista (se houver), ressonância com escore O-RADS RM ou protocolo do oncoginecologista.', 'Conduta clínica: ginecologista com consulta ao oncoginecologista, ou só o oncoginecologista.'];
+  const C5 = ['Imagem e conduta pelo oncoginecologista.'];
+  const SEG = 'Se diminuir (10 a 15% ou mais na dimensão linear média), sem mais controle. Se estável, ultrassom com 24 meses do exame inicial. Se crescer (10 a 15% ou mais), considere ultrassom com 12 e 24 meses e depois conduta do ginecologista. Se a morfologia mudar, reclassifique.';
+  // e: {menop:'pre'|'posI'|'posT', tipo, tam (cm), cont:'liso'|'irreg', cs:1..4, pap:'lt4'|'ge4', som:bool, asc:bool}
+  function orads(e){
+    const pre = e.menop === 'pre', tam = e.tam, cs = e.cs, liso = e.cont !== 'irreg';
+    const precisaTam = ['hemorragico','dermoide','endometrioma','simples','uniNaoSimples','biloc','multi'];
+    if (precisaTam.indexOf(e.tipo) >= 0 && !(tam > 0)) return {erro:'Informe o maior diâmetro.'};
+    let cat = null, conduta = [], nota = '';
+    switch (e.tipo){
+      case 'incompleta': cat = 0; conduta = ['Repetir o ultrassom ou fazer ressonância.']; break;
+      case 'normal': cat = 1; conduta = ['Nenhuma.']; break;
+      case 'fisiologico': cat = 1; conduta = ['Nenhuma.']; break;
+      case 'hemorragico':
+        if (tam >= 10){ cat = 3; conduta = C3; break; }
+        cat = 2;
+        if (pre) conduta = tam <= 5 ? ['Sem seguimento por imagem.'] : ['Ultrassom de controle em 2 a 3 meses.'];
+        else if (e.menop === 'posI') conduta = ['Confirmar com ultrassom em 2 a 3 meses, ultrassonografista especialista (se houver) ou ressonância com escore O-RADS RM.'];
+        else { cat = null; conduta = ['Na pós-menopausa tardia o cisto hemorrágico não deveria ocorrer: reclassifique pelos outros descritores (unilocular, multilocular, sólido).']; }
+        if (cat === 2) conduta = conduta.concat(['Conduta clínica: ginecologista, conforme a necessidade.']);
+        break;
+      case 'dermoide':
+        if (tam >= 10){ cat = 3; conduta = C3; break; }
+        cat = 2; conduta = [tam <= 3 ? 'Pode-se considerar ultrassom em 12 meses.' : 'Se não for operado, ultrassom em 12 meses.', 'Conduta clínica: ginecologista, conforme a necessidade.'];
+        nota = 'Se estável no controle, o ACR sugere considerar novo ultrassom com 24 meses e depois conforme a clínica; a evidência sobre a duração do seguimento é escassa.';
+        break;
+      case 'endometrioma':
+        if (tam >= 10){ cat = 3; conduta = C3; break; }
+        cat = 2;
+        conduta = pre ? ['Se não for operado, ultrassom em 12 meses.'] : ['Primeiro exame: confirmar com ultrassom em 2 a 3 meses, ultrassonografista especialista (se houver) ou ressonância com escore O-RADS RM.', 'Depois, se não for operado, ultrassom em 12 meses.'];
+        conduta = conduta.concat(['Conduta clínica: ginecologista, conforme a necessidade.']);
+        nota = 'O risco de malignidade do endometrioma aumenta após a menopausa e quando ele existe há mais de 10 anos.';
+        break;
+      case 'paraovariano': case 'inclusao': case 'hidrossalpinge':
+        cat = 2; conduta = ['Sem seguimento por imagem.', 'Conduta clínica: ginecologista, conforme a necessidade.']; break;
+      case 'simples':
+        if (tam >= 10){ cat = 3; conduta = C3; break; }
+        if (tam <= 3){ if (pre){ cat = 1; conduta = ['Folículo: nenhuma conduta.']; } else { cat = 2; conduta = ['Sem seguimento.']; } break; }
+        cat = 2;
+        conduta = (tam <= 5 && pre) ? ['Sem seguimento.'] : ['Ultrassom em 12 meses.'];
+        if (conduta[0] !== 'Sem seguimento.') nota = SEG;
+        break;
+      case 'uniNaoSimples':
+        if (tam >= 10){ cat = 3; conduta = C3; break; }
+        cat = 2;
+        conduta = tam <= 3 ? (pre ? ['Sem seguimento.'] : ['Ultrassom em 12 meses.']) : ['Ultrassom em 6 meses.'];
+        if (conduta[0] !== 'Sem seguimento.') nota = SEG;
+        break;
+      case 'uniIrreg': cat = 3; conduta = C3; break;
+      case 'biloc':
+        if (!liso){ cat = 4; conduta = C4; break; }
+        if (tam >= 10){ cat = 3; conduta = C3; break; }
+        cat = 2; conduta = tam <= 3 ? (pre ? ['Sem seguimento.'] : ['Ultrassom em 12 meses.']) : ['Ultrassom em 6 meses.'];
+        if (conduta[0] !== 'Sem seguimento.') nota = SEG;
+        break;
+      case 'multi':
+        if (!liso || cs === 4 || tam >= 10){ cat = 4; conduta = C4; break; }
+        cat = 3; conduta = C3; break;
+      case 'uniSol': cat = e.pap === 'ge4' ? 5 : 4; conduta = cat === 5 ? C5 : C4; break;
+      case 'multiSol': cat = cs >= 3 ? 5 : 4; conduta = cat === 5 ? C5 : C4; break;
+      case 'solido':
+        if (!liso || cs === 4){ cat = 5; conduta = C5; break; }
+        if (cs === 1 || e.som){ cat = 3; conduta = C3; break; }
+        cat = 4; conduta = C4; break;
+      default: return null;
+    }
+    let subiu = false, avisoAsc = '';
+    if (e.asc){
+      if (cat === 3 || cat === 4){ cat = 5; conduta = C5; subiu = true; nota = ''; }
+      else if (cat === 1 || cat === 2) avisoAsc = 'Ascite com lesão de categoria 1 ou 2: pense em outras causas de ascite, malignas ou não.';
+    }
+    return {cat, nome: cat === null ? '' : NOME[cat], risco: cat === null ? '' : RISCO[cat], conduta, nota, subiu, avisoAsc};
+  }
+  return {iota, orads};
+})();
+// </nucleo>
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const CAMPOS = {
+    hemorragico:['tam'], dermoide:['tam'], endometrioma:['tam'], simples:['tam'], uniNaoSimples:['tam'],
+    biloc:['tam','cont'], multi:['tam','cont','cs'], uniSol:['pap'], multiSol:['cs'], solido:['cont','cs','som']
+  };
+  const IOTA_TXT = {
+    benigno: {c:'c2', t:'Benigno', d:'Uma ou mais características B e nenhuma M. Quando as regras são conclusivas, o desempenho é semelhante ao do examinador experiente (sensibilidade de 92% e especificidade de 96% na validação de 2010).'},
+    maligno: {c:'c5', t:'Maligno', d:'Uma ou mais características M e nenhuma B. Encaminhe para a oncoginecologia.'},
+    inconclusivo: {c:'c3', t:'Inconclusivo', d:'Características B e M ao mesmo tempo, ou nenhuma delas. Na validação de 2010, cerca de 1 em cada 4 massas caiu aqui. O melhor passo seguinte foi a avaliação subjetiva por ultrassonografista experiente; o IRM e os modelos de regressão testados não ajudaram. O O-RADS abaixo e o modelo ADNEX também ajudam a estimar o risco.'}
+  };
+  function render(){
+    const b = [...document.querySelectorAll('[data-b]:checked')].map(x => 'B' + x.dataset.b);
+    const m = [...document.querySelectorAll('[data-m]:checked')].map(x => 'M' + x.dataset.m);
+    const r = MA.iota(b, m);
+    if (!r){ $('iota').innerHTML = '<p class="aviso" style="margin:0">Marque as características encontradas. Se nenhuma se aplicar, o resultado é inconclusivo.</p><button type="button" id="nenhuma" style="margin-top:6px;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--borda);background:#fff;cursor:pointer">Nenhuma característica se aplica</button>'; $('nenhuma').onclick = () => { $('iota').innerHTML = card('c3', IOTA_TXT.inconclusivo.t, '', IOTA_TXT.inconclusivo.d); }; }
+    else { const T = IOTA_TXT[r]; $('iota').innerHTML = card(T.c, T.t, (b.join(', ') + (b.length && m.length ? ' · ' : '') + m.join(', ')), T.d); }
+
+    const tipo = $('tipo').value, vis = CAMPOS[tipo] || [];
+    ['tam','cont','cs','pap','som'].forEach(k => $('f-' + k).classList.toggle('oculto', vis.indexOf(k) < 0));
+    const o = $('orads'); if (!tipo){ o.innerHTML = ''; return; }
+    const e = {menop: $('menop').value, tipo, tam: parseFloat(String($('tam').value).replace(',', '.')), cont: $('cont').value, cs: parseInt($('cs').value, 10), pap: $('pap').value, som: $('som').value === 'sim', asc: $('asc').value === 'sim'};
+    const R = MA.orads(e);
+    if (!R){ o.innerHTML = ''; return; }
+    if (R.erro){ o.innerHTML = '<p class="aviso">' + R.erro + '</p>'; return; }
+    if (R.cat === null){ o.innerHTML = '<div class="card c0"><div class="det">' + R.conduta.join(' ') + '</div></div>'; return; }
+    o.innerHTML = '<div class="card c' + R.cat + '"><div class="top"><span class="nome">' + R.nome + (R.risco ? ' · risco ' + R.risco : '') + '</span><span class="val">O-RADS ' + R.cat + '</span></div><ul>' + R.conduta.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+      (R.subiu ? '<div class="det">Subiu para 5 por causa da ascite ou dos nódulos peritoneais.</div>' : '') +
+      (R.nota ? '<div class="det">' + R.nota + '</div>' : '') + (R.avisoAsc ? '<div class="diverge">' + R.avisoAsc + '</div>' : '') + '</div>';
+  }
+  function card(c, t, v, d){ return '<div class="card ' + c + '"><div class="top"><span class="nome">' + t + '</span><span class="val" style="font-size:16px">' + v + '</span></div><div class="det">' + d + '</div></div>'; }
+  document.querySelectorAll('input,select').forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
+  render();
+})();
+</script>
+</body>
+</html>

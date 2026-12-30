@@ -63,7 +63,7 @@ def build_card_html(article: dict) -> str:
             <h2 class="card-title">{article['title']}</h2>
             <p class="card-excerpt">{article['excerpt']}</p>
             <div class="card-footer">
-              <a class="read-more" href="artigos/{article['slug']}.html">Leia o artigo →</a>
+              <a class="read-more" href="/artigos/{article['slug']}">Leia o artigo →</a>
               <span class="read-time">⏱ {article['read_time']} min</span>
             </div>
           </div>

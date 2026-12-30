@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VEG94VC9YR');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora do pré-natal: idade gestacional, DPP e datas dos exames · Go de Plantão</title>
+  <meta name="description" content="Digite a DUM, o ultrassom ou a data da transferência do embrião. Sai a idade gestacional, a data provável do parto, se a gestação deve ser redatada pelo ultrassom e o calendário dos exames e vacinas do pré-natal." />
+  <link rel="stylesheet" href="https://godeplantao.com.br/style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="https://godeplantao.com.br/icons/apple-touch-icon.png" />
+  <style>
+    .pn{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;margin:8px 0 28px}
+    @media(max-width:900px){.pn{grid-template-columns:1fr}}
+    .painel{background:var(--white);border:1px solid var(--borda);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+    .painel h2{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.5px;text-transform:uppercase;color:var(--azul);margin:0 0 10px}
+    .painel h3{font-size:15px;margin:14px 0 4px;color:var(--azul)}
+    .campo{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--borda)}
+    .campo:first-of-type{border-top:0}
+    .campo label{font-weight:700;font-size:15px}
+    .campo small{display:block;font-weight:400;color:#6b6b72;font-size:12.5px}
+    .campo input,.campo select{font:inherit;padding:8px 10px;border:1px solid var(--borda);border-radius:10px;width:160px;background:#fff}
+    .ig{display:flex;gap:6px;align-items:center}
+    .ig input{width:70px}
+    .oculto{display:none!important}
+    .res{display:grid;gap:10px}
+    .card{border-radius:12px;padding:10px 12px;border-left:6px solid #bbb;background:#f6f6f4}
+    .card.ok{border-color:#2f8f5b;background:#e4f3ea}
+    .card.alt{border-color:#c0392b;background:#fbe4e1}
+    .card.atn{border-color:#b5790a;background:#fbf0d9}
+    .card.inf{border-color:var(--azul);background:var(--azul-light)}
+    .card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+    .card .nome{font-weight:700}
+    .card .val{font-family:var(--f-display);font-size:22px}
+    .card .det{font-size:13.5px;margin-top:4px;color:#3a3a40;line-height:1.4}
+    .tab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+    .tab th,.tab td{border-top:1px solid var(--borda);padding:6px 6px;text-align:left;vertical-align:top}
+    .tab th{font-weight:700;color:var(--azul)}
+    .tab tr.agora td{background:#fbf0d9}
+    .tab tr.passou td{color:#8a8a90}
+    .tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+    .tag.agora{background:#b5790a;color:#fff}.tag.futuro{background:var(--azul-light);color:var(--azul)}.tag.passou{background:#e6e6e6;color:#6b6b72}
+    .fonte{font-size:12px;color:#6b6b72}
+    .aviso{font-size:13px;color:#6b6b72;margin-top:10px}
+    .diverge{font-size:12.5px;margin-top:4px;color:#5b4a00;background:#fff6d6;border-radius:8px;padding:4px 8px}
+  </style>
+<!-- seo:inicio -->
+  <link rel="canonical" href="https://godeplantao.com.br/aplicativo/ferramentas/calculadora-pre-natal" />
+  <meta property="og:site_name" content="GO de Plantão" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Calculadora do pré-natal: idade gestacional, DPP e datas dos exames · Go de Plantão" />
+  <meta property="og:description" content="Digite a DUM, o ultrassom ou a data da transferência do embrião. Sai a idade gestacional, a data provável do parto, se a gestação deve ser redatada pelo ultrassom e o calendário dos exames e vacinas do pré-natal." />
+  <meta property="og:url" content="https://godeplantao.com.br/aplicativo/ferramentas/calculadora-pre-natal" />
+  <meta property="og:image" content="https://godeplantao.com.br/assets/og-godeplantao.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "MedicalWebPage",
+    "WebApplication"
+   ],
+   "@id": "https://godeplantao.com.br/aplicativo/ferramentas/calculadora-pre-natal#ferramenta",
+   "name": "Calculadora do pré-natal: idade gestacional, DPP e datas dos exames · Go de Plantão",
+   "description": "Digite a DUM, o ultrassom ou a data da transferência do embrião. Sai a idade gestacional, a data provável do parto, se a gestação deve ser redatada pelo ultrassom e o calendário dos exames e vacinas do pré-natal.",
+   "url": "https://godeplantao.com.br/aplicativo/ferramentas/calculadora-pre-natal",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Qualquer navegador",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+   },
+   "inLanguage": "pt-BR",
+   "audience": {
+    "@type": "MedicalAudience",
+    "audienceType": "Clinician"
+   },
+   "author": {
+    "@type": "Person",
+    "@id": "https://godeplantao.com.br/#autor",
+    "name": "Carlos Martins",
+    "honorificPrefix": "Prof.",
+    "jobTitle": "Médico e professor de Ginecologia e Obstetrícia",
+    "identifier": {
+     "@type": "PropertyValue",
+     "propertyID": "CRM-SP",
+     "value": "175773"
+    },
+    "url": "https://godeplantao.com.br/",
+    "sameAs": [
+     "https://www.instagram.com/godeplantao/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   },
+   "isPartOf": {
+    "@id": "https://godeplantao.com.br/#site"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://godeplantao.com.br/#org",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://godeplantao.com.br/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.instagram.com/godeplantao/"
+   ],
+   "founder": {
+    "@id": "https://godeplantao.com.br/#autor"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://godeplantao.com.br/#site",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "inLanguage": "pt-BR",
+   "description": "Evidência em Ginecologia e Obstetrícia, pronta para o plantão: artigos, diretrizes, ferramentas interativas de conduta e newsletter semanal para residentes e médicos.",
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   }
+  }
+ ]
+}
+  </script>
+<!-- seo:fim -->
+</head>
+<body>
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão, início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/artigos/">Artigos</a><a class="ativo" href="/aplicativo/">Aplicativo</a><a href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="article-breadcrumb" style="margin-top:28px"><a href="https://godeplantao.com.br/">Blog</a> › <a href="/aplicativo/ferramentas/">Ferramentas</a></nav>
+    <div class="article-header">
+      <span class="article-category">Ferramenta interativa · Pré-natal</span>
+      <h1 class="article-title">Calculadora do pré-natal</h1>
+      <div class="article-meta"><span>Idade gestacional, DPP, quando redatar pelo ultrassom e o calendário de exames e vacinas</span><span>✍️ Prof. Carlos Martins · CRM-SP 175773</span></div>
+      <div class="article-divider"></div>
+    </div>
+
+    <p style="margin:0 0 14px">Preencha a DUM, o primeiro ultrassom ou os dois. Se a gestação veio de fertilização in vitro, use a data da transferência. A ferramenta calcula a idade gestacional na data de referência, a data provável do parto, diz se a diferença entre a DUM e o ultrassom justifica redatar a gestação e monta o calendário do pré-natal com as datas de cada exame e vacina.</p>
+
+    <div class="pn">
+      <section class="painel">
+        <h2>Dados da gestante</h2>
+        <div class="campo"><label>Data de referência<small>hoje, se ficar como está</small></label><input id="ref" type="date"></div>
+        <div class="campo"><label>DUM<small>primeiro dia da última menstruação</small></label><input id="dum" type="date"></div>
+
+        <h3>Primeiro ultrassom</h3>
+        <div class="campo"><label>Data do exame</label><input id="usdata" type="date"></div>
+        <div class="campo"><label>Como informar a idade<small>CCN só no primeiro trimestre</small></label><select id="usmodo"><option value="ig">IG do laudo (semanas + dias)</option><option value="ccn">CCN em mm</option></select></div>
+        <div class="campo" id="linha-ig"><label>IG no dia do exame</label><div class="ig"><input id="ussem" type="number" min="4" max="42" placeholder="sem" inputmode="numeric"> + <input id="usdia" type="number" min="0" max="6" placeholder="dias" inputmode="numeric"></div></div>
+        <div class="campo oculto" id="linha-ccn"><label>CCN (comprimento cabeça-nádega)<small>de 15 a 95 mm (INTERGROWTH-21st)</small></label><input id="ccn" type="number" step="0.1" min="15" max="95" inputmode="decimal"></div>
+        <div class="campo"><label>Base do exame<small>só para a regra de redatar</small></label><select id="usbase"><option value="ccn">CCN (até 13+6)</option><option value="bio">Biometria (DBP, CC, CA, CF)</option></select></div>
+
+        <h3>Fertilização in vitro (opcional)</h3>
+        <div class="campo"><label>Data da transferência</label><input id="fivdata" type="date"></div>
+        <div class="campo"><label>Idade do embrião</label><select id="fivdia"><option value="5">5 dias (blastocisto)</option><option value="3">3 dias</option></select></div>
+      </section>
+
+      <section class="painel">
+        <h2>Resultado</h2>
+        <div class="res" id="res"><p class="aviso" style="margin:0">Preencha a DUM, o ultrassom ou a data da transferência.</p></div>
+        <div id="redata"></div>
+        <h3>Calendário do pré-natal</h3>
+        <div id="cal"><p class="aviso" style="margin:0">Aparece quando houver uma data provável do parto.</p></div>
+        <p class="aviso">Trimestres como no ACOG: primeiro até 13+6, segundo de 14+0 a 27+6, terceiro a partir de 28+0. Datas calculadas em dias corridos, com anos bissextos. A idade gestacional final é a que ficou definida pela DUM, pelo ultrassom ou pela FIV; depois de definida, ela não deve mudar por ultrassons posteriores, salvo em situações raras.</p>
+      </section>
+    </div>
+
+    <section class="painel" style="margin-bottom:24px">
+      <h2>Quando redatar pelo ultrassom</h2>
+      <p style="margin:0 0 8px;font-size:14.5px">A comparação é feita com a idade gestacional pela DUM no dia do exame. Se a diferença passar do limite da faixa, a data provável do parto passa a ser a do ultrassom.</p>
+      <table class="tab">
+        <tr><th>IG pela DUM no dia do exame</th><th>Medida</th><th>Redatar se a diferença for maior que</th></tr>
+        <tr><td>Até 8+6</td><td>CCN</td><td>5 dias</td></tr>
+        <tr><td>9+0 a 13+6</td><td>CCN</td><td>7 dias</td></tr>
+        <tr><td>14+0 a 15+6</td><td>DBP, CC, CA, CF</td><td>7 dias</td></tr>
+        <tr><td>16+0 a 21+6</td><td>DBP, CC, CA, CF</td><td>10 dias</td></tr>
+        <tr><td>22+0 a 27+6</td><td>DBP, CC, CA, CF</td><td>14 dias</td></tr>
+        <tr><td>28+0 em diante</td><td>DBP, CC, CA, CF</td><td>21 dias (com cautela: pode ser um feto com restrição de crescimento)</td></tr>
+      </table>
+      <p class="fonte">Fonte: ACOG, AIUM e SMFM, Committee Opinion 700 (2017).</p>
+      <div class="diverge"><b>E no Brasil?</b> Nos documentos do Ministério da Saúde que lemos não há uma tabela de quando redatar. O Manual de Gestação de Alto Risco (2022) traz só a margem de erro do ultrassom: cerca de 3 dias com 7 semanas, 7 dias com 12 semanas, 10 dias com 20 semanas, 14 dias com 30 semanas e mais de 21 dias a partir de 36 semanas. Os números são próximos dos limites do ACOG, mas não são uma regra de redatar. A Caderneta da Gestante (2026) recomenda o primeiro ultrassom idealmente entre 7 e 12 semanas.</div>
+    </section>
+
+    <p class="tool-colophon">Fontes: ACOG Committee Opinion 700, Methods for Estimating the Due Date, Obstet Gynecol 2017;129:e150-4 (<a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">ACOG</a>). CCN: Papageorghiou AT et al. International standards for early fetal size and pregnancy dating based on ultrasound measurement of crown-rump length in the first trimester of pregnancy. Ultrasound Obstet Gynecol 2014;44:641-8 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286014/" target="_blank" rel="noopener">PMC</a>), a curva indicada pela ISUOG, Practice Guidelines (updated): performance of 11-14-week ultrasound scan, Ultrasound Obstet Gynecol 2023;61:127-43 (<a href="https://doi.org/10.1002/uog.26106" target="_blank" rel="noopener">ISUOG</a>). Brasil: Caderneta Brasileira da Gestante, Ministério da Saúde, 2026 (<a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf" target="_blank" rel="noopener">MS</a>); Manual de Gestação de Alto Risco, Ministério da Saúde, 2022 (<a href="https://bvsms.saude.gov.br/bvs/publicacoes/manual_gestacao_alto_risco.pdf" target="_blank" rel="noopener">MS</a>); Cadernos de Atenção Básica 32, Atenção ao pré-natal de baixo risco, Ministério da Saúde, 2012 (<a href="https://bvsms.saude.gov.br/bvs/publicacoes/cadernos_atencao_basica_32_prenatal.pdf" target="_blank" rel="noopener">MS</a>). Ferramenta de apoio à decisão; não substitui a leitura das fontes nem o julgamento clínico.</p>
+  </div>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+// <nucleo>
+// Núcleo de cálculo do pré-natal. Datas em dias UTC desde 1970-01-01 (sem fuso, com bissextos).
+const PN = (function(){
+  const DIA = 86400000;
+  function dia(s){ // 'AAAA-MM-DD' -> número do dia UTC, ou null se inválida
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); if (!m) return null;
+    const y = +m[1], mo = +m[2], d = +m[3];
+    const t = Date.UTC(y, mo-1, d), dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo-1 || dt.getUTCDate() !== d) return null;
+    return Math.round(t / DIA);
+  }
+  function iso(n){ const d = new Date(n*DIA); return d.toISOString().slice(0,10); }
+  function br(n){ const s = iso(n); return s.slice(8,10) + '/' + s.slice(5,7) + '/' + s.slice(0,4); }
+  function sd(t){ return Math.floor(t/7) + '+' + (t%7); } // dias -> "sem+dias"
+  // CCN (mm) -> IG em dias: Papageorghiou 2014 (INTERGROWTH-21st), válido para CCN de 15 a 95 mm
+  function igCCN(ccn){ if (!(ccn >= 15 && ccn <= 95)) return null; return Math.round(40.9041 + 3.21585*Math.sqrt(ccn) + 0.348956*ccn); }
+  // Limite para redatar (ACOG CO 700), pela IG da DUM no dia do exame
+  function limite(igDumExame){
+    if (igDumExame <= 62) return {dias:5, faixa:'até 8+6', medida:'CCN'};
+    if (igDumExame <= 97) return {dias:7, faixa:'9+0 a 13+6', medida:'CCN'};
+    if (igDumExame <= 111) return {dias:7, faixa:'14+0 a 15+6', medida:'biometria'};
+    if (igDumExame <= 153) return {dias:10, faixa:'16+0 a 21+6', medida:'biometria'};
+    if (igDumExame <= 195) return {dias:14, faixa:'22+0 a 27+6', medida:'biometria'};
+    return {dias:21, faixa:'28+0 em diante', medida:'biometria'};
+  }
+  function trimestre(t){ return t <= 97 ? 1 : (t <= 195 ? 2 : 3); }
+  // Calendário: ini/fim em dias de IG (fim null = sem fim definido na fonte)
+  const CAL = [
+    {id:'us1', nome:'Ultrassom obstétrico (datação)', ini:49, fim:90, txt:'7 a 12 semanas', fonte:'Caderneta da Gestante 2026 (idealmente entre 7 e 12 semanas)'},
+    {id:'tn', nome:'Ultrassom de 11 a 14 semanas (translucência nucal)', ini:77, fim:98, txt:'11+0 a 14+0 (CCN 45 a 84 mm)', fonte:'ISUOG 2023; o Manual de Alto Risco 2022 cita 11 a 14 semanas'},
+    {id:'morfo', nome:'Ultrassom morfológico de 2º trimestre', ini:140, fim:167, txt:'20+0 a 23+6', fonte:'Manual de Gestação de Alto Risco 2022', nota:'No mesmo manual aparecem 20 a 23+6 (gemelares), 20 a 24 (trombofilias) e 19 a 24 semanas (medida do colo junto ao morfológico).'},
+    {id:'totg', nome:'TOTG 75 g', ini:168, fim:202, txt:'24 a 28 semanas', fonte:'Manual de Gestação de Alto Risco 2022 e Caderneta 2026 (preferencialmente entre 24 e 28 semanas), se a glicemia de jejum do 1º trimestre for menor que 92 mg/dL'},
+    {id:'dtpa', nome:'Vacina dTpa', ini:140, fim:null, txt:'a partir de 20 semanas, em toda gestação', fonte:'Caderneta da Gestante 2026'},
+    {id:'vsr', nome:'Vacina contra o vírus sincicial respiratório (VSR)', ini:196, fim:null, txt:'a partir de 28 semanas, dose única por gestação', fonte:'Caderneta da Gestante 2026'},
+    {id:'tri3', nome:'Exames do 3º trimestre', ini:196, fim:null, txt:'a partir de 28 semanas', fonte:'Caderneta 2026: hemograma, glicemia de jejum, sífilis, HIV, urina tipo I e urocultura, Coombs indireto se Rh negativo e toxoplasmose se suscetível'},
+    {id:'egb', nome:'Cultura vaginal e retal para estreptococo do grupo B', ini:252, fim:265, txt:'36 a 37 semanas', fonte:'Manual de Gestação de Alto Risco 2022', nota:'Os Cadernos de Atenção Básica 32 (2012) citavam 35 a 37 semanas (seguindo o CDC da época) e, em outro trecho, não recomendavam o rastreio de rotina. Vale o manual de 2022, mais recente. Com urocultura positiva para EGB na gestação, não precisa colher: já tem indicação de profilaxia no parto.'}
+  ];
+  function status(ini, fim, igRef){ if (igRef < ini) return 'futuro'; if (fim === null || igRef <= fim) return 'agora'; return 'passou'; }
+
+  // Entrada: {ref, dum, usData, usIG (dias) ou usCCN (mm), usBase ('ccn'|'bio'), fivData, fivDia}
+  function calcular(e){
+    const out = {erros:[], avisos:[], fontes:{}};
+    const ref = e.ref;
+    if (ref === null || ref === undefined){ out.erros.push('Data de referência inválida.'); return out; }
+    // DUM
+    if (e.dum !== null && e.dum !== undefined){
+      if (e.dum > ref) out.erros.push('A DUM está depois da data de referência.');
+      else if (ref - e.dum > 44*7) out.erros.push('A DUM dá mais de 44 semanas na data de referência. Confira a data.');
+      else out.fontes.dum = {dumEq: e.dum, dpp: e.dum + 280};
+    }
+    // Ultrassom
+    if (e.usData !== null && e.usData !== undefined){
+      let ig = null;
+      if (e.usCCN !== null && e.usCCN !== undefined){
+        ig = igCCN(e.usCCN);
+        if (ig === null) out.erros.push('O CCN precisa estar entre 15 e 95 mm.');
+        else if (e.usCCN > 84) out.avisos.push('CCN acima de 84 mm (cerca de 14 semanas): a partir daí a precisão do CCN cai e o ACOG recomenda datar pela biometria.');
+      } else if (e.usIG !== null && e.usIG !== undefined){
+        if (e.usIG < 28 || e.usIG > 42*7+6) out.erros.push('A IG do ultrassom precisa estar entre 4+0 e 42+6.');
+        else ig = e.usIG;
+      }
+      if (ig !== null){
+        if (e.usData > ref) out.erros.push('A data do ultrassom está depois da data de referência.');
+        else out.fontes.us = {igExame: ig, dumEq: e.usData - ig, dpp: e.usData - ig + 280, ccn: e.usCCN != null};
+      }
+    }
+    // FIV: DPP = transferência + 261 (embrião de 5 dias) ou + 263 (3 dias), ACOG CO 700
+    if (e.fivData !== null && e.fivData !== undefined){
+      const k = e.fivDia === 3 ? 263 : 261;
+      if (e.fivData > ref) out.erros.push('A data da transferência está depois da data de referência.');
+      else out.fontes.fiv = {dpp: e.fivData + k, dumEq: e.fivData + k - 280};
+    }
+    if (out.erros.length) return out;
+
+    // Comparação DUM x ultrassom
+    const F = out.fontes;
+    if (F.dum && F.us){
+      const igDumExame = e.usData - e.dum;
+      if (igDumExame < 0) { out.erros.push('O ultrassom é anterior à DUM.'); return out; }
+      const dif = F.us.igExame - igDumExame; // + = ultrassom maior que a DUM
+      const L = limite(igDumExame);
+      out.redata = {igDumExame, igUS: F.us.igExame, dif, limite: L, redatar: Math.abs(dif) > L.dias};
+      if (F.us.ccn && igDumExame > 97) out.avisos.push('Pela DUM o exame foi depois de 13+6: o CCN não é a medida indicada nessa idade gestacional.');
+      if (L.medida === 'CCN' && e.usBase === 'bio') out.avisos.push('Até 13+6 a datação deve ser feita pelo CCN, não pela biometria.');
+      if (igDumExame >= 196) out.avisos.push('Ultrassom de terceiro trimestre: redatar só com muito cuidado, porque um feto pequeno pode ser restrição de crescimento e não erro de data.');
+    }
+    // Escolha da datação final
+    let base;
+    if (F.fiv){ base = 'fiv'; }
+    else if (F.dum && F.us){ base = out.redata.redatar ? 'us' : 'dum'; }
+    else if (F.us){ base = 'us'; }
+    else if (F.dum){ base = 'dum'; }
+    else { return out; }
+    out.base = base;
+    const dumEq = F[base].dumEq;
+    out.dumEq = dumEq;
+    out.dpp = dumEq + 280;
+    out.igRef = ref - dumEq;
+    out.trimestre = trimestre(Math.max(0, out.igRef));
+    if (out.igRef < 0) out.avisos.push('Na data de referência a gestação ainda não tinha começado pela datação escolhida.');
+    if (out.igRef >= 294) out.avisos.push('Idade gestacional de 42+0 ou mais. Confira as datas.');
+    if (!F.us && !F.fiv) out.avisos.push('Sem ultrassom. Pelo ACOG, uma gestação sem ultrassom que confirme ou corrija a DPP antes de 22+0 é considerada com datação subótima.');
+    if (F.us && !F.fiv){
+      const igUsDum = F.dum ? (e.usData - e.dum) : F.us.igExame;
+      if (igUsDum >= 154 && !F.dum) out.avisos.push('O único ultrassom é de 22 semanas ou mais: datação subótima pelo ACOG.');
+    }
+    if (F.fiv && (F.dum || F.us)) out.avisos.push('Gestação por FIV: pelo ACOG, a DPP é a da transferência, mesmo que a DUM ou o ultrassom difiram.');
+    out.cal = CAL.map(c => ({id:c.id, nome:c.nome, txt:c.txt, fonte:c.fonte, nota:c.nota || '', de: dumEq + c.ini, ate: c.fim === null ? null : dumEq + c.fim, status: status(c.ini, c.fim, out.igRef)}));
+    return out;
+  }
+  return {dia, iso, br, sd, igCCN, limite, trimestre, calcular, CAL};
+})();
+// </nucleo>
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const hoje = new Date(); $('ref').value = new Date(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())).toISOString().slice(0,10);
+  const int = id => { const v = String($(id).value).trim(); if (v === '') return null; const n = parseInt(v, 10); return isNaN(n) ? null : n; };
+  const num = id => { const v = String($(id).value).replace(',', '.').trim(); if (v === '') return null; const n = parseFloat(v); return isNaN(n) ? null : n; };
+  const NOME = {dum:'DUM', us:'ultrassom', fiv:'transferência do embrião (FIV)'};
+  function card(c, nome, val, det){ return '<div class="card ' + c + '"><div class="top"><span class="nome">' + nome + '</span><span class="val">' + val + '</span></div>' + (det ? '<div class="det">' + det + '</div>' : '') + '</div>'; }
+
+  function render(){
+    $('linha-ig').classList.toggle('oculto', $('usmodo').value !== 'ig');
+    $('linha-ccn').classList.toggle('oculto', $('usmodo').value !== 'ccn');
+    const ref = PN.dia($('ref').value);
+    const e = {ref, dum: PN.dia($('dum').value), usData: PN.dia($('usdata').value), usIG: null, usCCN: null, usBase: $('usbase').value, fivData: PN.dia($('fivdata').value), fivDia: parseInt($('fivdia').value, 10)};
+    if (e.usData !== null){
+      if ($('usmodo').value === 'ccn'){ e.usCCN = num('ccn'); if (e.usCCN === null) e.usData = null; }
+      else { const s = int('ussem'), d = int('usdia') || 0; if (s === null || d < 0 || d > 6) e.usData = null; else e.usIG = s*7 + d; }
+    }
+    const r = PN.calcular(e);
+    const res = $('res'), red = $('redata'), cal = $('cal'); red.innerHTML = '';
+    if (r.erros.length){ res.innerHTML = r.erros.map(x => card('alt', 'Confira', '', x)).join(''); cal.innerHTML = ''; return; }
+    if (!r.base){ res.innerHTML = '<p class="aviso" style="margin:0">Preencha a DUM, o ultrassom ou a data da transferência.</p>'; cal.innerHTML = '<p class="aviso" style="margin:0">Aparece quando houver uma data provável do parto.</p>'; return; }
+    const out = [];
+    out.push(card('ok', 'Idade gestacional em ' + PN.br(ref), r.igRef >= 0 ? PN.sd(r.igRef) : '', 'Datação usada: ' + NOME[r.base] + ' · ' + r.trimestre + 'º trimestre'));
+    out.push(card('ok', 'Data provável do parto', PN.br(r.dpp), 'DUM equivalente: ' + PN.br(r.dumEq) + (r.base === 'dum' ? ' (regra de Naegele: DUM + 280 dias)' : '')));
+    const F = r.fontes;
+    if (F.dum && r.base !== 'dum') out.push(card('inf', 'Pela DUM', PN.br(F.dum.dpp), 'IG pela DUM hoje: ' + PN.sd(ref - F.dum.dumEq)));
+    if (F.us && r.base !== 'us') out.push(card('inf', 'Pelo ultrassom', PN.br(F.us.dpp), 'IG no exame: ' + PN.sd(F.us.igExame) + (F.us.ccn ? ' (pelo CCN)' : '') + ' · IG hoje: ' + PN.sd(ref - F.us.dumEq)));
+    if (F.us && r.base === 'us' && F.us.ccn) out.push(card('inf', 'IG pelo CCN no dia do exame', PN.sd(F.us.igExame), 'Equação do INTERGROWTH-21st (Papageorghiou 2014)'));
+    r.avisos.forEach(a => out.push(card('atn', 'Atenção', '', a)));
+    res.innerHTML = out.join('');
+
+    if (r.redata){
+      const R = r.redata, dif = Math.abs(R.dif);
+      red.innerHTML = '<div class="card ' + (R.redatar ? 'atn' : 'ok') + '" style="margin-top:10px"><div class="top"><span class="nome">' + (R.redatar ? 'Redatar pelo ultrassom' : 'Manter a DUM') + '</span><span class="val">' + dif + (dif === 1 ? ' dia' : ' dias') + '</span></div><div class="det">No dia do exame: ' + PN.sd(R.igDumExame) + ' pela DUM e ' + PN.sd(R.igUS) + ' pelo ultrassom (' + (R.dif > 0 ? 'ultrassom maior' : R.dif < 0 ? 'ultrassom menor' : 'iguais') + '). Na faixa ' + R.limite.faixa + ' o ACOG redata quando a diferença passa de ' + R.limite.dias + ' dias.' + (R.redatar ? '' : ' Diferenças menores podem justificar redatar se a DUM não for confiável, principalmente em exames bem precoces.') + '</div></div>';
+    }
+
+    cal.innerHTML = '<table class="tab"><tr><th>O quê</th><th>Quando</th><th>Datas</th></tr>' + r.cal.map(c =>
+      '<tr class="' + c.status + '"><td><b>' + c.nome + '</b> <span class="tag ' + c.status + '">' + ({agora:'agora', futuro:'a fazer', passou:'passou'})[c.status] + '</span><div class="fonte">' + c.fonte + '</div>' + (c.nota ? '<div class="diverge">' + c.nota + '</div>' : '') + '</td><td>' + c.txt + '</td><td>' + PN.br(c.de) + (c.ate === null ? ' em diante' : ' a ' + PN.br(c.ate)) + '</td></tr>').join('') +
+      '</table><p class="aviso">Consultas (Caderneta 2026): mensais até 28 semanas, quinzenais de 28 a 36 e semanais a partir de 36 semanas. Os exames do 1º trimestre são pedidos na primeira consulta.</p>';
+  }
+  document.querySelectorAll('input,select').forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
+  render();
+})();
+</script>
+</body>
+</html>
