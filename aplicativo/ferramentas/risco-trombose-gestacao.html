@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VEG94VC9YR');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Risco de trombose na gestante internada e na puérpera: escore da Febrasgo · Go de Plantão</title>
+  <meta name="description" content="Marque os fatores de risco da gestante internada ou da puérpera. Sai o escore da Febrasgo, a conduta, a dose de enoxaparina pelo peso, quando começar, por quanto tempo manter e quando refazer a avaliação, com o resumo pronto para o prontuário." />
+  <link rel="stylesheet" href="https://godeplantao.com.br/style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="https://godeplantao.com.br/icons/apple-touch-icon.png" />
+  <style>
+    .tv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start;margin:8px 0 28px}
+    @media(max-width:900px){.tv{grid-template-columns:1fr}}
+    .fixo{position:sticky;top:12px}
+    @media(max-width:900px){.fixo{position:static}}
+    .painel{background:var(--white);border:1px solid var(--borda);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+    .painel h2{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.5px;text-transform:uppercase;color:var(--azul);margin:0 0 10px}
+    .painel h3{font-size:15px;margin:16px 0 4px;color:var(--azul);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+    .painel h4{font-size:13.5px;margin:10px 0 2px;color:#3a3a40;text-transform:uppercase;letter-spacing:.3px}
+    .campo{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--borda)}
+    .campo label,.campo .rot{font-weight:700;font-size:15px}
+    .campo small{display:block;font-weight:400;color:#6b6b72;font-size:12.5px}
+    .campo input,.campo select{font:inherit;padding:8px 10px;border:1px solid var(--borda);border-radius:10px;width:170px;background:#fff}
+    .seg{display:flex;gap:6px;flex-wrap:wrap}
+    .seg label{display:flex;gap:6px;align-items:center;border:1px solid var(--borda);border-radius:10px;padding:7px 10px;font-size:14.5px;cursor:pointer;background:#fff}
+    .seg input,.campo .seg input{accent-color:var(--magenta);width:auto;padding:0;margin:0}
+    .item{display:flex;gap:8px;align-items:flex-start;padding:7px 2px;font-size:15px;line-height:1.35;border-top:1px solid var(--borda);cursor:pointer}
+    .item input{margin-top:3px;accent-color:var(--magenta);flex:none}
+    .item small{display:block;color:#6b6b72;font-size:12.5px;margin-top:2px}
+    .item.off{opacity:.45;cursor:not-allowed}
+    .item.auto{cursor:default;background:#f6f6f4;border-radius:6px}
+    .pt{flex:none;margin-left:auto;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+    .p3{background:#fbe4e1;color:#a5281b}.p2{background:#fbf0d9;color:#8a5a00}.p1{background:#e4eef7;color:#2c5f8f}.p0{background:#efefef;color:#6b6b72}
+    .oculto{display:none!important}
+    .card{border-radius:12px;padding:10px 12px;border-left:6px solid #bbb;background:#f6f6f4;margin-top:10px}
+    .card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+    .card .nome{font-weight:700}
+    .card .val{font-family:var(--f-display);font-size:24px}
+    .card .det{font-size:13.5px;margin-top:4px;color:#3a3a40;line-height:1.45}
+    .card ul{margin:6px 0 0 18px;padding:0;font-size:14px;line-height:1.45}
+    .ok{border-color:#2f8f5b;background:#e4f3ea}.ok .val{color:#2f8f5b}
+    .alt{border-color:#c0392b;background:#fbe4e1}.alt .val{color:#c0392b}
+    .atn{border-color:#b5790a;background:#fbf0d9}.atn .val{color:#b5790a}
+    .inf{border-color:var(--azul);background:var(--azul-light)}
+    .neu{border-color:#8a8a90;background:#efefef}
+    .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .botoes button{font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid var(--borda);background:#fff;cursor:pointer}
+    .botoes button.pri{background:var(--magenta);border-color:var(--magenta);color:#fff}
+    .msg{font-size:12.5px;color:#2f8f5b;margin-top:6px;min-height:16px}
+    .fonte{font-size:12px;color:#6b6b72;margin-top:4px}
+    .aviso{font-size:13px;color:#6b6b72;margin-top:10px}
+    .diverge{font-size:12.5px;margin-top:6px;color:#5b4a00;background:#fff6d6;border-radius:8px;padding:6px 8px;line-height:1.45}
+    .tab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+    .tab th,.tab td{border-top:1px solid var(--borda);padding:6px 6px;text-align:left;vertical-align:top}
+    .tab th{font-weight:700;color:var(--azul)}
+    .tab td.s{font-weight:700;color:#a5281b}.tab td.n{color:#6b6b72}
+    .lista{margin:6px 0 0 18px;padding:0;font-size:14.5px;line-height:1.5}
+    .res-vazio{font-size:13.5px;color:#6b6b72;margin:0}
+  </style>
+<!-- seo:inicio -->
+  <link rel="canonical" href="https://godeplantao.com.br/aplicativo/ferramentas/risco-trombose-gestacao" />
+  <meta property="og:site_name" content="GO de Plantão" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Risco de trombose na gestante internada e na puérpera: escore da Febrasgo · Go de Plantão" />
+  <meta property="og:description" content="Marque os fatores de risco da gestante internada ou da puérpera. Sai o escore da Febrasgo, a conduta, a dose de enoxaparina pelo peso, quando começar, por quanto tempo manter e quando refazer a avaliação, com o resumo pronto para o prontuário." />
+  <meta property="og:url" content="https://godeplantao.com.br/aplicativo/ferramentas/risco-trombose-gestacao" />
+  <meta property="og:image" content="https://godeplantao.com.br/assets/og-godeplantao.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "MedicalWebPage",
+    "WebApplication"
+   ],
+   "@id": "https://godeplantao.com.br/aplicativo/ferramentas/risco-trombose-gestacao#ferramenta",
+   "name": "Risco de trombose na gestante internada e na puérpera: escore da Febrasgo · Go de Plantão",
+   "description": "Marque os fatores de risco da gestante internada ou da puérpera. Sai o escore da Febrasgo, a conduta, a dose de enoxaparina pelo peso, quando começar, por quanto tempo manter e quando refazer a avaliação, com o resumo pronto para o prontuário.",
+   "url": "https://godeplantao.com.br/aplicativo/ferramentas/risco-trombose-gestacao",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Qualquer navegador",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+   },
+   "inLanguage": "pt-BR",
+   "audience": {
+    "@type": "MedicalAudience",
+    "audienceType": "Clinician"
+   },
+   "author": {
+    "@type": "Person",
+    "@id": "https://godeplantao.com.br/#autor",
+    "name": "Carlos Martins",
+    "honorificPrefix": "Prof.",
+    "jobTitle": "Médico e professor de Ginecologia e Obstetrícia",
+    "identifier": {
+     "@type": "PropertyValue",
+     "propertyID": "CRM-SP",
+     "value": "175773"
+    },
+    "url": "https://godeplantao.com.br/",
+    "sameAs": [
+     "https://www.instagram.com/godeplantao/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   },
+   "isPartOf": {
+    "@id": "https://godeplantao.com.br/#site"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://godeplantao.com.br/#org",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://godeplantao.com.br/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.instagram.com/godeplantao/"
+   ],
+   "founder": {
+    "@id": "https://godeplantao.com.br/#autor"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://godeplantao.com.br/#site",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "inLanguage": "pt-BR",
+   "description": "Evidência em Ginecologia e Obstetrícia, pronta para o plantão: artigos, diretrizes, ferramentas interativas de conduta e newsletter semanal para residentes e médicos.",
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   }
+  }
+ ]
+}
+  </script>
+<!-- seo:fim -->
+</head>
+<body>
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão, início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/artigos/">Artigos</a><a class="ativo" href="/aplicativo/">Aplicativo</a><a href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="article-breadcrumb" style="margin-top:28px"><a href="https://godeplantao.com.br/">Blog</a> › <a href="/aplicativo/ferramentas/">Ferramentas</a></nav>
+    <div class="article-header">
+      <span class="article-category">Ferramenta interativa · Obstetrícia</span>
+      <h1 class="article-title">Risco de trombose na gestante internada e na puérpera</h1>
+      <div class="article-meta"><span>Escore da Febrasgo, conduta, dose de enoxaparina, início, duração e reavaliação</span><span>✍️ Prof. Carlos Martins · CRM-SP 175773</span></div>
+      <div class="article-divider"></div>
+    </div>
+
+    <p style="margin:0 0 14px">Toda gestante ou puérpera que interna precisa ter o risco de tromboembolismo venoso (TEV) avaliado na admissão. Preencha os dados, escolha o momento clínico e marque o que a paciente tem. Cada fator vale 3, 2 ou 1 ponto; a soma é o escore. Com 3 pontos ou mais, a Febrasgo indica enoxaparina, desde que não haja contraindicação. No fim, copie o resumo para o prontuário.</p>
+
+    <div class="tv">
+      <section class="painel">
+        <h2>1 · Dados da paciente</h2>
+        <div class="campo"><span class="rot">Idade<small>pela data de nascimento ou direto em anos</small></span>
+          <div class="seg"><label><input type="radio" name="modoIdade" value="nasc" checked> Nascimento</label><label><input type="radio" name="modoIdade" value="anos"> Anos</label></div></div>
+        <div class="campo" id="l-nasc"><label for="nasc">Data de nascimento</label><input id="nasc" type="date"></div>
+        <div class="campo oculto" id="l-anos"><label for="anos">Idade (anos)</label><input id="anos" type="number" min="10" max="60" inputmode="numeric"></div>
+        <div class="campo"><label for="peso">Peso atual (kg)<small>usado no IMC e na dose</small></label><input id="peso" type="number" step="0.1" min="30" max="300" inputmode="decimal"></div>
+        <div class="campo"><label for="alt">Altura (cm)</label><input id="alt" type="number" step="1" min="120" max="210" inputmode="numeric"></div>
+        <p class="aviso" id="calc" style="margin-top:4px"></p>
+
+        <h2 style="margin-top:20px">2 · Momento clínico</h2>
+        <div class="seg">
+          <label><input type="radio" name="momento" value="gestante"> Gestante internada</label>
+          <label><input type="radio" name="momento" value="puerpera"> Puérpera</label>
+        </div>
+        <p class="aviso" style="margin-top:6px">Gestante internada por motivo clínico, cirúrgico ou obstétrico, antes do parto. Puérpera: depois do parto ou da cesárea, ou reinternada no puerpério.</p>
+
+        <h2 style="margin-top:20px">3 · Fatores de risco</h2>
+
+        <h3>TEV prévio <span class="aviso" style="margin:0;font-weight:400">escolha uma opção</span></h3>
+        <label class="item"><input type="radio" name="tev" value="nao" checked><span>Sem TEV prévio</span><span class="pt p0">0</span></label>
+        <label class="item"><input type="radio" name="tev" value="gest"><span>TEV em gestação ou puerpério anterior</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="radio" name="tev" value="horm"><span>TEV durante uso de hormônio<small>contraceptivo combinado ou outro estrogênio</small></span><span class="pt p3">3</span></label>
+        <label class="item"><input type="radio" name="tev" value="esp"><span>TEV sem fator desencadeante (não provocado)</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="radio" name="tev" value="prov"><span>TEV provocado por fator transitório não hormonal<small>cirurgia, trauma, imobilização. Na puérpera passa a valer 3.</small></span><span class="pt p2" id="pt-prov">2</span></label>
+
+        <h3>Trombofilias</h3>
+        <h4>Alto risco</h4>
+        <label class="item"><input type="checkbox" data-f="saf"><span>Síndrome antifosfolípide (critérios completos)</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="checkbox" data-f="fvlHomo"><span>Fator V de Leiden em homozigose</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="checkbox" data-f="ptHomo"><span>Mutação da protrombina (G20210A) em homozigose</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="checkbox" data-f="at"><span>Deficiência de antitrombina</span><span class="pt p3">3</span></label>
+        <h4>Risco menor</h4>
+        <label class="item"><input type="checkbox" data-f="protS"><span>Deficiência de proteína S</span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="protC"><span>Deficiência de proteína C</span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="ptHet"><span>Mutação da protrombina em heterozigose</span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="fvlHet"><span>Fator V de Leiden em heterozigose</span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="aaf"><span>Anticorpos antifosfolípides positivos, sem critérios de SAF</span><span class="pt p2">2</span></label>
+
+        <h3>Doenças clínicas e cirúrgicas</h3>
+        <label class="item"><input type="checkbox" data-f="covid"><span>Covid-19 moderada ou grave (internada pela covid)</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="checkbox" data-f="falci"><span>Anemia falciforme</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="checkbox" data-f="nefro"><span>Proteinúria nefrótica (3,5 g ou mais em 24 h)</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="checkbox" data-f="cardio"><span>Cardiopatia de alto risco trombótico<small>prótese valvar mecânica, fibrilação ou flutter atrial, cardiopatia cianótica, trombo intracavitário, disfunção ventricular grave, dilatação grave de câmaras, hipertensão pulmonar</small></span><span class="pt p3">3</span></label>
+        <label class="item"><input type="checkbox" data-f="reuma"><span>Doença reumatológica ou inflamatória intestinal em atividade, com necessidade de internação</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="checkbox" data-f="neoAlto"><span>Câncer de pâncreas, estômago ou pulmão</span><span class="pt p3">3</span></label>
+        <label class="item"><input type="checkbox" data-f="cancer"><span>Outro câncer nos últimos 6 meses<small>não some com o item acima</small></span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="quimio"><span>Quimioterapia nos últimos 6 meses</span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="infec"><span>Infecção grave<small>pneumonia, pielonefrite, sepse de qualquer foco, apendicite, colecistite, infecção puerperal grave</small></span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="ciano"><span>Doença cianótica ou policitemia<small>cianose central por pneumopatia (DPOC, sarcoidose pulmonar ativa), policitemia vera e outras mieloproliferativas. Cardiopatia cianótica entra no item de cardiopatia.</small></span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="hiper"><span>Desidratação ou hiperêmese</span><span class="pt p1">1</span></label>
+        <label class="item"><input type="checkbox" data-f="cirur"><span>Cirurgia na gestação ou no puerpério<small>cirurgia fetal, apendicectomia, colecistectomia, mastectomia. Episiorrafia e rafia de períneo não contam; a cesárea tem item próprio.</small></span><span class="pt p1">1</span></label>
+        <label class="item"><input type="checkbox" data-f="varizes"><span>Varizes de grosso calibre<small>mais de 1 cm, nas pernas, acima do joelho</small></span><span class="pt p1">1</span></label>
+        <label class="item"><input type="checkbox" data-f="fumo"><span>Fuma mais de 10 cigarros por dia</span><span class="pt p1">1</span></label>
+
+        <h3>Condições clínicas e obstétricas</h3>
+        <label class="item auto"><input type="checkbox" id="auto-idade" disabled><span>Idade de 40 anos ou mais<small>marcado pela idade informada</small></span><span class="pt p2">2</span></label>
+        <label class="item auto"><input type="checkbox" id="auto-imc" disabled><span>IMC de 40 kg/m² ou mais<small>marcado pelo peso e pela altura</small></span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="imob"><span>Imobilidade no leito por mais de 4 dias<small>vale 3 com IMC de 30 ou mais e 2 com IMC abaixo de 30</small></span><span class="pt p2" id="pt-imob">2 ou 3</span></label>
+        <label class="item"><input type="checkbox" data-f="hemo"><span>Hemorragia acima de 1 litro ou transfusão</span><span class="pt p2">2</span></label>
+        <label class="item"><input type="checkbox" data-f="multipla"><span>Gestação múltipla</span><span class="pt p1">1</span></label>
+        <label class="item"><input type="checkbox" data-f="multipara"><span>Três partos anteriores ou mais</span><span class="pt p1">1</span></label>
+        <label class="item"><input type="checkbox" data-f="peg"><span>Pré-eclâmpsia grave<small>a pré-eclâmpsia sem gravidade não pontua</small></span><span class="pt p1">1</span></label>
+        <label class="item"><input type="checkbox" data-f="nati"><span>Natimorto sem causa aparente nesta gestação</span><span class="pt p1">1</span></label>
+        <label class="item" id="l-cesurg"><input type="checkbox" data-f="cesUrg"><span>Cesárea de urgência<small>só para puérpera. Inclui cesárea em trabalho de parto, por hemorragia (descolamento, placenta prévia) e por sofrimento fetal anteparto. A cesárea eletiva não pontua.</small></span><span class="pt p1">1</span></label>
+
+        <h2 style="margin-top:20px">4 · Contraindicações relativas à enoxaparina</h2>
+        <p class="aviso" style="margin:0 0 4px">Marque só o que estiver presente. Elas não mudam o escore: mudam a conduta.</p>
+        <label class="item"><input type="checkbox" data-c="sangra"><span>Sangramento ativo</span></label>
+        <label class="item"><input type="checkbox" data-c="has"><span>Hipertensão não controlada (acima de 180 x 110 mmHg)</span></label>
+        <label class="item"><input type="checkbox" data-c="coag"><span>Coagulopatia (plaquetas abaixo de 70 mil ou RNI acima de 1,5)</span></label>
+        <label class="item"><input type="checkbox" data-c="alergia"><span>Alergia à heparina ou plaquetopenia induzida por heparina</span></label>
+        <label class="item"><input type="checkbox" data-c="renal"><span>Insuficiência renal (creatinina acima de 1,5 mg/dL)</span></label>
+        <label class="item"><input type="checkbox" data-c="meta"><span>Metástase hepática ou cerebral</span></label>
+        <label class="item"><input type="checkbox" data-c="farm"><span>Remédio que potencializa a anticoagulação<small>prednisona, cloroquina, AAS, inibidor seletivo da recaptação de serotonina, anti-inflamatório</small></span></label>
+        <label class="item"><input type="checkbox" data-c="pp"><span>Placenta prévia centro-total</span></label>
+        <label class="item"><input type="checkbox" data-c="rpm"><span>Amniorrexe prematura</span></label>
+      </section>
+
+      <section class="painel fixo">
+        <h2>Resultado</h2>
+        <div id="res"><p class="res-vazio">Preencha a idade, o peso, a altura e o momento clínico.</p></div>
+        <div class="botoes">
+          <button type="button" class="pri" id="copiar">Copiar o resumo para o prontuário</button>
+          <button type="button" id="limpar">Limpar</button>
+        </div>
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <p class="aviso">Nada do que você digita sai do seu aparelho: a conta é feita na própria página e não fica gravada. A conduta final é do médico que assiste a paciente.</p>
+      </section>
+    </div>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Como o escore foi montado</h2>
+      <p style="margin:0;font-size:14.5px">A Comissão Nacional Especializada em Tromboembolismo Venoso da Febrasgo adaptou o escore usado desde 2014 na maternidade do Hospital das Clínicas da USP. Fatores com razão de chances acima de 6 valem 3 pontos; entre 2 e 6, valem 2; entre 1,7 e 2, valem 1. No estudo prospectivo com 10.694 avaliações, 15% das avaliações tiveram 3 pontos ou mais. Houve TEV em 0,4% do grupo de alto risco e em 0,03% do grupo de baixo risco, sem nenhuma morte por TEV.</p>
+      <ul class="lista">
+        <li><b>Quem recebe enoxaparina:</b> escore de 3 ou mais, depois de pesar o risco de sangramento. Abaixo de 3: deambulação precoce e hidratação.</li>
+        <li><b>Contraindicação:</b> com escore alto e contraindicação, use meias de compressão graduada e compressão pneumática intermitente até o risco de sangramento ser controlado. Depois, comece a enoxaparina se os fatores de risco persistirem.</li>
+        <li><b>Meias e compressor também</b> para a puérpera que não deambulou 6 horas após o parto, IMC de 40 ou mais, gestação gemelar, anticoagulação terapêutica no pré-natal e alto risco com contraindicação temporária ao remédio.</li>
+        <li><b>Contraindicações à profilaxia mecânica:</b> ajuste incorreto, inflamação na perna, obesidade mórbida sem ajuste possível, deformidade grave, edema intenso, doença arterial periférica grave ou neuropatia periférica.</li>
+        <li><b>Amamentação:</b> a enoxaparina não passa para o leite. A varfarina é compatível até 12 mg por dia. Os anticoagulantes orais diretos devem ser evitados na amamentação, principalmente nos primeiros 40 dias e após parto prematuro.</li>
+      </ul>
+      <h3>Dose de enoxaparina pelo peso (uma vez ao dia, subcutânea)</h3>
+      <table class="tab">
+        <tr><th>Peso</th><th>Dose diária</th></tr>
+        <tr><td>Até 50 kg</td><td>20 mg</td></tr>
+        <tr><td>Acima de 50 até 90 kg</td><td>40 mg</td></tr>
+        <tr><td>91 a 130 kg</td><td>60 mg</td></tr>
+        <tr><td>131 a 170 kg</td><td>80 mg</td></tr>
+        <tr><td>Acima de 170 kg</td><td>0,6 mg/kg por dia</td></tr>
+      </table>
+      <p class="fonte">Tabela da Febrasgo, adaptada do RCOG. Heparina não fracionada, se faltar enoxaparina ou na insuficiência renal grave: 5.000 UI subcutânea a cada 8 horas (ACCP) ou por trimestre (RCOG): 5.000 UI a cada 12 horas no primeiro, 5.000 a 7.500 UI a cada 12 horas no segundo e 10.000 UI a cada 12 horas no terceiro. Na insuficiência renal, a dose de enoxaparina se decide com a nefrologia.</p>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>RCOG 37a: o que muda</h2>
+      <p style="margin:0;font-size:14.5px">O escore inglês do RCOG (Green-top 37a) é muito mais liberal. Num estudo com puérperas após cesárea, 85% teriam profilaxia pelo RCOG, contra 34% pelo ACCP e 1% pelo ACOG. A Febrasgo escolheu um escore mais conservador. As diferenças principais:</p>
+      <table class="tab">
+        <tr><th>Situação</th><th>RCOG 37a</th><th>Febrasgo</th></tr>
+        <tr><td>Cesárea eletiva</td><td class="s">Pontua (1)</td><td class="n">Não pontua</td></tr>
+        <tr><td>Cesárea em trabalho de parto ou de urgência</td><td class="s">Pontua (2): toda cesárea de urgência já indica enoxaparina</td><td>Pontua 1 (fator leve)</td></tr>
+        <tr><td>Pré-eclâmpsia</td><td class="s">Qualquer pré-eclâmpsia pontua</td><td>Só a grave, 1 ponto</td></tr>
+        <tr><td>IMC de 30 a 39,9</td><td class="s">Pontua (1)</td><td class="n">Não pontua</td></tr>
+        <tr><td>Parto prematuro</td><td class="s">Pontua (1)</td><td class="n">Não pontua</td></tr>
+        <tr><td>Idade de 35 a 39 anos</td><td class="s">Pontua (idade acima de 35: 1)</td><td class="n">Não pontua (só 40 ou mais, 2 pontos)</td></tr>
+        <tr><td>Fórcipe médio ou rotacional</td><td class="s">Pontua (1)</td><td class="n">Não pontua</td></tr>
+        <tr><td>Gestante fora do hospital</td><td class="s">Escore também no pré-natal</td><td class="n">Escore só na internação</td></tr>
+        <tr><td>Covid-19 moderada ou grave</td><td class="n">Não está no escore (texto de 2015)</td><td>Pontua 3</td></tr>
+        <tr><td>Ponto de corte no pós-parto</td><td class="s">2 pontos: enoxaparina por pelo menos 10 dias</td><td>3 pontos</td></tr>
+      </table>
+      <p class="fonte">Quadro comparativo do Protocolo Febrasgo nº 56; pontos conferidos no RCOG Green-top 37a.</p>
+      <div class="diverge"><b>A diferença na prática.</b> No RCOG, os fatores são contados um a um (TEV prévio vale 4; trombofilia de alto risco, comorbidades, cirurgia e hiperêmese valem 3; a maioria dos outros vale 1). Antes do parto: 4 pontos ou mais, enoxaparina desde o primeiro trimestre; 3 pontos, a partir de 28 semanas; qualquer internação na gestação ou reinternação no puerpério, considerar profilaxia. Depois do parto: 2 pontos já bastam para 10 dias. Uma puérpera de 37 anos com cesárea eletiva receberia enoxaparina pelo RCOG e só medidas gerais pela Febrasgo. Uma cesárea intraparto, sozinha, indica enoxaparina pelo RCOG; pela Febrasgo soma só 1 ponto. Use a Febrasgo como base e saiba que o protocolo do seu hospital pode seguir o RCOG.</div>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>E a gestante fora do hospital?</h2>
+      <p style="margin:0;font-size:14.5px">Para a gestante de ambulatório a Febrasgo não usa escore formal: o risco é estratificado no início do pré-natal e refeito a cada evento clínico ou obstétrico relevante, com julgamento individual.</p>
+      <ul class="lista">
+        <li><b>Profilaxia obrigatória:</b> trombofilia de alto risco (deficiência de antitrombina, SAF, fator V de Leiden ou mutação da protrombina em homozigose, duas trombofilias associadas).</li>
+        <li><b>TEV prévio</b> não provocado, ligado a hormônio ou a gestação anterior: risco alto de recorrência (cerca de 10% no TEV não provocado). Profilaxia na gestação e no puerpério.</li>
+        <li><b>Sem indicação só por:</b> gestação múltipla isolada, idade, obesidade isolada, reprodução assistida, restrição de crescimento fetal, insuficiência placentária ou perda gestacional de repetição sem causa.</li>
+        <li><b>Trombofilia de baixo risco</b> (fator V de Leiden ou protrombina em heterozigose, deficiência de proteína C ou S) com TEV em parente de primeiro grau: pode justificar profilaxia, principalmente se houver outros fatores.</li>
+        <li><b>Fatores intermediários</b> (IMC acima de 30, idade de 35 anos ou mais, imobilização prolongada, cardiopatia, lúpus, diabetes, hipertensão, anemia falciforme, gestação múltipla): avaliar caso a caso, porque vários juntos podem somar risco.</li>
+        <li><b>SAF obstétrica sem trombose:</b> AAS em baixa dose com enoxaparina profilática. O Protocolo nº 57 cita AAS 100 mg com enoxaparina 40 mg por dia; o Position Statement nº 20 cita enoxaparina 40 a 60 mg com AAS 80 a 150 mg por dia.</li>
+        <li><b>SAF com trombose prévia:</b> enoxaparina 1 mg/kg a cada 12 horas (ou 75% dessa dose), pelo Protocolo nº 57.</li>
+        <li><b>Reprodução assistida:</b> só com fator adicional, como trombofilia. Com síndrome de hiperestímulo ovariano, manter a profilaxia no primeiro trimestre.</li>
+      </ul>
+      <p class="fonte">Febrasgo Position Statement nº 20/2026 e Protocolo Febrasgo de Obstetrícia nº 57/2025.</p>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>O que diz a lei</h2>
+      <p style="margin:0;font-size:14.5px">A Lei nº 15.448, de 30 de junho de 2026, acrescentou à Lei nº 12.629/2012 a obrigação de hospitais públicos e privados e unidades com internação manterem uma estrutura para ações de prevenção do TEV, que pode ficar a cargo do Núcleo de Segurança do Paciente. A lei vale 180 dias após a publicação (Diário Oficial de 1º de julho de 2026) e depende de regulamento. Ela não fala de gestantes em particular. A avaliação de risco de toda gestante e puérpera na internação é recomendação da Febrasgo, e o registro do escore no prontuário documenta que o risco foi avaliado.</p>
+      <p class="fonte"><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15448.htm" target="_blank" rel="noopener">Lei nº 15.448/2026, Planalto</a>.</p>
+    </section>
+
+    <p class="tool-colophon">Fontes: Febrasgo, Comissão Nacional Especializada em Tromboembolismo Venoso e Hemorragia na Mulher. Prevenção do tromboembolismo na gestante hospitalizada e no puerpério. Protocolo Febrasgo de Obstetrícia nº 56, 3ª edição, 2025. Febrasgo. Calculadora CNE TEV, 2026 (<a href="https://www.febrasgo.org.br/calculadora-tev/" target="_blank" rel="noopener">Febrasgo</a>), modelo desta ferramenta. Febrasgo. Quando indicar a farmacoprofilaxia na gestante não hospitalizada. Position Statement nº 20, 2026. Febrasgo. Trombofilias e gravidez. Protocolo Febrasgo de Obstetrícia nº 57, 2025. De Barros V et al. Venous thromboembolism risk score during hospitalization in pregnancy: results of 10694 prospective evaluations in a clinical trial. Clinics 2023;78:100230. Royal College of Obstetricians and Gynaecologists. Reducing the Risk of Venous Thromboembolism during Pregnancy and the Puerperium. Green-top Guideline nº 37a, 2015 (<a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/reducing-the-risk-of-thrombosis-and-embolism-during-pregnancy-and-the-puerperium-green-top-guideline-no-37a/" target="_blank" rel="noopener">RCOG</a>). Brasil. Lei nº 15.448, de 30 de junho de 2026 (<a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15448.htm" target="_blank" rel="noopener">Planalto</a>). Ferramenta de apoio à decisão; não substitui a leitura das fontes nem o julgamento clínico.</p>
+  </div>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+// <nucleo>
+// Núcleo: escore de risco de TEV da Febrasgo (Protocolo de Obstetrícia nº 56, Quadro 1), contraindicações (Quadro 3) e dose (Tabela 1).
+const TEV = (function(){
+  // Fatores marcados à mão: id -> [pontos, rótulo curto, persistente para as 6 semanas pós-parto]
+  const F = {
+    saf:[3,'síndrome antifosfolípide',1], fvlHomo:[3,'fator V de Leiden homozigoto',1], ptHomo:[3,'protrombina mutante homozigota',1], at:[3,'deficiência de antitrombina',1],
+    protS:[2,'deficiência de proteína S',0], protC:[2,'deficiência de proteína C',0], ptHet:[2,'protrombina mutante heterozigota',0], fvlHet:[2,'fator V de Leiden heterozigoto',0], aaf:[2,'anticorpos antifosfolípides sem SAF',0],
+    covid:[3,'covid-19 moderada ou grave',0], falci:[3,'anemia falciforme',1], nefro:[3,'proteinúria nefrótica',1], cardio:[3,'cardiopatia de alto risco trombótico',1], reuma:[3,'doença reumatológica ou inflamatória intestinal ativa com internação',1], neoAlto:[3,'câncer de pâncreas, estômago ou pulmão',1],
+    cancer:[2,'câncer nos últimos 6 meses',0], quimio:[2,'quimioterapia nos últimos 6 meses',0], infec:[2,'infecção grave',0], ciano:[2,'doença cianótica ou policitemia',0], hemo:[2,'hemorragia acima de 1 litro ou transfusão',0],
+    hiper:[1,'desidratação ou hiperêmese',0], cirur:[1,'cirurgia na gestação ou no puerpério',0], varizes:[1,'varizes de grosso calibre',0], fumo:[1,'tabagismo acima de 10 cigarros por dia',0],
+    multipla:[1,'gestação múltipla',0], multipara:[1,'três partos anteriores ou mais',0], peg:[1,'pré-eclâmpsia grave',0], nati:[1,'natimorto sem causa aparente',0], cesUrg:[1,'cesárea de urgência',0]
+  };
+  const TEVP = {gest:'TEV prévio em gestação ou puerpério', horm:'TEV prévio com uso de hormônio', esp:'TEV prévio não provocado', prov:'TEV prévio provocado por fator transitório'};
+  const CI = {sangra:'sangramento ativo', has:'hipertensão não controlada', coag:'coagulopatia', alergia:'alergia ou plaquetopenia por heparina', renal:'insuficiência renal', meta:'metástase hepática ou cerebral', farm:'remédio que potencializa a anticoagulação', pp:'placenta prévia centro-total', rpm:'amniorrexe prematura'};
+
+  function idadeDe(nascISO, refISO){
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(nascISO || ''), r = /^(\d{4})-(\d{2})-(\d{2})$/.exec(refISO || '');
+    if (!m || !r) return null;
+    let a = (+r[1]) - (+m[1]);
+    if ((+r[2]) < (+m[2]) || ((+r[2]) === (+m[2]) && (+r[3]) < (+m[3]))) a--;
+    return a;
+  }
+  function imc(peso, altCm){ if (!(peso > 0) || !(altCm > 0)) return null; const h = altCm / 100; return peso / (h*h); }
+  // Tabela 1: até 50 kg 20 mg; até 90 kg 40 mg; 91 a 130 kg 60 mg; 131 a 170 kg 80 mg; acima de 170 kg 0,6 mg/kg/dia
+  function dose(peso){
+    if (!(peso > 0)) return null;
+    if (peso <= 50) return {mg:20, txt:'20 mg uma vez ao dia'};
+    if (peso <= 90) return {mg:40, txt:'40 mg uma vez ao dia'};
+    if (peso <= 130) return {mg:60, txt:'60 mg uma vez ao dia'};
+    if (peso <= 170) return {mg:80, txt:'80 mg uma vez ao dia'};
+    const mg = Math.round(0.6 * peso);
+    return {mg, txt:'0,6 mg/kg por dia: ' + mg + ' mg uma vez ao dia'};
+  }
+
+  // e: {momento:'gestante'|'puerpera', idade, peso, alt, tev:'nao'|'gest'|'horm'|'esp'|'prov', f:{id:true}, ci:{id:true}}
+  function avaliar(e){
+    const out = {erros:[], itens:[], escore:0};
+    if (e.idade === null || e.idade === undefined || isNaN(e.idade)) out.erros.push('Informe a data de nascimento ou a idade.');
+    else if (e.idade < 10 || e.idade > 60) out.erros.push('Confira a idade.');
+    if (!(e.peso > 0)) out.erros.push('Informe o peso.');
+    if (!(e.alt > 0)) out.erros.push('Informe a altura.');
+    if (e.momento !== 'gestante' && e.momento !== 'puerpera') out.erros.push('Escolha o momento clínico.');
+    if (out.erros.length) return out;
+    const puer = e.momento === 'puerpera', f = e.f || {}, ci = e.ci || {};
+    const IMC = imc(e.peso, e.alt); out.imc = IMC;
+    let persiste = false;
+    const add = (pts, txt, pers) => { out.itens.push({pts, txt}); out.escore += pts; if (pers && pts === 3) persiste = true; };
+    // TEV prévio: escolha única. Provocado vale 2 na gestação e 3 no puerpério (nota do Quadro 1).
+    if (e.tev && e.tev !== 'nao' && TEVP[e.tev]){
+      const pts = e.tev === 'prov' ? (puer ? 3 : 2) : 3;
+      add(pts, TEVP[e.tev] + (e.tev === 'prov' && puer ? ' (no puerpério vale 3)' : ''), true);
+    }
+    Object.keys(F).forEach(k => {
+      if (!f[k]) return;
+      if (k === 'cesUrg' && !puer) return;               // só no pós-parto
+      if (k === 'cancer' && f.neoAlto) return;           // não somar câncer duas vezes
+      add(F[k][0], F[k][1], F[k][2] === 1);
+    });
+    if (e.idade >= 40) add(2, 'idade de 40 anos ou mais (' + e.idade + ' anos)', false);
+    if (IMC >= 40) add(2, 'IMC de 40 ou mais (' + IMC.toFixed(1).replace('.', ',') + ')', false);
+    if (f.imob){ if (IMC >= 30) add(3, 'imobilidade no leito por mais de 4 dias com IMC de 30 ou mais', false); else add(2, 'imobilidade no leito por mais de 4 dias com IMC abaixo de 30', false); }
+    out.persiste = persiste;
+    out.cis = Object.keys(CI).filter(k => ci[k]).map(k => CI[k]);
+    out.renal = !!ci.renal;
+    out.alto = out.escore >= 3;
+    out.dose = dose(e.peso);
+    // Conduta
+    if (!out.alto){
+      out.conduta = 'medidas';
+      out.condTxt = 'Escore abaixo de 3: sem enoxaparina. Deambulação precoce e hidratação adequada.';
+    } else if (out.cis.length){
+      out.conduta = 'mecanica';
+      out.condTxt = 'Escore de 3 ou mais com contraindicação relativa (' + out.cis.join(', ') + '): profilaxia mecânica com meias de compressão graduada e compressão pneumática intermitente até o risco de sangramento ser controlado. Depois, iniciar a enoxaparina se os fatores de risco persistirem.';
+    } else {
+      out.conduta = 'enoxa';
+      out.condTxt = 'Escore de 3 ou mais: enoxaparina profilática, além de deambulação precoce e hidratação.';
+    }
+    // Meias e compressor mesmo com escore baixo
+    const mec = [];
+    if (IMC >= 40) mec.push('IMC de 40 ou mais');
+    if (f.multipla) mec.push('gestação gemelar');
+    out.mecExtra = mec;
+    // Início
+    if (puer) out.inicio = 'De 8 a 12 horas após o parto ou a cesárea, sem contraindicação, e pelo menos 4 horas após retirar o cateter peridural (heparina não fracionada: 1 hora).';
+    else out.inicio = 'Na internação, logo depois de avaliar o risco de sangramento. Perto do parto: anestesia neuraxial só 12 horas após a última dose profilática de enoxaparina (heparina não fracionada: 4 a 6 horas). Após o parto, reiniciar em 8 a 12 horas e refazer o escore.';
+    // Duração
+    const notas = [];
+    if (puer){
+      if (persiste){ out.duracao = '6 semanas após o parto (fator de alto risco persistente).'; }
+      else if (f.covid){ out.duracao = 'De 2 a 6 semanas, conforme os outros fatores de risco (covid-19 no puerpério).'; }
+      else { out.duracao = '10 a 15 dias.'; }
+      if (f.imob && IMC >= 30 && !persiste) notas.push('Obesidade com imobilidade antes do parto é a exceção da regra das 6 semanas: 10 a 15 dias.');
+    } else {
+      out.duracao = 'Durante a internação e por 10 a 15 dias após a alta.';
+      const tevTromb = (e.tev && e.tev !== 'nao' && e.tev !== 'prov') || f.saf || f.fvlHomo || f.ptHomo || f.at;
+      if (tevTromb) notas.push('TEV prévio não provocado, hormonal ou gestacional e trombofilia de alto risco: a profilaxia vale para toda a gestação e por 6 semanas após o parto.');
+      else if (persiste) notas.push('Depois do parto, este fator de alto risco persistente estende a profilaxia para 6 semanas.');
+      if (f.covid) notas.push('Covid-19: doença menos grave e internação curta, 10 a 14 dias; doença mais grave com D-dímero alto, sobretudo no terceiro trimestre, até o fim da gestação e no pós-parto.');
+    }
+    if (f.cardio) notas.push('Prótese valvar mecânica, fibrilação atrial, hipertensão pulmonar e outras cardiopatias graves podem exigir anticoagulação em dose plena, não profilática: decida com a cardiologia.');
+    if (f.saf && e.tev && e.tev !== 'nao') notas.push('SAF com trombose prévia: a dose é terapêutica, não a profilática desta tabela.');
+    if (out.renal) notas.push('Insuficiência renal: a heparina não fracionada é a alternativa; dose de enoxaparina decidida com a nefrologia.');
+    out.notas = notas;
+    out.reav = puer
+      ? 'Refazer o escore se o quadro clínico mudar, se a internação passar de 7 dias e em toda reinternação no puerpério (o risco pode durar até 12 semanas).'
+      : 'Refazer o escore se o quadro clínico mudar, se a internação passar de 7 dias e logo após o parto.';
+    return out;
+  }
+  return {F, CI, idadeDe, imc, dose, avaliar};
+})();
+// </nucleo>
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const hoje = (() => { const d = new Date(); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0,10); })();
+  const num = id => { const v = String($(id).value).replace(',', '.').trim(); if (v === '') return null; const n = parseFloat(v); return isNaN(n) ? null : n; };
+  const radio = n => { const r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : null; };
+  const br = s => s.slice(8,10) + '/' + s.slice(5,7) + '/' + s.slice(0,4);
+  let ultimo = null, resumo = '';
+  function card(c, nome, val, corpo){ return '<div class="card ' + c + '"><div class="top"><span class="nome">' + nome + '</span>' + (val !== '' ? '<span class="val">' + val + '</span>' : '') + '</div>' + (corpo ? '<div class="det">' + corpo + '</div>' : '') + '</div>'; }
+  function entrada(){
+    const modo = radio('modoIdade');
+    const idade = modo === 'anos' ? num('anos') : TEV.idadeDe($('nasc').value, hoje);
+    const f = {}; document.querySelectorAll('[data-f]').forEach(x => { if (x.checked) f[x.dataset.f] = true; });
+    const ci = {}; document.querySelectorAll('[data-c]').forEach(x => { if (x.checked) ci[x.dataset.c] = true; });
+    return {momento: radio('momento'), idade: idade === null ? null : Math.floor(idade), peso: num('peso'), alt: num('alt'), tev: radio('tev') || 'nao', f, ci};
+  }
+  function render(){
+    $('l-nasc').classList.toggle('oculto', radio('modoIdade') !== 'nasc');
+    $('l-anos').classList.toggle('oculto', radio('modoIdade') !== 'anos');
+    const e = entrada(), puer = e.momento === 'puerpera';
+    const IMC = TEV.imc(e.peso, e.alt);
+    $('calc').textContent = (e.idade !== null ? 'Idade: ' + e.idade + ' anos. ' : '') + (IMC ? 'IMC: ' + IMC.toFixed(1).replace('.', ',') + ' kg/m². O protocolo lembra que, na gestação, a obesidade costuma ser definida pelo IMC da primeira consulta.' : '');
+    $('auto-idade').checked = e.idade !== null && e.idade >= 40;
+    $('auto-imc').checked = IMC !== null && IMC >= 40;
+    $('pt-imob').textContent = IMC === null ? '2 ou 3' : (IMC >= 30 ? '3' : '2');
+    $('pt-imob').className = 'pt ' + (IMC !== null && IMC >= 30 ? 'p3' : 'p2');
+    $('pt-prov').textContent = puer ? '3' : '2'; $('pt-prov').className = 'pt ' + (puer ? 'p3' : 'p2');
+    const ces = document.querySelector('[data-f="cesUrg"]'); ces.disabled = !puer; $('l-cesurg').classList.toggle('off', !puer);
+    const r = TEV.avaliar(e); ultimo = r;
+    if (r.erros.length){ $('res').innerHTML = '<p class="res-vazio">' + r.erros.join(' ') + '</p>'; resumo = ''; return; }
+    const o = [];
+    o.push(card(r.alto ? 'alt' : 'ok', 'Escore de risco de TEV', r.escore + (r.escore === 1 ? ' ponto' : ' pontos'), r.alto ? 'Alto risco: 3 pontos ou mais.' : 'Baixo risco: menos de 3 pontos.'));
+    o.push(card('neu', 'Fatores pontuados', '', r.itens.length ? '<ul>' + r.itens.map(i => '<li>' + i.txt + ': ' + i.pts + '</li>').join('') + '</ul>' : 'Nenhum fator marcado.'));
+    const cCls = r.conduta === 'enoxa' ? 'alt' : (r.conduta === 'mecanica' ? 'atn' : 'ok');
+    let extra = '';
+    if (r.conduta === 'medidas'){
+      const m = r.mecExtra.slice(); if (puer) m.push('se não deambular 6 horas após o parto');
+      extra = m.length ? ' Meias de compressão e compressor pneumático: ' + m.join('; ') + '.' : '';
+    }
+    o.push(card(cCls, 'Conduta', '', r.condTxt + extra));
+    if (r.alto){
+      o.push(card('inf', 'Dose', r.dose ? r.dose.mg + ' mg' : '', 'Enoxaparina ' + (r.dose ? r.dose.txt : '') + ', subcutânea, pelo peso de ' + String(e.peso).replace('.', ',') + ' kg.' + (r.conduta === 'mecanica' ? ' Para quando a contraindicação for controlada.' : '')));
+      o.push(card('inf', 'Início', '', r.inicio));
+      o.push(card('inf', 'Duração', '', r.duracao));
+    }
+    if (r.notas.length) o.push(card('atn', 'Atenção', '', '<ul>' + r.notas.map(n => '<li>' + n + '</li>').join('') + '</ul>'));
+    o.push(card('neu', 'Reavaliação', '', r.reav));
+    $('res').innerHTML = o.join('');
+    // Resumo para o prontuário (texto simples)
+    const L = [];
+    L.push('Avaliação de risco de TEV (escore Febrasgo, Protocolo de Obstetrícia nº 56) em ' + br(hoje) + '.');
+    L.push('Momento: ' + (puer ? 'puérpera' : 'gestante internada') + '. Idade: ' + e.idade + ' anos. Peso: ' + String(e.peso).replace('.', ',') + ' kg. Altura: ' + e.alt + ' cm. IMC: ' + r.imc.toFixed(1).replace('.', ',') + ' kg/m².');
+    L.push('Fatores: ' + (r.itens.length ? r.itens.map(i => i.txt + ' (' + i.pts + ')').join('; ') : 'nenhum') + '.');
+    L.push('Escore: ' + r.escore + ' (' + (r.alto ? 'alto risco' : 'baixo risco') + ').');
+    L.push('Contraindicações relativas: ' + (r.cis.length ? r.cis.join(', ') : 'nenhuma') + '.');
+    L.push('Conduta: ' + r.condTxt + extra);
+    if (r.alto){ L.push('Dose: enoxaparina ' + r.dose.txt + ', subcutânea.'); L.push('Início: ' + r.inicio); L.push('Duração: ' + r.duracao); }
+    r.notas.forEach(n => L.push('Obs.: ' + n));
+    L.push('Reavaliação: ' + r.reav);
+    resumo = L.join('\n');
+  }
+  function copiar(){
+    if (!resumo){ $('msg').textContent = 'Preencha os dados primeiro.'; return; }
+    const ok = () => { $('msg').textContent = 'Resumo copiado. Cole no prontuário e confira.'; };
+    const fallback = () => { const t = document.createElement('textarea'); t.value = resumo; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch(err){ $('msg').textContent = 'Não consegui copiar. Selecione o texto do resultado à mão.'; } document.body.removeChild(t); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(resumo).then(ok, fallback); else fallback();
+  }
+  function limpar(){
+    document.querySelectorAll('input[type="checkbox"]').forEach(x => { if (!x.disabled || x.dataset.f) x.checked = false; });
+    document.querySelectorAll('input[type="date"],input[type="number"]').forEach(x => x.value = '');
+    document.querySelectorAll('input[name="momento"]').forEach(x => x.checked = false);
+    document.querySelector('input[name="tev"][value="nao"]').checked = true;
+    $('msg').textContent = ''; render();
+  }
+  document.querySelectorAll('input,select').forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
+  $('copiar').addEventListener('click', copiar);
+  $('limpar').addEventListener('click', limpar);
+  render();
+})();
+</script>
+</body>
+</html>
