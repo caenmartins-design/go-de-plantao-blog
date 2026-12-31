@@ -3,7 +3,7 @@
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from config import NEWSLETTERS_DIR
+from config import NEWSLETTERS_DIR, DADOS_DIR
 
 BLOG_URL = "https://godeplantao.com.br/"
 
@@ -133,6 +133,7 @@ def _gerar_html(destaque: dict, demais: list[dict], semana: str, agora: datetime
     </td>
   </tr>
 
+{_aviso(agora)}
   <!-- ── DESTAQUE DA SEMANA ─────────────────────────────── -->
   <tr>
     <td style="padding:0 24px 0;">
@@ -239,6 +240,23 @@ def _gerar_html(destaque: dict, demais: list[dict], semana: str, agora: datetime
 
 </body>
 </html>"""
+
+
+def _aviso(agora: datetime) -> str:
+    """Bloco de aviso avulso (dados/aviso_semana.html), só na semana marcada na 1ª linha:
+    <!-- enviar_em: AAAA-MM-DD -->. Fora dessa semana, ou sem o arquivo, não entra nada."""
+    import re
+    arq = DADOS_DIR / "aviso_semana.html"
+    if not arq.exists():
+        return ""
+    html = arq.read_text(encoding="utf-8")
+    m = re.search(r"enviar_em:\s*(\d{4}-\d{2}-\d{2})", html)
+    if not m:
+        return ""
+    inicio = datetime.strptime(m.group(1), "%Y-%m-%d").date()
+    if not (inicio <= agora.date() < inicio + timedelta(days=7)):
+        return ""
+    return html
 
 
 def _secao(titulo: str, artigos: list[dict]) -> str:

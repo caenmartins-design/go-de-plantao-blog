@@ -257,6 +257,7 @@
     function ok(){
       document.getElementById('nlCampos').style.display = 'none';
       document.getElementById('nlOk').style.display = 'block';
+      try { localStorage.setItem('go_app_ok', String(Date.now())); } catch(_){}
       try { gtag('event', 'generate_lead', { form: 'newsletter' }); } catch(_){}
     }
   });

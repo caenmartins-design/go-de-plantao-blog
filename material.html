@@ -140,6 +140,7 @@
       .then(function(){ ok(); })
       .catch(function(){ f.submit(); });
     function ok(){
+      try { localStorage.setItem('go_app_ok', String(Date.now())); } catch(_){}
       document.getElementById('matCampos').style.display = 'none';
       document.getElementById('matOk').style.display = 'block';
       try { gtag('event', 'generate_lead', { form: 'material-2026' }); } catch(_){}
