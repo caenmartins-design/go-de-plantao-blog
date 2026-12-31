@@ -203,7 +203,7 @@ KEYWORDS_OBGYN = [
     "pré-natal", "prenatal", "ultrassom obstétrico", "doppler",
     "cesárea", "cesária", "vaginal", "fórcipe", "VBAC",
     "triagem neonatal", "diabetes gestacional",
-    "síndrome dos ovários policísticos", "SOP", "PCOS",
+    "síndrome dos ovários policísticos", "SOP", "PCOS", "SOMP", "PMOS", "síndrome ovariana metabólica poliendócrina",
     "aborto", "abortamento", "miscarriage",
     "vulvovaginite", "vaginose", "corrimento",
     "progesterona", "estrogênio", "TRH",
