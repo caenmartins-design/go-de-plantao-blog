@@ -195,12 +195,13 @@ img { max-width: 100%; display: block; }
 .article-body strong { color: var(--tinta); }
 .article-body a { text-decoration: underline; text-decoration-color: rgba(191,22,104,.35); text-underline-offset: 3px; }
 .article-body table {
+  box-shadow: 0 6px 18px rgba(35,89,166,.12);
   width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; margin: 26px 0;
   font-size: 15.5px; border-radius: 14px; border: 1px solid var(--borda);
 }
-.article-body table th { background: var(--ink); color: var(--branco); padding: 12px 16px; text-align: left; font-weight: 400; }
+.article-body table th { background: linear-gradient(90deg,#2359A6,#4897E1); color: var(--branco); padding: 12px 16px; text-align: left; font-weight: 700; }
 .article-body table td { padding: 11px 16px; border-bottom: 1px solid #ecebe7; vertical-align: top; }
-.article-body table tr:nth-child(even) td { background: var(--papel-2); }
+.article-body table tr:nth-child(even) td { background: #EEF5FC; }
 .article-body table tr:last-child td { border-bottom: none; }
 .article-body blockquote {
   border-left: 4px solid var(--magenta); background: var(--magenta-light);
@@ -336,3 +337,45 @@ img { max-width: 100%; display: block; }
 .gp-capa { position: relative; background-color: var(--ink); background-image: var(--brilhos); }
 .gp-capa > .gp-topo, .gp-capa > .hero { background: none; }
 .gp-capa > .hero::before { display: none; }
+
+
+/* ---- VISUAL GO DE PLANTÃO NAS PEÇAS (realce_go) ---- */
+.gp-tab{margin:22px 0;border-radius:14px;overflow-x:auto;box-shadow:0 6px 18px rgba(35,89,166,.12);border:1px solid #cfe0f2}
+.gp-tab table,.article-body .gp-tab table{width:100%;border-collapse:separate;border-spacing:0;margin:0;border:0;border-radius:0;font-size:15px}
+.gp-tab th,.article-body .gp-tab th{background:linear-gradient(90deg,#2359A6,#4897E1);color:#fff;font-weight:700;padding:12px 14px;text-align:left;vertical-align:bottom}
+.gp-tab td,.article-body .gp-tab td{padding:10px 14px;border-bottom:1px solid #dbe8f5;vertical-align:top;background:#fff}
+.gp-tab tbody tr:nth-child(even) td,.article-body .gp-tab tbody tr:nth-child(even) td{background:#EEF5FC}
+.gp-tab tbody tr:last-child td{border-bottom:0}
+.gp-tab td:first-child{font-weight:700;color:#2359A6}
+.gpsec{border-radius:18px;padding:6px 22px 14px;margin:30px 0;position:relative}
+.gpsec>:is(h2,h3):first-child{margin-top:16px}
+.gp-def{background:linear-gradient(135deg,#EAF3FB,#F6EAF1);border:1px solid #cfe0f2}
+.gp-def>:is(h2,h3):first-child{color:#2359A6}
+.gp-def p:first-of-type{font-size:1.04em}
+.gp-comp{background:#fff;border:2px solid #4897E1;box-shadow:0 8px 22px rgba(35,89,166,.10)}
+.gp-comp>:is(h2,h3):first-child{color:#2359A6}
+.gp-comp>:is(h2,h3):first-child::after{content:"Diretrizes lado a lado";display:block;font-family:inherit;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#CA4187;margin-top:6px}
+.gpbox{border-radius:14px;padding:14px 18px 6px;margin:18px 0}
+.gpbox-t{font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:6px}
+.gp-pratica{background:#FFF6DF;border-left:6px solid #FFB100}
+.gp-pratica .gpbox-t{color:#9a6a00}
+.gp-quando{background:#FBE9F2;border:1px solid #f0c3da;border-left:6px solid #CA4187}
+.gp-quando>:is(h2,h3):first-child{color:#a32a6b}
+.gp-quando li::marker{color:#CA4187}
+.gp-alerta{background:#191919;color:#f3f3f3}
+.gp-alerta>:is(h2,h3):first-child{color:#fff}
+.gp-alerta>:is(h2,h3):first-child::before{background:#FFB100!important}
+.gp-alerta li::marker{color:#FFB100}
+.gp-alerta strong,.gp-alerta b{color:#fff}
+.gp-alerta a{color:#9cc8f0}
+.gp-guarde{background:#FFF6DF;border:2px dashed #FFB100}
+.gp-guarde>:is(h2,h3):first-child{color:#9a6a00}
+.gp-fontes{background:#F4F3F1;border:1px solid #e2e0dc;font-size:.88em}
+.gp-fontes>:is(h2,h3):first-child{font-size:20px}
+.gp-sub{display:inline-block;background:linear-gradient(90deg,#2359A6,#4897E1);color:#fff;border-radius:999px;padding:5px 16px;margin:18px 0 8px;font-weight:700}
+.gp-sub strong,.gp-sub b{color:#fff}
+.gp-lead{background:#EEF5FC;border-left:5px solid #2F86CF;border-radius:0 12px 12px 0;padding:12px 16px}
+ol.gp-passos{list-style:none;counter-reset:gp;padding-left:0!important}
+ol.gp-passos>li{counter-increment:gp;position:relative;padding:12px 14px 12px 58px;margin:0 0 10px;background:#fff;border:1px solid #dbe8f5;border-radius:14px;box-shadow:0 2px 6px rgba(35,89,166,.06)}
+ol.gp-passos>li::before{content:counter(gp);position:absolute;left:14px;top:11px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#2359A6,#CA4187);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.gp-alerta ol.gp-passos>li{background:#262626;border-color:#333}

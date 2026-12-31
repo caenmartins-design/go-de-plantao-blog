@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VEG94VC9YR');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amenorreia primária e secundária: passo a passo da investigação · Go de Plantão</title>
+  <meta name="description" content="Responda às perguntas e marque os exames. Sai se já é hora de investigar, a hipótese pelo fluxograma da Febrasgo, os próximos exames na ordem e a conduta para cada causa de amenorreia primária e secundária." />
+  <link rel="stylesheet" href="https://godeplantao.com.br/style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="https://godeplantao.com.br/icons/apple-touch-icon.png" />
+  <style>
+    .am{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin:8px 0 28px}
+    @media(max-width:900px){.am{grid-template-columns:1fr}}
+    .fixo{position:sticky;top:12px}
+    @media(max-width:900px){.fixo{position:static}}
+    .painel{background:var(--white);border:1px solid var(--borda);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+    .painel h2{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.5px;text-transform:uppercase;color:var(--azul);margin:0 0 10px}
+    .painel h3{font-size:15px;margin:14px 0 4px;color:var(--azul)}
+    .campo{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--borda)}
+    .campo label,.campo .rot{font-weight:700;font-size:15px}
+    .campo small{display:block;font-weight:400;color:#6b6b72;font-size:12.5px}
+    .campo input,.campo select{font:inherit;padding:8px 10px;border:1px solid var(--borda);border-radius:10px;width:200px;background:#fff}
+    .seg{display:flex;gap:6px;flex-wrap:wrap}
+    .seg label{display:flex;gap:6px;align-items:center;border:1px solid var(--borda);border-radius:10px;padding:7px 10px;font-size:14.5px;cursor:pointer;background:#fff}
+    .seg input{accent-color:var(--magenta);width:auto;padding:0;margin:0}
+    .item{display:flex;gap:8px;align-items:flex-start;padding:7px 2px;font-size:15px;line-height:1.35;border-top:1px solid var(--borda);cursor:pointer}
+    .item input{margin-top:3px;accent-color:var(--magenta);flex:none}
+    .item small{display:block;color:#6b6b72;font-size:12.5px;margin-top:2px}
+    .oculto{display:none!important}
+    .card{border-radius:12px;padding:10px 12px;border-left:6px solid #bbb;background:#f6f6f4;margin-top:10px}
+    .card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+    .card .nome{font-weight:700}
+    .card .val{font-family:var(--f-display);font-size:20px}
+    .card .det{font-size:13.5px;margin-top:4px;color:#3a3a40;line-height:1.45}
+    .card ul,.card ol{margin:6px 0 0 18px;padding:0;font-size:14px;line-height:1.45}
+    .ok{border-color:#2f8f5b;background:#e4f3ea}.ok .val{color:#2f8f5b}
+    .alt{border-color:#c0392b;background:#fbe4e1}.alt .val{color:#c0392b}
+    .atn{border-color:#b5790a;background:#fbf0d9}.atn .val{color:#b5790a}
+    .inf{border-color:var(--azul);background:var(--azul-light)}
+    .neu{border-color:#8a8a90;background:#efefef}
+    .fonte{font-size:12px;color:#6b6b72;margin-top:4px}
+    .aviso{font-size:13px;color:#6b6b72;margin-top:10px}
+    .diverge{font-size:12.5px;margin-top:6px;color:#5b4a00;background:#fff6d6;border-radius:8px;padding:6px 8px;line-height:1.45}
+    .tab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+    .tab th,.tab td{border-top:1px solid var(--borda);padding:6px 6px;text-align:left;vertical-align:top}
+    .tab th{font-weight:700;color:var(--azul)}
+    .lista{margin:6px 0 0 18px;padding:0;font-size:14.5px;line-height:1.5}
+    .res-vazio{font-size:13.5px;color:#6b6b72;margin:0}
+  </style>
+<!-- seo:inicio -->
+  <link rel="canonical" href="https://godeplantao.com.br/aplicativo/ferramentas/amenorreia" />
+  <meta property="og:site_name" content="GO de Plantão" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Amenorreia primária e secundária: passo a passo da investigação · Go de Plantão" />
+  <meta property="og:description" content="Responda às perguntas e marque os exames. Sai se já é hora de investigar, a hipótese pelo fluxograma da Febrasgo, os próximos exames na ordem e a conduta para cada causa de amenorreia primária e secundária." />
+  <meta property="og:url" content="https://godeplantao.com.br/aplicativo/ferramentas/amenorreia" />
+  <meta property="og:image" content="https://godeplantao.com.br/assets/og-godeplantao.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "MedicalWebPage",
+    "WebApplication"
+   ],
+   "@id": "https://godeplantao.com.br/aplicativo/ferramentas/amenorreia#ferramenta",
+   "name": "Amenorreia primária e secundária: passo a passo da investigação · Go de Plantão",
+   "description": "Responda às perguntas e marque os exames. Sai se já é hora de investigar, a hipótese pelo fluxograma da Febrasgo, os próximos exames na ordem e a conduta para cada causa de amenorreia primária e secundária.",
+   "url": "https://godeplantao.com.br/aplicativo/ferramentas/amenorreia",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Qualquer navegador",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+   },
+   "inLanguage": "pt-BR",
+   "audience": {
+    "@type": "MedicalAudience",
+    "audienceType": "Clinician"
+   },
+   "author": {
+    "@type": "Person",
+    "@id": "https://godeplantao.com.br/#autor",
+    "name": "Carlos Martins",
+    "honorificPrefix": "Prof.",
+    "jobTitle": "Médico e professor de Ginecologia e Obstetrícia",
+    "identifier": {
+     "@type": "PropertyValue",
+     "propertyID": "CRM-SP",
+     "value": "175773"
+    },
+    "url": "https://godeplantao.com.br/",
+    "sameAs": [
+     "https://www.instagram.com/godeplantao/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   },
+   "isPartOf": {
+    "@id": "https://godeplantao.com.br/#site"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://godeplantao.com.br/#org",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://godeplantao.com.br/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.instagram.com/godeplantao/"
+   ],
+   "founder": {
+    "@id": "https://godeplantao.com.br/#autor"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://godeplantao.com.br/#site",
+   "name": "GO de Plantão",
+   "url": "https://godeplantao.com.br/",
+   "inLanguage": "pt-BR",
+   "description": "Evidência em Ginecologia e Obstetrícia, pronta para o plantão: artigos, diretrizes, ferramentas interativas de conduta e newsletter semanal para residentes e médicos.",
+   "publisher": {
+    "@id": "https://godeplantao.com.br/#org"
+   }
+  }
+ ]
+}
+  </script>
+<!-- seo:fim -->
+</head>
+<body>
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão, início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/artigos/">Artigos</a><a class="ativo" href="/aplicativo/">Aplicativo</a><a href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="article-breadcrumb" style="margin-top:28px"><a href="https://godeplantao.com.br/">Blog</a> › <a href="/aplicativo/ferramentas/">Ferramentas</a></nav>
+    <div class="article-header">
+      <span class="article-category">Ferramenta interativa · Ginecologia</span>
+      <h1 class="article-title">Amenorreia: passo a passo</h1>
+      <div class="article-meta"><span>Quando investigar, exames na ordem e conduta por causa, na amenorreia primária e secundária</span><span>✍️ Prof. Carlos Martins · CRM-SP 175773</span></div>
+      <div class="article-divider"></div>
+    </div>
+
+    <p style="margin:0 0 14px">Amenorreia é sintoma, não diagnóstico: o tratamento só acerta quando a causa está definida. A investigação da Febrasgo se apoia em três marcadores: se há desenvolvimento das mamas (ação do estrogênio), se há útero e o nível de FSH. Escolha o tipo, responda às perguntas e preencha os exames conforme chegam. O resultado mostra a hipótese, o que pedir em seguida e a conduta.</p>
+
+    <div class="am">
+      <section class="painel">
+        <h2>Passo 1 · Tipo de amenorreia</h2>
+        <div class="seg">
+          <label><input type="radio" name="tipo" value="prim"> Primária (nunca menstruou)</label>
+          <label><input type="radio" name="tipo" value="sec"> Secundária (já menstruou)</label>
+        </div>
+
+        <div id="b-prim" class="oculto">
+          <h3>Já é hora de investigar?</h3>
+          <div class="campo"><label for="idade">Idade (anos)</label><input id="idade" type="number" min="8" max="40" step="0.5" inputmode="decimal"></div>
+          <div class="campo"><span class="rot">Mamas desenvolvidas<small>caracteres sexuais secundários</small></span><div class="seg"><label><input type="radio" name="mamas" value="sim"> Sim</label><label><input type="radio" name="mamas" value="nao"> Não</label></div></div>
+          <div class="campo" id="l-telarca"><label for="telarca">Idade no início das mamas<small>se souber</small></label><input id="telarca" type="number" min="6" max="20" step="0.5" inputmode="decimal"></div>
+          <label class="item"><input type="checkbox" id="dorCiclica"><span>Dor pélvica cíclica<small>pensar em obstrução do trato genital</small></span></label>
+          <label class="item"><input type="checkbox" id="turner"><span>Estigmas sugestivos de síndrome genética<small>baixa estatura, pescoço alado e outros sinais de Turner</small></span></label>
+        </div>
+
+        <div id="b-sec" class="oculto">
+          <h3>Já é hora de investigar?</h3>
+          <div class="campo"><label for="meses">Meses sem menstruar</label><input id="meses" type="number" min="0" max="240" inputmode="numeric"></div>
+          <label class="item"><input type="checkbox" id="menos9"><span>Menos de 9 menstruações no último ano</span></label>
+          <div class="campo"><label for="idadeSec">Idade (anos)<small>separa IOP de menopausa</small></label><input id="idadeSec" type="number" min="10" max="60" inputmode="numeric"></div>
+          <h3>História</h3>
+          <label class="item"><input type="checkbox" id="curetagem"><span>Curetagem, cirurgia ou infecção uterina antes da amenorreia</span></label>
+          <label class="item"><input type="checkbox" id="sheehan"><span>Parto com hemorragia grave e sem conseguir amamentar</span></label>
+          <label class="item"><input type="checkbox" id="funcional"><span>Estresse, perda de peso, dieta restrita ou exercício intenso</span></label>
+          <label class="item"><input type="checkbox" id="hiperand"><span>Hirsutismo, acne ou virilização</span></label>
+          <label class="item"><input type="checkbox" id="galacto"><span>Galactorreia, cefaleia ou alteração visual</span></label>
+        </div>
+
+        <div id="b-exames" class="oculto">
+          <h2 style="margin-top:20px">Passo 2 · Exames</h2>
+          <div class="campo"><label for="hcg">β-hCG</label><select id="hcg"><option value="">Não feito</option><option value="neg">Negativo</option><option value="pos">Positivo</option></select></div>
+          <div class="campo" id="l-utero"><label for="utero">Útero<small>exame físico e ultrassom pélvico (via abdominal se virgem)</small></label><select id="utero"><option value="">Ainda não avaliado</option><option value="sim">Presente</option><option value="nao">Ausente</option></select></div>
+          <div class="campo"><label for="fsh">FSH</label><select id="fsh"><option value="">Não dosado</option><option value="baixo">Baixo</option><option value="normal">Normal</option><option value="alto">Elevado</option></select></div>
+          <div class="campo"><label for="prl">Prolactina</label><select id="prl"><option value="">Não dosada</option><option value="normal">Normal</option><option value="alta">Elevada</option></select></div>
+          <div class="campo"><label for="tsh">TSH e T4 livre<small>se houver suspeita clínica</small></label><select id="tsh"><option value="">Não dosados</option><option value="normal">Normais</option><option value="hipo">Hipotireoidismo</option><option value="hiper">Hipertireoidismo</option></select></div>
+          <div class="campo" id="l-cario"><label for="cario">Cariótipo</label><select id="cario"><option value="">Não feito</option><option value="xx">46,XX</option><option value="xy">46,XY</option><option value="turner">45,X ou mosaico sem Y</option><option value="y">Mosaico com Y</option></select></div>
+        </div>
+      </section>
+
+      <section class="painel fixo">
+        <h2>Resultado</h2>
+        <div id="res"><p class="res-vazio">Escolha o tipo de amenorreia.</p></div>
+        <p class="aviso">Ferramenta de raciocínio: segue os fluxogramas do Tratado de Ginecologia da Febrasgo. Valores de referência de FSH e prolactina são os do laboratório. Exclui-se antes a amenorreia por remédio e os casos de ambiguidade genital, que pedem avaliação especializada.</p>
+      </section>
+    </div>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Quando investigar</h2>
+      <table class="tab">
+        <tr><th>Primária: investigar se</th><th>Secundária: investigar se</th></tr>
+        <tr><td><ul class="lista" style="margin-top:0">
+          <li>15 anos sem menarca, com caracteres sexuais secundários presentes.</li>
+          <li>13 anos sem nenhum caractere sexual secundário.</li>
+          <li>5 anos de mamas sem menarca, se as mamas começaram antes dos 10 anos.</li>
+          <li>3 anos de mamas sem menarca, se começaram aos 10 anos ou depois.</li>
+          <li>Em qualquer idade: dor pélvica cíclica com mamas presentes (risco de obstrução) ou estigmas genéticos, como os de Turner.</li>
+        </ul></td><td><ul class="lista" style="margin-top:0">
+          <li>3 meses sem menstruar.</li>
+          <li>Menos de 9 menstruações em 1 ano.</li>
+          <li>Antes de tudo, excluir gestação (β-hCG), amamentação e menopausa.</li>
+        </ul></td></tr>
+      </table>
+      <p class="fonte">A menarca costuma vir com as mamas no estágio M3 de Tanner (às vezes M4). Idade média no Brasil: 12,2 anos.</p>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>O que perguntar e examinar</h2>
+      <ul class="lista">
+        <li><b>Mamas e pelos:</b> desenvolvimento pobre indica falta de estradiol.</li>
+        <li><b>Estatura:</b> baixa estatura lembra Turner ou, mais raramente, deficiência de GH.</li>
+        <li><b>Família:</b> puberdade atrasada em parentes.</li>
+        <li><b>Hiperandrogenismo:</b> acne, hirsutismo (classifique pelo índice de Ferriman-Gallwey), virilização. Pede avaliação de ovários, adrenais e dos remédios em uso, inclusive androgênio exógeno.</li>
+        <li><b>Estilo de vida:</b> estresse, variação de peso, alimentação, exercício, doenças crônicas, remédios.</li>
+        <li><b>Mamas com secreção:</b> galactorreia sugere hiperprolactinemia.</li>
+        <li><b>Hipoestrogenismo:</b> fogachos, secura vaginal.</li>
+        <li><b>Depois de parto ou curetagem:</b> amenorreia após curetagem sugere destruição do endométrio (Asherman). Parto com hemorragia grave e agalactia sugere necrose da hipófise (Sheehan).</li>
+        <li><b>Exame genital sempre:</b> está alterado em 15% das amenorreias primárias. Na virgem, a inspeção mostra o hímen imperfurado, e um swab ou histerômetro pelo orifício himenal mede a vagina.</li>
+      </ul>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Causas pelo local</h2>
+      <table class="tab">
+        <tr><th>Local</th><th>Causas</th></tr>
+        <tr><td>Trato genital, congênitas</td><td>Agenesia mülleriana (Mayer-Rokitansky-Küster-Hauser), insensibilidade androgênica, hímen imperfurado, septo vaginal transverso, atresia do terço inferior da vagina</td></tr>
+        <tr><td>Trato genital, adquiridas</td><td>Síndrome de Asherman, estenose cervical</td></tr>
+        <tr><td>Hipotálamo</td><td>Amenorreia hipotalâmica funcional (estresse, perda de peso, transtorno alimentar, exercício), deficiência de GnRH e síndrome de Kallmann, puberdade tardia constitucional, infecção, má absorção, trauma, tumor (craniofaringioma), radioterapia craniana</td></tr>
+        <tr><td>Hipófise</td><td>Hiperprolactinemia, adenomas e outros tumores, sela vazia, doença autoimune, Sheehan, doença de Cushing</td></tr>
+        <tr><td>Ovário</td><td>Insuficiência ovariana prematura: genética (disgenesias gonadais, Turner), radioterapia, quimioterapia, cirurgia, autoimune, infecciosa, idiopática</td></tr>
+        <tr><td>Outras endócrinas</td><td>SOMP, hiperplasia adrenal de manifestação tardia, doença da tireoide, doenças crônicas, síndrome de Cushing, tumor produtor de androgênio (ovário ou adrenal)</td></tr>
+      </table>
+      <p class="fonte">O hipogonadismo hipogonadotrófico responde por um quarto das amenorreias primárias. O hipergonadotrófico (insuficiência gonadal), por metade das primárias e 12% das secundárias.</p>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Conduta pela causa</h2>
+      <ul class="lista">
+        <li><b>Amenorreia hipotalâmica funcional:</b> diagnóstico de exclusão. Acompanhamento multiprofissional, apoio psicológico ou psiquiátrico, ajuste de peso, de estresse e de atividade física. Enquanto o eixo estiver suprimido, estrogênio pode ser indicado para os sintomas e para proteger a massa óssea.</li>
+        <li><b>Hiperprolactinemia:</b> agonista dopaminérgico. Cabergolina 0,5 mg uma vez por semana, subindo aos poucos pela clínica e pela prolactina; ou bromocriptina 1,25 mg por dia nos primeiros 7 dias, aumentando até controlar os sintomas. Cirurgia só em casos selecionados, mesmo no prolactinoma.</li>
+        <li><b>Hipotireoidismo:</b> a reposição de hormônio tireoidiano pode bastar para a menstruação voltar.</li>
+        <li><b>SOMP:</b> para proteger o endométrio, progestagênio cíclico por 10 a 14 dias por mês (acetato de medroxiprogesterona 2,5 a 10 mg por dia, progesterona micronizada 100 a 200 mg por dia ou di-hidrogesterona 10 mg por dia) ou anticoncepcional combinado, que também ajuda no hiperandrogenismo. Resistência à insulina: estilo de vida, perda de peso e metformina 500 a 2.500 mg por dia.</li>
+        <li><b>Hiperplasia adrenal de manifestação tardia:</b> prednisona 2,5 a 7,5 mg por dia ou dexametasona 0,25 a 1 mg por dia.</li>
+        <li><b>Tumor produtor de androgênio (ovário ou adrenal) e Cushing com tumor:</b> cirurgia.</li>
+        <li><b>Insuficiência ovariana prematura:</b> estradiol oral ou parenteral, contínuo, em dose adequada para mulher jovem, com progestagênio se houver útero, para evitar sintomas, perda óssea e risco cardiovascular. O Tratado cita valerato de estradiol 1 a 2 mg por dia, contínuo (Febrasgo 2025). Gestação possível com óvulo doado.</li>
+        <li><b>Hipoestrogenismo na amenorreia primária:</b> estrogênio em dose baixa, subindo aos poucos para formar as mamas; o progestagênio entra depois (por exemplo, acetato de medroxiprogesterona 5 a 10 mg por dia, 10 dias por ciclo, em geral após 2 anos de estrogênio).</li>
+        <li><b>Disgenesia gonadal com Y e insensibilidade androgênica:</b> gonadectomia, pelo risco de câncer na gônada. Na insensibilidade, sem útero, só estrogênio contínuo (valerato de estradiol 1 a 2 mg por dia).</li>
+        <li><b>Asherman:</b> lise das sinéquias por histeroscopia, que pode ser seguida de DIU, com ou sem estrogênio para reepitelizar o endométrio.</li>
+        <li><b>Agenesia mülleriana:</b> neovagina por cirurgia ou com dilatadores (técnica de Frank). Pesquisar malformação renal e esquelética. Gestação possível em útero de substituição; transplante de útero ainda é experimental.</li>
+        <li><b>Hímen imperfurado e septo vaginal:</b> correção cirúrgica.</li>
+        <li><b>Desejo de gestar (amenorreia central ou anovulação sem causa definida):</b> indução da ovulação, por exemplo citrato de clomifeno 50 a 150 mg por dia por 5 dias a partir do terceiro ao quinto dia do ciclo, ou gonadotrofinas.</li>
+      </ul>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Febrasgo e ACOG/ASRM: o que muda</h2>
+      <table class="tab">
+        <tr><th>Ponto</th><th>Febrasgo (Tratado 2025)</th><th>ASRM 2008 e revisão do AAFP 2019 (cita ASRM e ACOG)</th></tr>
+        <tr><td>Exames hormonais iniciais</td><td>FSH e prolactina bastam. TSH e T4 livre se houver suspeita de tireoide. Estradiol é dispensável.</td><td>FSH, LH, prolactina e TSH para todas, depois de excluir gestação.</td></tr>
+        <tr><td>Teste da progesterona</td><td>Usado com parcimônia: muito falso-positivo e falso-negativo.</td><td>Pode ser usado (acetato de medroxiprogesterona 10 mg por dia por 10 dias), mas o valor preditivo é inconsistente.</td></tr>
+        <tr><td>Cariótipo na primária</td><td>Principalmente com FSH elevado e com útero ausente e FSH normal.</td><td>Mesma lógica: amenorreia hipergonadotrófica e ausência de útero.</td></tr>
+      </table>
+      <div class="diverge"><b>A diferença na prática.</b> A Febrasgo começa mais enxuta: FSH e prolactina, mais o ultrassom pélvico, e acrescenta TSH quando a clínica sugere. A literatura americana já pede TSH (e LH) de rotina. Como o hipotireoidismo é a alteração tireoidiana mais ligada à amenorreia e também eleva a prolactina, vale pedir TSH sempre que a prolactina vier alta. No teste da progesterona, as duas linhas concordam que ele engana: mais de 20% das mulheres com estrogênio presente não sangram, e 40% das que têm amenorreia por perda de peso, estresse ou hiperprolactinemia sangram mesmo assim.</div>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Armadilhas</h2>
+      <ul class="lista">
+        <li>Esquecer o β-hCG. A gestação é a primeira causa a afastar, inclusive antes de interpretar uma prolactina alta.</li>
+        <li>Pular o exame genital na amenorreia primária.</li>
+        <li>Prolactina levemente alta (até 5 vezes o limite superior) sem repetir. A punção venosa estressante sobe a prolactina de 2 a 4 vezes; repita em repouso. Remédios (antipsicóticos e antidepressivos são os mais comuns), hipotireoidismo e insuficiência renal ou hepática também elevam.</li>
+        <li>Prolactina alta sem sintomas: pesquise macroprolactina.</li>
+        <li>Na SOMP, prolactina alta pede investigação: a SOMP sozinha raramente explica.</li>
+        <li>Chamar de amenorreia hipotalâmica funcional sem afastar lesão do sistema nervoso central por imagem.</li>
+        <li>Fechar IOP com um FSH só: são duas dosagens acima de 25 UI/L.</li>
+        <li>Deixar a gônada com cromossomo Y no lugar.</li>
+        <li>Na agenesia mülleriana, não procurar malformação renal.</li>
+      </ul>
+    </section>
+
+    <p class="tool-colophon">Fontes: Febrasgo. Tratado de Ginecologia, 2025 (amenorreia; hiperprolactinemia; síndrome dos ovários policísticos; distúrbios do desenvolvimento sexual; puberdade tardia). Practice Committee of the American Society for Reproductive Medicine. Current evaluation of amenorrhea. Fertil Steril 2008;90(5 Suppl):S219-25. Klein DA, Paradise SL, Reeder RM. Amenorrhea: a systematic approach to diagnosis and management. Am Fam Physician 2019;100(1):39-48 (<a href="https://www.aafp.org/pubs/afp/issues/2019/0701/p39.html" target="_blank" rel="noopener">AAFP</a>). Ferramenta de apoio à decisão; não substitui a leitura das fontes nem o julgamento clínico.</p>
+  </div>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+// <nucleo>
+// Núcleo: investigação da amenorreia pelos fluxogramas da Febrasgo (Tratado de Ginecologia 2025).
+const AM = (function(){
+  // Primária: quando investigar
+  function quandoPrim(e){
+    if (e.dorCiclica && e.mamas === 'sim') return {inv:true, txt:'Investigar já: dor pélvica cíclica com mamas presentes sugere obstrução do trato genital.'};
+    if (e.turner) return {inv:true, txt:'Investigar já: estigmas genéticos mandam investigar em qualquer idade.'};
+    if (!(e.idade > 0) || !e.mamas) return null;
+    if (e.mamas === 'nao') return e.idade >= 13 ? {inv:true, txt:'Investigar: 13 anos ou mais sem caracteres sexuais secundários.'} : {inv:false, txt:'Ainda não: sem mamas, investigar a partir dos 13 anos (antes, se houver estigmas genéticos).'};
+    if (e.idade >= 15) return {inv:true, txt:'Investigar: 15 anos ou mais sem menarca, com caracteres sexuais secundários.'};
+    if (e.telarca > 0){
+      const lim = e.telarca < 10 ? 5 : 3, anos = e.idade - e.telarca;
+      if (anos >= lim) return {inv:true, txt:'Investigar: ' + lim + ' anos ou mais de mamas sem menarca (mamas começaram ' + (e.telarca < 10 ? 'antes dos 10 anos' : 'aos 10 anos ou depois') + ').'};
+      return {inv:false, txt:'Ainda não: a regra é investigar com ' + lim + ' anos de mamas sem menarca, ou aos 15 anos. Faltam ' + String(+(lim - anos).toFixed(1)).replace('.', ',') + ' ano(s) pela telarca.'};
+    }
+    return {inv:false, txt:'Ainda não pela idade (a regra é 15 anos com mamas). Informe a idade do início das mamas: com 3 a 5 anos de mamas sem menarca já se investiga.'};
+  }
+  function quandoSec(e){
+    if (e.menos9 || e.meses >= 3) return {inv:true, txt:'Investigar: ' + (e.meses >= 3 ? e.meses + ' meses sem menstruar' : 'menos de 9 menstruações no ano') + '.'};
+    if (e.meses >= 0 && e.meses !== null) return {inv:false, txt:'Ainda não pelo tempo: investigar com 3 meses sem menstruar ou menos de 9 menstruações por ano. Gestação deve ser afastada já.'};
+    return null;
+  }
+  // Condutas reaproveitadas
+  const C = {
+    prl:['Cabergolina 0,5 mg uma vez por semana, subindo aos poucos, ou bromocriptina 1,25 mg por dia nos primeiros 7 dias, aumentando até controlar os sintomas.'],
+    hipo:['Repor hormônio tireoidiano; pode bastar para a menstruação voltar (a prolactina alta do hipotireoidismo também cai).'],
+    iop:['Estradiol contínuo em dose de mulher jovem, com progestagênio se houver útero (sintomas, osso, coração). Gestação possível com óvulo doado.'],
+    puber:['Estrogênio em dose baixa, subindo aos poucos para formar as mamas; progestagênio depois (acetato de medroxiprogesterona 5 a 10 mg por dia, 10 dias por ciclo, em geral após 2 anos de estrogênio).'],
+    ahf:['Acompanhamento multiprofissional, apoio psicológico, ajuste de peso, estresse e exercício. Estrogênio até o eixo recuperar, para sintomas e massa óssea.', 'Desejo de gestar: indução da ovulação (clomifeno 50 a 150 mg por dia por 5 dias, do terceiro ao quinto dia do ciclo, ou gonadotrofinas).'],
+    sop:['Progestagênio cíclico 10 a 14 dias por mês (acetato de medroxiprogesterona 2,5 a 10 mg por dia ou progesterona micronizada 100 a 200 mg por dia) ou anticoncepcional combinado. Metformina 500 a 2.500 mg por dia se houver resistência à insulina.'],
+    hac:['Hiperplasia adrenal tardia: prednisona 2,5 a 7,5 mg por dia ou dexametasona 0,25 a 1 mg por dia.']
+  };
+  // e: {tipo, idade, mamas, dorCiclica, turner, idadeSec, curetagem, sheehan, funcional, hiperand, galacto, hcg, utero, fsh, prl, tsh, cario}
+  function hipotese(e){
+    const r = {titulo:'', cls:'inf', det:'', prox:[], cond:[], extra:[]};
+    if (e.hcg === 'pos'){ r.titulo = 'Gestação'; r.cls = 'ok'; r.det = 'β-hCG positivo: a amenorreia é da gestação. Siga o pré-natal ou investigue gestação ectópica conforme a clínica.'; return r; }
+    if (e.hcg !== 'neg'){ r.titulo = 'Primeiro passo: afastar gestação'; r.cls = 'atn'; r.det = 'Peça β-hCG: a gestação é a primeira causa a afastar, antes de interpretar os outros exames.'; r.prox = e.tipo === 'prim' ? ['β-hCG', 'Exame genital e ultrassom pélvico (útero presente ou ausente?)', 'FSH e prolactina'] : ['β-hCG', 'FSH e prolactina', 'TSH e T4 livre se houver suspeita clínica']; r.prox = semJaFeitos(e, r.prox); return r; }
+    // TSH alterado vale para os dois tipos
+    if (e.tsh === 'hipo'){ r.extra.push({t:'Hipotireoidismo', d:'É a alteração tireoidiana mais ligada à amenorreia e pode elevar a prolactina.', c:C.hipo}); }
+    if (e.tsh === 'hiper'){ r.extra.push({t:'Hipertireoidismo', d:'Doença da tireoide como causa endócrina de amenorreia: trate a doença de base.', c:[]}); }
+    const out = e.tipo === 'prim' ? prim(e, r) : sec(e, r);
+    out.prox = semJaFeitos(e, out.prox);
+    return out;
+  }
+  // Tira dos próximos exames o que já foi informado como feito
+  function semJaFeitos(e, lista){
+    return lista.map(function(x){
+      if (x === 'FSH e prolactina'){
+        if (e.fsh && e.prl) return null;
+        if (e.fsh) return 'Prolactina';
+        if (e.prl) return 'FSH';
+        return x;
+      }
+      if (e.prl && /^Prolactina, /.test(x)) x = x.replace(/^Prolactina, /, '');
+      if (e.tsh && /^TSH e T4 livre; /.test(x)) x = x.replace(/^TSH e T4 livre; f/, 'F');
+      if (e.prl && /^Prolactina/.test(x)) return null;
+      if (e.tsh && /^TSH e T4 livre/.test(x)) return null;
+      if (e.fsh && x === 'FSH') return null;
+      if (e.cario && /^Cariótipo/.test(x)) return null;
+      if (e.utero && (x === 'Ultrassom pélvico' || /^Exame genital e ultrassom pélvico \(útero/.test(x))) return null;
+      return x;
+    }).filter(Boolean);
+  }
+  function prl(e, r){
+    r.titulo = 'Hiperprolactinemia'; r.cls = 'alt';
+    r.det = 'Causa mais comum de hipogonadismo hipogonadotrófico de origem hipofisária. Adenoma, remédio, hipotireoidismo, insuficiência renal ou hepática, ou idiopática.';
+    r.prox = ['Repetir em repouso se a elevação for leve (até 5 vezes o limite superior) ou a coleta foi estressante', 'Revisar remédios (antipsicóticos e antidepressivos são os mais comuns); se possível, suspender por 3 dias e redosar', 'TSH e T4 livre; função renal e hepática', 'Sem sintomas: pesquisar macroprolactina', 'Ressonância de sela túrcica'];
+    r.cond = C.prl.slice();
+    return r;
+  }
+  function prim(e, r){
+    if (e.prl === 'alta') return prl(e, r);
+    if (!e.utero){ r.titulo = 'Falta saber se há útero'; r.cls = 'atn'; r.det = 'Na amenorreia primária o fluxograma começa pela presença do útero, no exame e no ultrassom pélvico (ressonância nos casos difíceis).'; r.prox = ['Ultrassom pélvico', 'FSH', 'Prolactina']; return r; }
+    if (!e.fsh){ r.titulo = 'Útero ' + (e.utero === 'sim' ? 'presente' : 'ausente') + ': falta o FSH'; r.cls = 'atn'; r.det = 'O FSH separa as causas: baixo (hipogonadotrófico), normal ou elevado (insuficiência ovariana).'; r.prox = ['FSH', 'Prolactina']; return r; }
+    if (e.utero === 'nao'){
+      if (e.fsh === 'alto'){ r.titulo = 'Útero ausente com FSH elevado'; r.cls = 'atn'; r.det = 'Combinação fora do fluxograma habitual. Peça cariótipo e testosterona e discuta com serviço de referência em distúrbios do desenvolvimento sexual.'; r.prox = ['Cariótipo', 'Testosterona']; return r; }
+      if (e.cario === 'xy'){ r.titulo = 'Insensibilidade androgênica'; r.cls = 'alt'; r.det = '46,XY, sem útero, mamas desenvolvidas e pelos pubianos e axilares escassos ou ausentes. Testosterona em nível masculino. Testículos podem estar no canal inguinal, grandes lábios ou abdome.'; r.prox = ['Testosterona (confirma o nível masculino)', 'Encaminhar para serviço de referência']; r.cond = ['Gonadectomia, pelo risco de câncer na gônada.', 'Depois, estrogênio contínuo (valerato de estradiol 1 a 2 mg por dia), sem progestagênio, porque não há útero.', 'Vagina curta: dilatadores ou neovagina.']; return r; }
+      if (e.cario === 'xx'){ r.titulo = 'Malformação mülleriana'; r.cls = 'alt'; r.det = '46,XX, sem útero, mamas e pelos normais, ovários funcionantes. O mais comum é a síndrome de Mayer-Rokitansky-Küster-Hauser: vagina curta (cerca de 2 cm), sem corpo e colo uterino. Útero rudimentar com endométrio ativo (2 a 7%) dá dor cíclica.'; r.prox = ['Pesquisar malformações renais e esqueléticas', 'Ressonância se a anatomia não estiver clara']; r.cond = ['Neovagina por cirurgia ou com dilatadores (técnica de Frank).', 'Gestação possível em útero de substituição; transplante de útero ainda experimental.']; return r; }
+      r.titulo = 'Útero ausente com FSH ' + (e.fsh === 'baixo' ? 'baixo' : 'normal'); r.cls = 'atn'; r.det = 'As duas hipóteses são malformação mülleriana (46,XX, pelos normais) e insensibilidade androgênica (46,XY, pelos escassos, testosterona em nível masculino).'; r.prox = ['Cariótipo', 'Testosterona']; return r;
+    }
+    // útero presente
+    if (e.fsh === 'alto'){
+      r.titulo = 'Insuficiência ovariana (hipogonadismo hipergonadotrófico)'; r.cls = 'alt';
+      r.det = 'Metade das amenorreias primárias. Na primária, pense em disgenesia gonadal: síndrome de Turner (baixa estatura, estigmas) ou disgenesia gonadal pura 46,XX ou 46,XY (estatura normal ou alta, mamas escassas).';
+      r.prox = ['Repetir o FSH: IOP são duas dosagens acima de 25 UI/L', 'Cariótipo'];
+      if (e.cario === 'y' || e.cario === 'xy') r.cond.push('Cromossomo Y na gônada disgenética: gonadectomia, pelo risco de câncer.');
+      if (e.cario === 'turner') r.prox.push('Síndrome de Turner: avaliar os outros órgãos afetados (anomalias são frequentes)');
+      r.cond = r.cond.concat(C.puber, ['Gestação possível com óvulo doado.']);
+      return r;
+    }
+    if (e.fsh === 'baixo'){
+      r.titulo = 'Hipogonadismo hipogonadotrófico'; r.cls = 'alt';
+      r.det = 'Um quarto das amenorreias primárias. Hipotálamo: puberdade tardia constitucional, deficiência de GnRH ou Kallmann (anosmia em 50 a 60%), doença crônica, transtorno alimentar, perda de peso, exercício, tumor como craniofaringioma, radioterapia. Hipófise: tumor, lesão da haste, hipopituitarismo genético.';
+      r.prox = ['Prolactina (se ainda não dosada)', 'Imagem do sistema nervoso central para afastar lesão orgânica', 'Teste do GnRH só se quiser separar hipotálamo de hipófise: não muda o tratamento quando a imagem é normal'];
+      r.cond = ['Tratar a causa (tumor, doença crônica, nutrição).'].concat(C.puber);
+      return r;
+    }
+    // FSH normal, útero presente
+    r.titulo = 'Normogonadotrófica com útero'; r.cls = 'alt';
+    r.det = 'Primeiro, obstrução do trato genital: hímen imperfurado, septo vaginal transverso obstrutivo, atresia do terço inferior da vagina (hematocolpo, hematométrio, dor cíclica).' + (e.dorCiclica ? ' A dor cíclica reforça essa hipótese.' : '') + ' Sem obstrução: SOMP, hiperplasia adrenal tardia, tireoide, Cushing, tumor produtor de androgênio.';
+    r.prox = ['Exame genital e ultrassom (ressonância se preciso) à procura de obstrução', 'Prolactina, TSH e T4 livre', 'Com hiperandrogenismo: avaliar ovários e adrenais'];
+    r.cond = ['Obstrução: correção cirúrgica (abertura do hímen, ressecção do septo).', 'SOMP ou anovulação: ' + C.sop[0], C.hac[0]];
+    return r;
+  }
+  function sec(e, r){
+    if (e.prl === 'alta') return prl(e, r);
+    if (!e.fsh || !e.prl){
+      r.titulo = !e.fsh && !e.prl ? 'Faltam FSH e prolactina' : (!e.fsh ? 'Falta o FSH' : 'Falta a prolactina'); r.cls = 'atn'; r.det = 'Com β-hCG negativo, o fluxograma da secundária se decide por FSH e prolactina, junto com a história e o exame físico.' + (e.curetagem ? ' A curetagem prévia já aponta para Asherman: veja a histeroscopia.' : '');
+      r.prox = ['FSH', 'Prolactina', 'TSH e T4 livre se houver suspeita clínica'];
+      if (e.curetagem) r.prox.push('Histeroscopia');
+      return r;
+    }
+    if (e.fsh === 'alto'){
+      const iop = !(e.idadeSec >= 40);
+      r.titulo = iop ? 'Insuficiência ovariana prematura' : 'Insuficiência ovariana: menopausa'; r.cls = 'alt';
+      r.det = iop ? 'Perda da função ovariana antes dos 40 anos. Causas: genética, autoimune, radioterapia, quimioterapia, ooforectomia, infecção; na maioria, idiopática. Prevalência de cerca de 1%.' : 'FSH elevado com 40 anos ou mais: falência ovariana do climatério.';
+      r.prox = iop ? ['Repetir o FSH: são duas dosagens acima de 25 UI/L', 'Cariótipo (amenorreia hipergonadotrófica)'] : ['Confirmar pela clínica e, se preciso, nova dosagem'];
+      r.cond = iop ? C.iop.slice() : ['Seguir a conduta do climatério.'];
+      return r;
+    }
+    if (e.fsh === 'baixo'){
+      r.titulo = 'Disfunção hipotálamo-hipofisária'; r.cls = 'alt';
+      r.det = (e.sheehan ? 'Hemorragia no parto com agalactia: pense em síndrome de Sheehan (necrose da hipófise). ' : '') + (e.funcional ? 'Estresse, perda de peso ou exercício sugerem amenorreia hipotalâmica funcional, que é diagnóstico de exclusão. ' : '') + 'Outras causas: tumor, sela vazia, radioterapia, doença crônica.';
+      r.prox = ['Imagem do sistema nervoso central para afastar lesão orgânica', e.sheehan ? 'Avaliar os outros eixos da hipófise (tireoide, adrenal)' : 'TSH e T4 livre se ainda não dosados', 'Teste do GnRH opcional: separa hipotálamo de hipófise, mas não muda o tratamento'];
+      r.cond = C.ahf.slice();
+      return r;
+    }
+    // FSH normal, PRL normal
+    if (e.curetagem){
+      r.titulo = 'Defeito estrutural: síndrome de Asherman'; r.cls = 'alt';
+      r.det = 'FSH e prolactina normais com curetagem ou infecção uterina antes da amenorreia: destruição do endométrio por sinéquias.';
+      r.prox = ['Histeroscopia'];
+      r.cond = ['Lise das sinéquias por histeroscopia, seguida ou não de DIU, com ou sem estrogênio para reepitelizar o endométrio.'];
+      r.extra.push({t:'Se a histeroscopia for normal', d:'Volte à anovulação crônica: SOMP, hiperplasia adrenal tardia, doenças crônicas, obesidade.', c:[]});
+      return r;
+    }
+    r.titulo = 'Anovulação crônica'; r.cls = 'alt';
+    r.det = 'FSH e prolactina normais: SOMP, hiperplasia adrenal tardia, doenças crônicas, obesidade.' + (e.hiperand ? ' Com hiperandrogenismo: SOMP é a mais comum (2 de 3: ciclos longos ou amenorreia com anovulação, hiperandrogenismo clínico ou laboratorial, ovários policísticos no ultrassom); afaste hiperplasia adrenal tardia, Cushing e tumor produtor de androgênio (virilização intensa ou rápida).' : '');
+    r.prox = ['Ultrassom pélvico', 'TSH e T4 livre se ainda não dosados', e.hiperand ? 'Avaliação de androgênios, ovários e adrenais' : 'Avaliar sinais de hiperandrogenismo'];
+    r.cond = [C.sop[0], C.hac[0], 'Tumor ovariano ou adrenal produtor de androgênio: cirurgia.'];
+    return r;
+  }
+  return {quandoPrim, quandoSec, hipotese};
+})();
+// </nucleo>
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = String($(id).value).replace(',', '.').trim(); if (v === '') return null; const n = parseFloat(v); return isNaN(n) ? null : n; };
+  const radio = n => { const r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : null; };
+  function card(c, nome, val, corpo){ return '<div class="card ' + c + '"><div class="top"><span class="nome">' + nome + '</span>' + (val ? '<span class="val">' + val + '</span>' : '') + '</div>' + (corpo ? '<div class="det">' + corpo + '</div>' : '') + '</div>'; }
+  function render(){
+    const tipo = radio('tipo');
+    $('b-prim').classList.toggle('oculto', tipo !== 'prim');
+    $('b-sec').classList.toggle('oculto', tipo !== 'sec');
+    $('b-exames').classList.toggle('oculto', !tipo);
+    $('l-utero').classList.toggle('oculto', tipo !== 'prim');
+    $('l-cario').classList.toggle('oculto', tipo !== 'prim');
+    $('l-telarca').classList.toggle('oculto', radio('mamas') !== 'sim');
+    if (!tipo){ $('res').innerHTML = '<p class="res-vazio">Escolha o tipo de amenorreia.</p>'; return; }
+    const e = {tipo, idade:num('idade'), mamas:radio('mamas'), telarca:num('telarca'), dorCiclica:$('dorCiclica').checked, turner:$('turner').checked,
+      meses:num('meses'), menos9:$('menos9').checked, idadeSec:num('idadeSec'), curetagem:$('curetagem').checked, sheehan:$('sheehan').checked, funcional:$('funcional').checked, hiperand:$('hiperand').checked, galacto:$('galacto').checked,
+      hcg:$('hcg').value, utero:$('utero').value, fsh:$('fsh').value, prl:$('prl').value, tsh:$('tsh').value, cario:$('cario').value};
+    const o = [];
+    const q = tipo === 'prim' ? AM.quandoPrim(e) : AM.quandoSec(e);
+    if (q) o.push(card(q.inv ? 'ok' : 'neu', 'Quando investigar', '', q.txt));
+    if (tipo === 'sec' && e.galacto && e.prl !== 'alta') o.push(card('atn', 'Galactorreia, cefaleia ou alteração visual', '', 'Dose a prolactina; com alteração visual ou cefaleia, pense em tumor de hipófise.'));
+    const r = AM.hipotese(e);
+    o.push(card(r.cls, r.titulo, '', r.det));
+    if (r.prox.length) o.push(card('inf', 'Próximos exames, na ordem', '', '<ol>' + r.prox.map(x => '<li>' + x + '</li>').join('') + '</ol>'));
+    if (r.cond.length) o.push(card('inf', 'Conduta', '', '<ul>' + r.cond.map(x => '<li>' + x + '</li>').join('') + '</ul>'));
+    r.extra.forEach(x => o.push(card('atn', x.t, '', x.d + (x.c.length ? '<ul>' + x.c.map(y => '<li>' + y + '</li>').join('') + '</ul>' : ''))));
+    $('res').innerHTML = o.join('');
+  }
+  document.querySelectorAll('input,select').forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
+  render();
+})();
+</script>
+</body>
+</html>

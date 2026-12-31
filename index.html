@@ -93,6 +93,19 @@ nav.menu a.ativo{color:var(--branco); border-bottom-color:var(--magenta-2)}
 .item .tit{font-size:17px; color:var(--branco); line-height:1.35}
 .item .ir{font-size:15px; color:var(--branco); border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:7px 14px; white-space:nowrap}
 
+/* topo em duas colunas nas telas grandes */
+@media (min-width:1000px){
+  .home .wrap{max-width:1320px}
+  .topo .wrap{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:64px; align-items:center}
+  .topo .marca, .topo nav.menu{grid-column:1 / -1}
+  .tese{text-align:left; max-width:none; margin:48px 0 0}
+  .tese h1{font-size:clamp(44px, 4.6vw, 70px)}
+  .tese p{margin:18px 0 0}
+  .ctas{justify-content:flex-start}
+  .agenda{max-width:none; margin:48px 0 0}
+  .agenda h2{text-align:left}
+}
+
 /* ===== seções em papel ===== */
 section.bloco .wrap{padding-block:64px 8px}
 .secao-tit{display:flex; align-items:center; gap:18px; margin-bottom:8px}
