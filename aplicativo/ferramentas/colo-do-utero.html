@@ -843,7 +843,7 @@ function render(){
    ============================================================ */
 registerModule({
   id:'sangramento', group:'Consulta rápida', label:'Sangramento anormal — quando investigar',
-  desc:'Mulher sintomática (sangramento intermenstrual, pós-coito ou pós-menopausa) — quando essa queixa, isoladamente, justifica colposcopia fora do rastreamento de rotina (Cap. 7.4).',
+  desc:'Mulher sintomática (sangramento intermenstrual, pós-coito ou pós-menopausa) — quando essa queixa, isoladamente, justifica colposcopia fora do rastreamento de rotina.',
   start:'sg0',
   tree:{
     sg0:{ title:'Qual o contexto do sangramento anormal?', note:'A investigação apropriada não deve ser adiada em razão do sangramento; inclua coleta de amostra cervical para teste de DNA-HPV oncogênico considerando o histórico de rastreamento.', ref:'Rec. 7.4.1', opts:[
@@ -973,7 +973,7 @@ registerModule({
       {t:'Sim — biópsia realizada', to:'f1_biopsia_result'}
     ]},
     f1_biopsia_result:{ title:'Qual o resultado da biópsia?',
-      note:'Biópsia com HSIL ou pior segue os capítulos seguintes da diretriz: HSIL (NIC2) pode ter abordagem conservadora se cumprir os critérios das Recs. 2.1.3 e 2.1.4; HSIL (NIC3) é tratada (Rec. 2.1.10); AIS segue o Capítulo 3 (excisão tipo 3 diagnóstica); suspeita de microinvasão pede excisão tipo 3 (Rec. 4.1.2).',
+      note:'Biópsia com HSIL ou pior segue os capítulos seguintes da diretriz: HSIL (NIC2) pode ter abordagem conservadora se cumprir os critérios das Recs. 2.1.3 e 2.1.4; HSIL (NIC3) é tratada (Rec. 2.1.10); AIS segue as recomendações de doença glandular (excisão tipo 3 diagnóstica); suspeita de microinvasão pede excisão tipo 3 (Rec. 4.1.2).',
       ref:'Recs. 1.2.1, 2.1.3, 2.1.4, 2.1.10, 3.6, 4.1.2', opts:[
       {t:'Negativo ou LSIL (NIC1)', to:'f1_seguimento'},
       {t:'HSIL (NIC2)', to:'m2_nic2_check'},
@@ -992,7 +992,7 @@ registerModule({
     f1_retorno5:{ title:'Retomar rastreamento de rotina: novo teste de DNA-HPV oncogênico em 5 anos (Atenção Primária).', tier:'watch', ref:'Rec. 1.2.2',
       opts:[ {t:'Paciente vive com HIV ou é imunossuprimida: o retorno não é em 5 anos', to:'__module:hiv:hv_retorno_trienal__'} ] },
     f1_excisional:{ title:'Indicado procedimento excisional (tipo conforme a zona de transformação).', tier:'act',
-      note:'Biópsia com HSIL (NIC3), ou HSIL (NIC2) sem critério para abordagem conservadora. Em ZT tipo 3, excisão tipo 3. Se a biópsia mostrar suspeita de microinvasão, siga o módulo de câncer (excisão tipo 3, Rec. 4.1.2).', ref:'Recs. 2.1.4, 2.1.10; Cap. 5',
+      note:'Biópsia com HSIL (NIC3), ou HSIL (NIC2) sem critério para abordagem conservadora. Em ZT tipo 3, excisão tipo 3. Se a biópsia mostrar suspeita de microinvasão, siga o módulo de câncer (excisão tipo 3, Rec. 4.1.2).', ref:'Recs. 2.1.4, 2.1.10',
       opts:[ {t:'Detalhar tipo de excisão e vigilância pós-tratamento', to:'__module:tratamento__'} ] },
     f1_referir:{ title:'Encaminhar para serviço de referência em ginecologia oncológica (centro oncológico) para estadiamento e conduta.', tier:'urgent',
       opts:[ {t:'Ir para o módulo de Câncer superficialmente invasivo / suspeita de câncer', to:'__module:cancer__'} ] },
@@ -1064,7 +1064,7 @@ registerModule({
         {t:'Ausente ou insatisfatória — ainda não coletada', to:'i_outro_maior_pending'}
       ] },
     i_outro_hsil_micro:{ title:'Excisão tipo 3, em peça única (não fragmentada) e com margens avaliáveis.', tier:'act',
-      note:'Citologia HSIL não podendo excluir microinvasão com achados anormais maiores: procedimento excisional, sem biópsia prévia — biopsiar antes apenas se houver achado sugestivo de invasão à colposcopia.', ref:'Figura 11 (nota a); Recs. 4.1.2, 5.2.4',
+      note:'Citologia HSIL não podendo excluir microinvasão com achados anormais maiores: procedimento excisional, sem biópsia prévia — biopsiar antes apenas se houver achado sugestivo de invasão à colposcopia.', ref:'Recs. 4.1.2, 5.2.4',
       opts:[ {t:'Detalhar tipo de excisão e vigilância pós-tratamento', to:'__module:tratamento__'},
              {t:'Ir para o módulo de Câncer superficialmente invasivo / suspeita de câncer', to:'__module:cancer__'} ] },
     i_outro_maior_pending:{ title:'Colher a citologia, preferencialmente antes da colposcopia, na mesma visita.', tier:'ask',
@@ -1096,7 +1096,7 @@ registerModule({
     </div>
 
     <div class="refcard">
-      <h3>Populações em situação de vulnerabilidade e dificuldade de acesso (Cap. 6e)</h3>
+      <h3>Populações em situação de vulnerabilidade e dificuldade de acesso</h3>
       <p>Quando a estratégia local pactuada for “rastrear–triar–e-tratar” para reduzir perda de seguimento:</p>
       <ul>
         <li>Se a colposcopia mostrar achados anormais menores <b>ou</b> maiores, a biópsia confirmatória pode ser <b>omitida</b> e o tratamento indicado realizado no mesmo dia.</li>
@@ -1118,7 +1118,7 @@ registerModule({
     </div>
 
     <div class="refcard">
-      <h3>Boas práticas em colposcopia (Cap. 7)</h3>
+      <h3>Boas práticas em colposcopia</h3>
       <ul>
         <li>Ácido acético a 3–5%, sempre na mesma concentração; aguardar tempo suficiente, sobretudo diante de achados menores (7.1.5–7.1.6).</li>
         <li>Documentar o exame com a nomenclatura IFCPC e registrar o tipo de ZT (7.1.4, 7.1.13).</li>
@@ -1134,13 +1134,13 @@ registerModule({
     </div>
 
     <div class="refcard">
-      <h3>Terminologia histológica (Cap. 7.3)</h3>
+      <h3>Terminologia histológica</h3>
       <p>Usar duas categorias (LSIL/HSIL), qualificando o HSIL: <code>HSIL(NIC2)</code>, <code>HSIL(NIC3)</code>, <code>HSIL(NIVa2)</code>, <code>HSIL(NIVa3)</code>. A imuno-histoquímica (p16) pode auxiliar o patologista, mas não é elemento norteador de conduta: as decisões se baseiam no laudo histopatológico final.</p>
     </div>
 
     <div class="refcard">
       <h3>Sobre esta ferramenta</h3>
-      <p>Construída a partir das Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero — Parte II, versão <b>definitiva</b>, aprovada pela Portaria Conjunta SAES/SCTIE nº 105, de 20 de outubro de 2026 (Relatório de Recomendação Conitec nº 1.151/2026). Cobre os Capítulos 1 a 6 (avaliação diagnóstica, doença glandular, câncer superficialmente invasivo, tratamento e vigilância pós-tratamento, histerectomizadas, HIV/imunossupressão e gestantes) e o Capítulo 7 (boas práticas em colposcopia e indicação de colposcopia por sangramento). Não substitui a leitura da diretriz original nem o julgamento clínico — em caso de discordância entre esta ferramenta e o texto oficial, o texto oficial prevalece.</p>
+      <p>Construída a partir das Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero — Parte II, versão <b>definitiva</b>, aprovada pela Portaria Conjunta SAES/SCTIE nº 105, de 20 de outubro de 2026 (Relatório de Recomendação Conitec nº 1.151/2026). Cobre a avaliação diagnóstica, a doença glandular, o câncer superficialmente invasivo, o tratamento e a vigilância pós-tratamento, as histerectomizadas, HIV e imunossupressão, as gestantes, as boas práticas em colposcopia e a indicação de colposcopia por sangramento. Não substitui a leitura da diretriz original nem o julgamento clínico — em caso de discordância entre esta ferramenta e o texto oficial, o texto oficial prevalece.</p>
       <p><b>Revisão de dezembro de 2026:</b> nova conferência com o texto final da Parte II (Portaria Conjunta nº 105/2026) e com a Parte I. Entraram o critério de idade ou futuro obstétrico na conduta conservadora do HSIL (NIC2), rotas próprias para AIS e suspeita de microinvasão na biópsia, o fluxo do HIV independente do genótipo e com retorno trienal, a reavaliação pós-parto conforme o diagnóstico, o escovado insatisfatório, o resultado inválido, a transição com citologia e as divergências da própria diretriz (dose do estriol, seguimento da AGC e escovado com AGC-SOE), mostradas lado a lado.</p>
     </div>
   `
@@ -1225,7 +1225,7 @@ const G1_NODES = [
     "to": "__module:tratamento__"
    }
   ],
-  "note": "HSIL (NIC3), ou HSIL (NIC2) sem critério para abordagem conservadora (Recs. 2.1.3 e 2.1.4). AIS segue o Capítulo 3 e suspeita de microinvasão segue o Capítulo 4.",
+  "note": "HSIL (NIC3), ou HSIL (NIC2) sem critério para abordagem conservadora (Recs. 2.1.3 e 2.1.4). AIS segue as recomendações de doença glandular, e a suspeita de microinvasão segue as de câncer superficialmente invasivo.",
   "ref": "Recs. 2.1.4, 2.1.10"
  },
  {
@@ -1292,7 +1292,7 @@ const G1_NODES = [
  {
   "id": "g1_b_escovado",
   "title": "Realizar investigação do canal endocervical por escovado endocervical. Qual o resultado?",
-  "note": "Se idade ≥35 anos, ou <35 anos com obesidade, síndrome dos ovários policísticos ou sangramento uterino anormal, recomendar também avaliação endometrial (USTV, histeroscopia com biópsia ou outra biópsia endometrial). Escovado com AGC-SOE: a Rec. 1.5.2 indica seguimento criterioso, enquanto o fluxograma de atipias glandulares (Figura 14) leva a procedimento excisional quando o escovado mantém atipia glandular. A ferramenta segue a Rec. 1.5.2, mais específica para esta situação (HPV não-16/18, citologia reflexa AGC-SOE, ZT tipo 1 ou 2); a excisão tipo 3 imediata é aceitável quando não houver garantia de adesão (Rec. 1.5.3).",
+  "note": "Se idade ≥35 anos, ou <35 anos com obesidade, síndrome dos ovários policísticos ou sangramento uterino anormal, recomendar também avaliação endometrial (USTV, histeroscopia com biópsia ou outra biópsia endometrial). Escovado com AGC-SOE: a Rec. 1.5.2 indica seguimento criterioso, enquanto o fluxograma de atipias glandulares da diretriz leva a procedimento excisional quando o escovado mantém atipia glandular. A ferramenta segue a Rec. 1.5.2, mais específica para esta situação (HPV não-16/18, citologia reflexa AGC-SOE, ZT tipo 1 ou 2); a excisão tipo 3 imediata é aceitável quando não houver garantia de adesão (Rec. 1.5.3).",
   "ref": "Rec. 1.5.1",
   "opts": [
    {
@@ -1362,7 +1362,7 @@ const G1_NODES = [
     "to": "g1_b_excisao3_atypia"
    }
   ],
-  "note": "<b>Dois esquemas na diretriz:</b> para atipia glandular com colposcopia sem achados e escovado negativo, a Rec. 3.2 (Capítulo 3) indica coteste (DNA-HPV e citologia) aos 6 e 18 meses e novo DNA-HPV aos 30 meses. Para AGC-SOE na citologia reflexa de HPV não-16/18, com colposcopia normal ou achados menores, as Recs. 1.5.2 (ZT 1 ou 2) e 1.10.2 (ZT 3) indicam colposcopia e citologia aos 6, 12 e 18 meses, com DNA-HPV aos 12 e 24 meses e novo teste aos 36 meses. A ferramenta usa o esquema do Capítulo 1 quando a mulher chega pelo rastreamento com HPV não-16/18 e citologia reflexa AGC-SOE, por ser a recomendação mais específica para essa situação e a mais intensiva; o esquema da Rec. 3.2 fica como alternativa, descrita no capítulo de doença glandular. Nos dois, qualquer resultado alterado leva a nova colposcopia."
+  "note": "<b>Dois esquemas na diretriz:</b> para atipia glandular com colposcopia sem achados e escovado negativo, a Rec. 3.2 (doença glandular) indica coteste (DNA-HPV e citologia) aos 6 e 18 meses e novo DNA-HPV aos 30 meses. Para AGC-SOE na citologia reflexa de HPV não-16/18, com colposcopia normal ou achados menores, as Recs. 1.5.2 (ZT 1 ou 2) e 1.10.2 (ZT 3) indicam colposcopia e citologia aos 6, 12 e 18 meses, com DNA-HPV aos 12 e 24 meses e novo teste aos 36 meses. A ferramenta usa o esquema dos achados normais ou menores quando a mulher chega pelo rastreamento com HPV não-16/18 e citologia reflexa AGC-SOE, por ser a recomendação mais específica para essa situação e a mais intensiva; o esquema da Rec. 3.2 fica como alternativa, descrita no capítulo de doença glandular. Nos dois, qualquer resultado alterado leva a nova colposcopia."
  },
  {
   "id": "g1_b_24m",
@@ -1438,7 +1438,7 @@ const G1_NODES = [
   "id": "g1_c_biopsy",
   "title": "Qual o resultado da biópsia de achado colposcópico menor/inespecífico (se realizada)?",
   "note": "Citologia reflexa ASC-H/HSIL, colposcopia normal ou com achados anormais menores, ZT tipo 1 ou 2. Na discordância entre citologia e histologia, assegure que não há lesão vaginal concomitante e, quando possível, solicite revisão da lâmina citológica (o laudo revisado prevalece — Rec. 7.1.31).",
-  "ref": "Figura 7; Rec. 1.6.1",
+  "ref": "Rec. 1.6.1",
   "opts": [
    {
     "t": "Biópsia não realizada (sem achado a biopsiar), negativa ou LSIL (NIC1)",
@@ -1960,7 +1960,7 @@ const G2_NODES = [
     "to": "g2_c_brush_insat"
    }
   ],
-  "note": "Associar avaliação endometrial se 35 anos ou mais, ou menos de 35 com obesidade, SOMP ou sangramento uterino anormal (Recs. 1.1.4, 3.4; Figura 10)."
+  "note": "Associar avaliação endometrial se 35 anos ou mais, ou menos de 35 com obesidade, SOMP ou sangramento uterino anormal (Recs. 1.1.4, 3.4)."
  },
  {
   "id": "g2_c_brush_insat",
@@ -1980,7 +1980,7 @@ const G2_NODES = [
   "title": "Seguimento criterioso: colposcopia e citologia aos 6, 12 e 18 meses, associadas a teste de DNA-HPV oncogênico aos 12 e 24 meses.",
   "tier": "warn",
   "ref": "Rec. 1.10.2",
-  "note": "Aplica-se com colposcopia normal ou com achado anormal menor, e biópsia normal ou LSIL(NIC1). <b>Dois esquemas na diretriz:</b> para atipia glandular com colposcopia sem achados e escovado negativo, a Rec. 3.2 (Capítulo 3) indica coteste (DNA-HPV e citologia) aos 6 e 18 meses e novo DNA-HPV aos 30 meses. Para AGC-SOE na citologia reflexa de HPV não-16/18, com colposcopia normal ou achados menores, as Recs. 1.5.2 (ZT 1 ou 2) e 1.10.2 (ZT 3) indicam colposcopia e citologia aos 6, 12 e 18 meses, com DNA-HPV aos 12 e 24 meses e novo teste aos 36 meses. A ferramenta usa o esquema do Capítulo 1 quando a mulher chega pelo rastreamento com HPV não-16/18 e citologia reflexa AGC-SOE, por ser a recomendação mais específica para essa situação e a mais intensiva; o esquema da Rec. 3.2 fica como alternativa, descrita no capítulo de doença glandular. Nos dois, qualquer resultado alterado leva a nova colposcopia.",
+  "note": "Aplica-se com colposcopia normal ou com achado anormal menor, e biópsia normal ou LSIL(NIC1). <b>Dois esquemas na diretriz:</b> para atipia glandular com colposcopia sem achados e escovado negativo, a Rec. 3.2 (doença glandular) indica coteste (DNA-HPV e citologia) aos 6 e 18 meses e novo DNA-HPV aos 30 meses. Para AGC-SOE na citologia reflexa de HPV não-16/18, com colposcopia normal ou achados menores, as Recs. 1.5.2 (ZT 1 ou 2) e 1.10.2 (ZT 3) indicam colposcopia e citologia aos 6, 12 e 18 meses, com DNA-HPV aos 12 e 24 meses e novo teste aos 36 meses. A ferramenta usa o esquema dos achados normais ou menores quando a mulher chega pelo rastreamento com HPV não-16/18 e citologia reflexa AGC-SOE, por ser a recomendação mais específica para essa situação e a mais intensiva; o esquema da Rec. 3.2 fica como alternativa, descrita no capítulo de doença glandular. Nos dois, qualquer resultado alterado leva a nova colposcopia.",
   "altnote": "Alternativa aceitável (decisão compartilhada): excisão tipo 3 imediata quando a colposcopia mostrar achado anormal menor e não houver garantia de adesão ao seguimento (Rec. 1.10.3).",
   "opts": [
    {
@@ -2208,7 +2208,7 @@ const M2_NODES = [
  },
  {
   "id": "m2_biopsia_neg",
-  "title": "Biópsia negativa ou LSIL (NIC1) apesar do achado anormal maior: seguir as recomendações do Capítulo 1 (achados normais/menores), conforme genótipo, citologia reflexa e ZT.",
+  "title": "Biópsia negativa ou LSIL (NIC1) apesar do achado anormal maior: seguir as recomendações para achados normais ou menores, conforme genótipo, citologia reflexa e ZT.",
   "tier": "warn",
   "note": "Na discordância entre histologia e citologia, assegure que não há lesão vaginal concomitante e, quando possível, solicite revisão da lâmina citológica por um segundo profissional — o laudo revisado prevalece (Rec. 7.1.31). Se biópsia e escovado endocervical discordarem, considere o diagnóstico mais grave (Rec. 7.1.32).",
   "ref": "Figuras 11 e 13; Recs. 7.1.31–7.1.32",
@@ -2619,7 +2619,7 @@ const M2_NODES = [
     "to": "m2_ascus_tratar_nic2_sem_criterio"
    }
   ],
-  "note": "Os demais critérios da abordagem conservadora são os da Rec. 2.1.4: JEC completamente visível, sem suspeita de lesão mais grave no canal e seguimento garantido. A Figura 13 remete essa vigilância ao fluxo da abordagem conservadora do HSIL (NIC2) (Figura 12), que traz as saídas para piora, nova biópsia e persistência por 24 meses."
+  "note": "Os demais critérios da abordagem conservadora são os da Rec. 2.1.4: JEC completamente visível, sem suspeita de lesão mais grave no canal e seguimento garantido. O fluxograma da diretriz remete essa vigilância ao fluxo da abordagem conservadora do HSIL (NIC2), que traz as saídas para piora, nova biópsia e persistência por 24 meses."
  },
  {
   "id": "m2_ascus_tratar_nic2_sem_criterio",
@@ -2829,8 +2829,8 @@ const GL_NODES = [
  {
   "id": "gl_colpo_investigacao",
   "title": "Realizar colposcopia com biópsia de qualquer achado colposcópico anormal (mesmo achados menores/inespecíficos) e investigação do canal por escovado endocervical, mesmo que a atipia glandular tenha sido referida em outro sítio.",
-  "note": "Verificar também se há critério etário/de risco para avaliação endometrial concomitante (Rec. 3.4). Escovado com AGC-SOE: veja na opção correspondente a divergência entre a Figura 14 e as Recs. 1.5.2 e 1.10.4.",
-  "ref": "Recs. 3.1, 3.3; Figura 14; Recs. 1.5.2, 1.10.4",
+  "note": "Verificar também se há critério etário/de risco para avaliação endometrial concomitante (Rec. 3.4). Escovado com AGC-SOE: veja na opção correspondente a divergência entre o fluxograma de atipias glandulares e as Recs. 1.5.2 e 1.10.4.",
+  "ref": "Recs. 3.1, 3.3, 1.5.2, 1.10.4",
   "opts": [
    {
     "t": "Colposcopia sem achados anormais e escovado endocervical negativo",
@@ -2883,15 +2883,15 @@ const GL_NODES = [
   "id": "gl_escovado_agc",
   "title": "Escovado endocervical com AGC-SOE (AGC): a conduta muda conforme a zona de transformação, e a diretriz traz duas leituras. Qual o tipo de ZT?",
   "tier": "ask",
-  "ref": "Figura 14; Recs. 1.5.2, 1.5.3, 1.10.4",
-  "note": "<b>Divergência:</b> o fluxograma de atipias glandulares (Figura 14) manda para procedimento excisional sempre que o escovado mantém atipia glandular. As recomendações do Capítulo 1, escritas para quem chega pelo rastreamento com HPV não-16/18 e citologia reflexa AGC-SOE, dizem: com ZT tipo 1 ou 2, escovado AGC-SOE admite seguimento criterioso (Rec. 1.5.2), com excisão tipo 3 imediata aceitável se não houver garantia de adesão (Rec. 1.5.3); com ZT tipo 3, escovado AGC-SOE indica excisão tipo 3 (Rec. 1.10.4). A ferramenta segue o texto das recomendações, mais específico que o fluxograma, e mostra a excisão como alternativa na ZT 1 ou 2.",
+  "ref": "Recs. 1.5.2, 1.5.3, 1.10.4",
+  "note": "<b>Divergência:</b> o fluxograma de atipias glandulares da diretriz manda para procedimento excisional sempre que o escovado mantém atipia glandular. As recomendações para achados normais ou menores, escritas para quem chega pelo rastreamento com HPV não-16/18 e citologia reflexa AGC-SOE, dizem: com ZT tipo 1 ou 2, escovado AGC-SOE admite seguimento criterioso (Rec. 1.5.2), com excisão tipo 3 imediata aceitável se não houver garantia de adesão (Rec. 1.5.3); com ZT tipo 3, escovado AGC-SOE indica excisão tipo 3 (Rec. 1.10.4). A ferramenta segue o texto das recomendações, mais específico que o fluxograma, e mostra a excisão como alternativa na ZT 1 ou 2.",
   "opts": [
    {
     "t": "ZT tipo 1 ou 2: seguimento criterioso (Rec. 1.5.2), conduta adotada pela ferramenta",
     "to": "__module:inicial:g1_b_seguimento__"
    },
    {
-    "t": "ZT tipo 1 ou 2: procedimento excisional tipo 3 (Figura 14; Rec. 1.5.3 se não houver garantia de adesão)",
+    "t": "ZT tipo 1 ou 2: procedimento excisional tipo 3 (fluxograma de atipias glandulares; Rec. 1.5.3 se não houver garantia de adesão)",
     "to": "gl_agc_excisao3"
    },
    {
@@ -2904,8 +2904,8 @@ const GL_NODES = [
   "id": "gl_agc_excisao3",
   "title": "Excisão tipo 3, em peça única, com margens avaliáveis.",
   "tier": "act",
-  "ref": "Figura 14; Recs. 1.5.3, 3.9",
-  "note": "Conduta do fluxograma de atipias glandulares (Figura 14) para escovado que mantém atipia glandular. Pelo texto da Rec. 1.5.3, na ZT tipo 1 ou 2 ela é a alternativa ao seguimento criterioso quando não se pode garantir a adesão, em decisão compartilhada com a mulher. Se houver AIS na peça, siga as recomendações de tratamento do AIS.",
+  "ref": "Recs. 1.5.3, 3.9",
+  "note": "Conduta do fluxograma de atipias glandulares da diretriz para escovado que mantém atipia glandular. Pelo texto da Rec. 1.5.3, na ZT tipo 1 ou 2 ela é a alternativa ao seguimento criterioso quando não se pode garantir a adesão, em decisão compartilhada com a mulher. Se houver AIS na peça, siga as recomendações de tratamento do AIS.",
   "opts": [
    {
     "t": "Detalhar tipo de excisão e vigilância pós-tratamento",
@@ -2919,9 +2919,9 @@ const GL_NODES = [
  },
  {
   "id": "gl_biopsia_neg",
-  "title": "Biópsia negativa ou LSIL (NIC1): seguimento conforme o Capítulo 1 (achados normais ou menores com AGC).",
+  "title": "Biópsia negativa ou LSIL (NIC1): seguimento conforme as recomendações para achados normais ou menores com AGC.",
   "tier": "warn",
-  "ref": "Figura 14 (nota g)",
+  "ref": "Diretriz do Ministério da Saúde, Parte II",
   "opts": [
    {
     "t": "ZT tipo 1 ou 2 — seguimento criterioso de AGC",
@@ -2938,7 +2938,7 @@ const GL_NODES = [
   "title": "Procedimento excisional ou abordagem conservadora.",
   "tier": "warn",
   "note": "A abordagem conservadora é possível em mulheres com 30 anos ou menos, ou com preocupação quanto ao futuro obstétrico, com biópsia HSIL (NIC2), JEC completamente visível (ZT 1 ou 2), sem suspeita de lesão mais grave no canal e seguimento garantido. Nos demais casos, procedimento excisional.",
-  "ref": "Figura 14 (nota h); Recs. 2.1.3–2.1.4",
+  "ref": "Recs. 2.1.3–2.1.4",
   "opts": [
    {
     "t": "Critérios cumpridos — abordagem conservadora",
@@ -2955,7 +2955,7 @@ const GL_NODES = [
   "title": "Procedimento excisional conforme o tipo de ZT ou, mantida a suspeita de doença glandular, excisão tipo 3.",
   "tier": "act",
   "note": "Na excisão tipo 3 por suspeita glandular, a extensão segue o desejo de gestar (Recs. 3.10–3.11). Se o AIS for diagnosticado na peça, deve-se considerar a excisão tipo 3 como diagnóstica e seguir as recomendações de tratamento do AIS.",
-  "ref": "Figura 14 (nota i)",
+  "ref": "Diretriz do Ministério da Saúde, Parte II",
   "opts": [
    {
     "t": "Detalhar tipo de excisão e vigilância pós-tratamento",
@@ -2971,7 +2971,7 @@ const GL_NODES = [
   "id": "gl_seguimento_3_2",
   "title": "Seguir com coteste (DNA-HPV oncogênico + citologia) aos 6 e 18 meses.",
   "tier": "watch",
-  "note": "Qualquer resultado alterado, em qualquer momento, deve motivar nova colposcopia. <b>Dois esquemas na diretriz:</b> para atipia glandular com colposcopia sem achados e escovado negativo, a Rec. 3.2 (Capítulo 3) indica coteste (DNA-HPV e citologia) aos 6 e 18 meses e novo DNA-HPV aos 30 meses. Para AGC-SOE na citologia reflexa de HPV não-16/18, com colposcopia normal ou achados menores, as Recs. 1.5.2 (ZT 1 ou 2) e 1.10.2 (ZT 3) indicam colposcopia e citologia aos 6, 12 e 18 meses, com DNA-HPV aos 12 e 24 meses e novo teste aos 36 meses. A ferramenta usa o esquema do Capítulo 1 quando a mulher chega pelo rastreamento com HPV não-16/18 e citologia reflexa AGC-SOE, por ser a recomendação mais específica para essa situação e a mais intensiva; o esquema da Rec. 3.2 fica como alternativa, descrita no capítulo de doença glandular. Nos dois, qualquer resultado alterado leva a nova colposcopia.",
+  "note": "Qualquer resultado alterado, em qualquer momento, deve motivar nova colposcopia. <b>Dois esquemas na diretriz:</b> para atipia glandular com colposcopia sem achados e escovado negativo, a Rec. 3.2 (doença glandular) indica coteste (DNA-HPV e citologia) aos 6 e 18 meses e novo DNA-HPV aos 30 meses. Para AGC-SOE na citologia reflexa de HPV não-16/18, com colposcopia normal ou achados menores, as Recs. 1.5.2 (ZT 1 ou 2) e 1.10.2 (ZT 3) indicam colposcopia e citologia aos 6, 12 e 18 meses, com DNA-HPV aos 12 e 24 meses e novo teste aos 36 meses. A ferramenta usa o esquema dos achados normais ou menores quando a mulher chega pelo rastreamento com HPV não-16/18 e citologia reflexa AGC-SOE, por ser a recomendação mais específica para essa situação e a mais intensiva; o esquema da Rec. 3.2 fica como alternativa, descrita no capítulo de doença glandular. Nos dois, qualquer resultado alterado leva a nova colposcopia.",
   "ref": "Rec. 3.2",
   "opts": [
    {
@@ -2983,11 +2983,11 @@ const GL_NODES = [
     "to": "gl_seguimento_30m"
    },
    {
-    "t": "Optar pelo esquema do Capítulo 1, ZT tipo 1 ou 2 (Rec. 1.5.2)",
+    "t": "Optar pelo esquema dos achados normais ou menores, ZT tipo 1 ou 2 (Rec. 1.5.2)",
     "to": "__module:inicial:g1_b_seguimento__"
    },
    {
-    "t": "Optar pelo esquema do Capítulo 1, ZT tipo 3 (Rec. 1.10.2)",
+    "t": "Optar pelo esquema dos achados normais ou menores, ZT tipo 3 (Rec. 1.10.2)",
     "to": "__module:inicial:g2_c_seguimento__"
    }
   ]
@@ -3221,7 +3221,7 @@ const GL_NODES = [
   "id": "gl_conservador_alterado",
   "title": "Repetir a colposcopia associada à amostragem endocervical (escovado).",
   "tier": "warn",
-  "ref": "Rec. 3.15; Figura 15",
+  "ref": "Rec. 3.15",
   "note": "DNA-HPV oncogênico positivo (qualquer tipo) ou citologia anormal em qualquer momento após tratamento conservador do AIS exige reavaliação imediata; diante de doença residual/recorrente, decidir entre vigilância intensificada, nova excisão ou histerectomia — que é a conduta preferencial."
  },
  {
@@ -3644,7 +3644,7 @@ const TR_NODES = [
   "title": "Oferecer vacinação contra HPV após o tratamento de lesão de alto grau (NIC2+ ou AIS), independentemente da idade.",
   "tier": "act",
   "note": "Preferencialmente no período perioperatório ou até 12 meses após o procedimento, em esquema de 3 doses, conforme o Programa Nacional de Imunizações (Nota Técnica nº 32/2026-CGICI/DPNI/SVSA/MS). A evidência de redução de recorrência ainda é limitada; a recomendação considera também a prevenção de novas infecções e reinfecção. Em pessoas vivendo com HIV/aids, a vacina passou a ser oferecida também acima dos 45 anos (3 doses: 0, 2 e 6 meses; Nota Técnica Conjunta nº 10/2026-DATHI/DPNI/SVSA/MS).",
-  "ref": "Cap. 5 — vacinação pós-tratamento",
+  "ref": "Nota Técnica Conjunta nº 10/2026-DATHI/DPNI/SVSA/MS",
   "opts": [
    {
     "t": "Definir situação da paciente para a vigilância pós-tratamento",
@@ -3674,7 +3674,7 @@ const TR_NODES = [
    }
   ],
   "ref": "Recs. 3.12 a 3.17, 5.3.2, 5.3.7, 5.3.8",
-  "note": "AIS segue o Capítulo 3: com margens livres, a histerectomia simples é a conduta recomendada (Rec. 3.13); se a mulher optar por preservar o útero, o seguimento é exame clínico, DNA-HPV e citologia aos 6, 18 e 30 meses e, com os três testes negativos, rastreamento a cada 3 anos (Rec. 3.15). Após histerectomia por AIS: DNA-HPV na cúpula aos 6, 18 e 30 meses, depois a cada 3 anos por pelo menos 25 anos (Recs. 3.17 e 5.3.7)."
+  "note": "AIS segue as recomendações de doença glandular: com margens livres, a histerectomia simples é a conduta recomendada (Rec. 3.13); se a mulher optar por preservar o útero, o seguimento é exame clínico, DNA-HPV e citologia aos 6, 18 e 30 meses e, com os três testes negativos, rastreamento a cada 3 anos (Rec. 3.15). Após histerectomia por AIS: DNA-HPV na cúpula aos 6, 18 e 30 meses, depois a cada 3 anos por pelo menos 25 anos (Recs. 3.17 e 5.3.7)."
  },
  {
   "id": "tr_a_margens",
@@ -4375,7 +4375,7 @@ const HE_NODES = [
   "id": "he_d_ais_30m",
   "title": "Realizar terceiro teste de DNA-HPV oncogênico 12 meses depois (30 meses após a cirurgia).",
   "tier": "warn",
-  "note": "Para a histerectomia realizada por AIS, as Recs. 3.17 e 5.3.7 (e a Figura 18) indicam três testes (6, 18 e 30 meses) e seguimento trienal por pelo menos 25 anos, enquanto a Rec. 6a.3 cita dois testes. A ferramenta adota o esquema mais conservador.",
+  "note": "Para a histerectomia realizada por AIS, as Recs. 3.17 e 5.3.7 indicam três testes (6, 18 e 30 meses) e seguimento trienal por pelo menos 25 anos, enquanto a Rec. 6a.3 cita dois testes. A ferramenta adota o esquema mais conservador.",
   "ref": "Recs. 3.17, 5.3.7",
   "opts": [
    {
@@ -4440,7 +4440,7 @@ const HV_NODES = [
   "title": "Mulher vivendo com HIV ou imunossuprimida: retorno ao rastreamento trienal (teste de DNA-HPV oncogênico a cada 3 anos), e só depois de 2 testes negativos consecutivos, com intervalo de 1 ano.",
   "tier": "watch",
   "ref": "Recs. 6c.2.2, 6c.3.5, 6c.4.3; Parte I, Recs. 38 e 39",
-  "note": "Os fluxos dos Capítulos 1 a 3 terminam em retorno a cada 5 anos porque foram escritos para o risco padrão. Nesta população, se o seguimento ainda não somou 2 testes de DNA-HPV negativos consecutivos, com 1 ano de intervalo e com colposcopia e citologia normais, complete-os antes de liberar. Depois, o rastreamento é trienal e não é encerrado em nenhuma idade."
+  "note": "Os fluxos dos achados normais ou menores, dos achados anormais maiores e da doença glandular terminam em retorno a cada 5 anos porque foram escritos para o risco padrão. Nesta população, se o seguimento ainda não somou 2 testes de DNA-HPV negativos consecutivos, com 1 ano de intervalo e com colposcopia e citologia normais, complete-os antes de liberar. Depois, o rastreamento é trienal e não é encerrado em nenhuma idade."
  },
  {
   "id": "hv_zt12_citologia",
@@ -4608,11 +4608,11 @@ const HV_NODES = [
  },
  {
   "id": "hv_zt12_agc",
-  "title": "AGC-SOE (AGC): seguir as recomendações do Capítulo 1 (escovado endocervical e seguimento criterioso).",
+  "title": "AGC-SOE (AGC): seguir as recomendações para achados normais ou menores (escovado endocervical e seguimento criterioso).",
   "ref": "Rec. 6c.2.4",
   "opts": [
    {
-    "t": "Ir para o fluxo de AGC do Capítulo 1 (ZT tipo 1 ou 2)",
+    "t": "Ir para o fluxo de AGC dos achados normais ou menores (ZT tipo 1 ou 2)",
     "to": "__module:inicial:g1_b_escovado__"
    },
    {
@@ -4718,11 +4718,11 @@ const HV_NODES = [
  },
  {
   "id": "hv_zt3_agc",
-  "title": "AGC-SOE (AGC): realizar escovado endocervical e seguir as recomendações do Capítulo 1.",
+  "title": "AGC-SOE (AGC): realizar escovado endocervical e seguir as recomendações para achados normais ou menores.",
   "ref": "Rec. 6c.3.2",
   "opts": [
    {
-    "t": "Ir para o fluxo de AGC do Capítulo 1 (ZT tipo 3)",
+    "t": "Ir para o fluxo de AGC dos achados normais ou menores (ZT tipo 3)",
     "to": "__module:inicial:g2_c_brush__"
    },
    {
@@ -4870,7 +4870,7 @@ const HV_NODES = [
  },
  {
   "id": "hv_anormal_maior",
-  "title": "Achados colposcópicos anormais maiores: seguir as recomendações do Capítulo 2.",
+  "title": "Achados colposcópicos anormais maiores: seguir as recomendações para achados anormais maiores.",
   "tier": "act",
   "opts": [
    {
@@ -4882,7 +4882,7 @@ const HV_NODES = [
     "to": "hv_retorno_trienal"
    }
   ],
-  "note": "Nesta população a conduta independe do genótipo (Rec. 6c.1.3); métodos ablativos não são recomendados (Rec. 6c.5.2). Ao fim do fluxo do Capítulo 2, o retorno ao rastreamento nesta população é trienal: use a opção de HIV nos cartões de retorno.",
+  "note": "Nesta população a conduta independe do genótipo (Rec. 6c.1.3); métodos ablativos não são recomendados (Rec. 6c.5.2). Ao fim do fluxo dos achados anormais maiores, o retorno ao rastreamento nesta população é trienal: use a opção de HIV nos cartões de retorno.",
   "ref": "Recs. 6c.1.3, 6c.4.1"
  },
  {
@@ -4962,22 +4962,22 @@ const HV_NODES = [
     "to": "hv_out_neg_zt12"
    }
   ],
-  "note": "A Rec. 6c.4.1 remete aos Capítulos 1 e 2, sem detalhar cada combinação. Os caminhos abaixo aplicam essas regras com o que muda nesta população: a conduta não depende do genótipo (Rec. 6c.1.3), a ablação não é recomendada (Rec. 6c.5.2) e o retorno ao rastreamento é trienal, só após 2 testes negativos consecutivos com intervalo de 1 ano (Rec. 6c.4.3)."
+  "note": "A Rec. 6c.4.1 remete às recomendações para achados normais ou menores e para achados anormais maiores, sem detalhar cada combinação. Os caminhos abaixo aplicam essas regras com o que muda nesta população: a conduta não depende do genótipo (Rec. 6c.1.3), a ablação não é recomendada (Rec. 6c.5.2) e o retorno ao rastreamento é trienal, só após 2 testes negativos consecutivos com intervalo de 1 ano (Rec. 6c.4.3)."
  },
  {
   "id": "hv_out_asch_zt12",
   "title": "Procedimento excisional conforme o tipo de ZT (1 ou 2).",
   "tier": "act",
   "ref": "Recs. 6c.2.4, 6c.4.1",
-  "note": "Com colposcopia normal, citologia ASC-H+ já indica excisão nesta população (Rec. 6c.2.4). Com achados anormais menores e biópsia normal ou LSIL, a diretriz não traz regra própria para o HIV (a Rec. 6c.4.1 remete aos Capítulos 1 e 2), e fora do HIV o Capítulo 1 indicaria seguimento criterioso (Rec. 1.6.1). A ferramenta aplica a Rec. 6c.2.4, porque o achado colposcópico anormal não reduz o risco em relação à colposcopia normal e a imunossupressão aumenta o risco de persistência viral e recorrência.",
-  "altnote": "seguimento criterioso do Capítulo 1 (colposcopia e citologia aos 6, 12 e 18 meses, com DNA-HPV aos 12 e 24 meses; Rec. 1.6.1), em decisão compartilhada, lembrando que o retorno final nesta população é trienal.",
+  "note": "Com colposcopia normal, citologia ASC-H+ já indica excisão nesta população (Rec. 6c.2.4). Com achados anormais menores e biópsia normal ou LSIL, a diretriz não traz regra própria para o HIV (a Rec. 6c.4.1 remete às recomendações para achados normais ou menores e para achados anormais maiores), e fora do HIV as de achados normais ou menores indicariam seguimento criterioso (Rec. 1.6.1). A ferramenta aplica a Rec. 6c.2.4, porque o achado colposcópico anormal não reduz o risco em relação à colposcopia normal e a imunossupressão aumenta o risco de persistência viral e recorrência.",
+  "altnote": "seguimento criterioso dos achados normais ou menores (colposcopia e citologia aos 6, 12 e 18 meses, com DNA-HPV aos 12 e 24 meses; Rec. 1.6.1), em decisão compartilhada, lembrando que o retorno final nesta população é trienal.",
   "opts": [
    {
     "t": "Detalhar vigilância pós-tratamento",
     "to": "hv_pos_trat_tipo"
    },
    {
-    "t": "Alternativa: seguimento criterioso do Capítulo 1",
+    "t": "Alternativa: seguimento criterioso dos achados normais ou menores",
     "to": "__module:inicial:g1_c_seguimento__"
    }
   ]
@@ -5014,10 +5014,10 @@ const HV_NODES = [
  },
  {
   "id": "hv_anormal_menor_ais",
-  "title": "Biópsia com AIS: excisão tipo 3 com finalidade diagnóstica, conforme o Capítulo 3 (Doença glandular).",
+  "title": "Biópsia com AIS: excisão tipo 3 com finalidade diagnóstica, conforme as recomendações de doença glandular.",
   "tier": "act",
   "ref": "Recs. 6c.5.4, 3.6, 3.9 a 3.11",
-  "note": "Lesão glandular nesta população segue o Capítulo 3 (Rec. 6c.5.4). Os desfechos de seguimento do AIS (conservador ou após histerectomia) já são trienais.",
+  "note": "Lesão glandular nesta população segue as recomendações de doença glandular (Rec. 6c.5.4). Os desfechos de seguimento do AIS (conservador ou após histerectomia) já são trienais.",
   "opts": [
    {
     "t": "Ir para a excisão diagnóstica do AIS (módulo de Doença glandular)",
@@ -5332,7 +5332,7 @@ const GE_NODES = [
  },
  {
   "id": "ge_c_sem_histo",
-  "title": "Achado anormal maior sem diagnóstico histológico: conduzir pelo Capítulo 2 (achados anormais maiores), conforme o teste de DNA-HPV e a citologia, agora fora da gestação.",
+  "title": "Achado anormal maior sem diagnóstico histológico: conduzir pelas recomendações para achados anormais maiores, conforme o teste de DNA-HPV e a citologia, agora fora da gestação.",
   "tier": "warn",
   "ref": "Recs. 2.1.1, 2.4.1, 5.1.3, 6d.2.4",
   "note": "O \"ver e tratar\", contraindicado na gravidez (Rec. 6d.2.4), volta a ser opção depois do parto, sempre precedido de nova avaliação (Rec. 5.1.3).",

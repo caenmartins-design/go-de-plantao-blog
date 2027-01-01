@@ -781,7 +781,7 @@ const PG_ISOLADOS = T(
     ['Drospirenona', 'disponível associada ao estradiol (Angeliq®)', '—', '2 mg/dia'],
     ['<b>DIU de levonorgestrel 52 mg</b>', 'Mirena®', 'proteção endometrial com qualquer estrogênio sistêmico', '']
   ]) +
-  TIP('Doses: Consenso SOBRAC 2024, Tabela 2. A dose do progestagênio deve ser adaptada à dose do estrogênio e ao IMC. <b>Progesterona micronizada e didrogesterona</b> parecem associar-se a menor risco de câncer de mama e de TEV que os demais progestagênios (B). A progesterona micronizada pode ser usada por via vaginal (mesma dose e duração) se houver efeitos colaterais pela via oral. Progestagênio em <b>gel transdérmico</b> não tem evidência para proteção endometrial (D).');
+  TIP('Doses: Consenso SOBRAC 2024. A dose do progestagênio deve ser adaptada à dose do estrogênio e ao IMC. <b>Progesterona micronizada e didrogesterona</b> parecem associar-se a menor risco de câncer de mama e de TEV que os demais progestagênios (B). A progesterona micronizada pode ser usada por via vaginal (mesma dose e duração) se houver efeitos colaterais pela via oral. Progestagênio em <b>gel transdérmico</b> não tem evidência para proteção endometrial (D).');
 
 /* ============================================================
    MODULE: inicial — fluxo principal
@@ -801,16 +801,16 @@ registerModule({
     ]},
     in_semind:{ title:'Sem indicação formal de TH.', tier:'warn',
       note:'A TH está indicada para sintomas vasomotores moderados a graves, prevenção da osteoporose, sintomas vulvovaginais moderados a graves e hipoestrogenismo por IOP, hipogonadismo ou ooforectomia bilateral. <b>Não é recomendada</b> para melhorar a cognição ou prevenir demência após os 65 anos (A); reduz a incidência de DM2, mas não é aprovada para esse fim (A); não há evidência para uso com finalidade cosmética na pele/cabelos (D).',
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 4 (cognição, Concl. I; pele, Concl. V); Cap. 6, Concl. III' },
+      ref:'SOBRAC 2024' },
     in_osso:{ title:'A TH é opção para prevenção e tratamento da osteoporose até os 60 anos ou nos primeiros 10 anos de pós-menopausa.', tier:'act',
       note:'A TH previne a perda óssea com efeito dose-dependente (A) e, em <b>doses convencionais</b>, reduz fraturas mesmo em mulheres de baixo risco (A) — para baixas doses não há dados de redução de fratura. Indicada sobretudo com sintomas climatéricos e alto risco de fratura, quando há intolerância ou contraindicação a outras terapias antiosteoporose (D). Uso prolongado é opção na baixa massa óssea, mesmo sem sintomas, quando alternativas não forem apropriadas (D). A <b>tibolona</b> aumenta a DMO e reduz fraturas (A — LIFT, 1,25 mg/dia), mas aumentou AVC em mulheres de 60–85 anos. Ao suspender a TH, a perda óssea é rápida, mas sem excesso de fraturas (A).',
-      ref:'SOBRAC 2024 · Cap. 3, Concl. V–X',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguir para avaliação de contraindicações', to:'ci0'} ] },
 
     /* ---- contraindicações ---- */
     ci0:{ title:'Há alguma contraindicação à TH sistêmica (oral ou transdérmica)?',
       note:'Antes de iniciar: anamnese e exame físico completos (A), <b>rastreamento mamográfico em dia</b> (A), colesterol total, HDL, triglicérides e glicemia de jejum (B). USTV <b>não</b> é rotina — só se houver sangramento anormal.',
-      ref:'SOBRAC 2024 · Cap. 1, Concl. I–III',
+      ref:'SOBRAC 2024',
       opts:[
         {t:'Nenhuma contraindicação', to:'jan0'},
         {t:'Sangramento vaginal sem explicação', to:'ci_sangra'},
@@ -824,19 +824,19 @@ registerModule({
       ] },
     ci_sangra:{ title:'Não iniciar TH antes de esclarecer o sangramento: investigar com ultrassonografia transvaginal (e prosseguir conforme achados).', tier:'urgent',
       note:'Sangramento vaginal inexplicado é contraindicação à TH até que a causa seja definida. Se o sangramento surgir <b>durante</b> a TH, a investigação também é feita com USTV.',
-      ref:'SOBRAC 2024 · Cap. 1 (contraindicações e propedêutica)',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Investigação concluída, causa benigna e tratada — seguir', to:'jan0'} ] },
     ci_cv:{ title:'TH sistêmica contraindicada — tratar os sintomas com terapias não hormonais.', tier:'urgent',
       note:'Doença coronariana, IAM e AVC constam entre as contraindicações à TH oral e transdérmica. Sintomas geniturinários podem ser tratados com estrogênio vaginal em baixa dose (absorção sistêmica mínima; não aumenta TEV — D).',
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 6, Concl. XI',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Tratamento não hormonal dos fogachos', to:'__module:naohormonal__'}, {t:'Tratamento da síndrome geniturinária', to:'__module:sgm__'} ] },
     ci_tev:{ title:'TH sistêmica contraindicada — tratar os sintomas com terapias não hormonais.', tier:'urgent',
       note:'O Consenso lista TEV prévio e história pessoal ou alto risco de doença tromboembólica hereditária como contraindicação à TH oral <b>e</b> transdérmica. Os dados observacionais de neutralidade do estradiol transdérmico (B) não foram obtidos nessa população. Estrogênio vaginal não aumenta o risco de TEV (D).',
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 6, Concl. VII–XI',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Tratamento não hormonal dos fogachos', to:'__module:naohormonal__'}, {t:'Tratamento da síndrome geniturinária', to:'__module:sgm__'} ] },
     ci_figado:{ title:'TH sistêmica contraindicada na doença hepática — preferir terapias não hormonais.', tier:'urgent',
       note:'Doença hepática consta entre as contraindicações do Consenso. O material didático de referência especifica <b>doença hepática descompensada</b>; em hepatopatia compensada, a decisão deve ser individualizada (evitar a via oral pela primeira passagem hepática).',
-      ref:'SOBRAC 2024 · Cap. 1',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Tratamento não hormonal dos fogachos', to:'__module:naohormonal__'} ] },
     ci_outras:{ title:'Contraindicações citadas no material didático (não listadas no Consenso SOBRAC 2024).', tier:'warn',
       note:'<b>LES ativo</b> e <b>porfiria</b>: contraindicam a TH. <b>Meningioma</b>: contraindica os progestagênios (em mulher com útero, isso inviabiliza a TH combinada convencional). Contraindicações relativas: tabagismo (evitar a via oral), endometriose (risco de reativação — usar esquema combinado mesmo sem útero), enxaqueca, leiomiomas, HAS e DM descompensados (compensar antes de iniciar).',
@@ -846,7 +846,7 @@ registerModule({
     /* ---- janela de oportunidade ---- */
     jan0:{ title:'Idade e tempo desde a menopausa (janela de oportunidade):',
       note:'A janela começa com os sintomas da transição (muitas vezes antes da menopausa) e vai até <b>10 anos após a menopausa</b>; se a data da menopausa for desconhecida, até os <b>60 anos</b> (A). Dentro dela, a TH deve ser iniciada o quanto antes (A).',
-      ref:'SOBRAC 2024 · Cap. 10, Concl. II–IV',
+      ref:'SOBRAC 2024',
       opts:[
         {t:'Transição menopausal ou até 10 anos de pós-menopausa (ou < 60 anos)', to:'cv0'},
         {t:'Mais de 60 anos e mais de 10 anos de menopausa, sem TH atual', to:'jan_fora'},
@@ -855,21 +855,21 @@ registerModule({
       ] },
     jan_fora:{ title:'Preferir inicialmente métodos não hormonais.', tier:'warn',
       note:'Fora da janela, o início de TH associa-se a possível aumento de eventos cardiovasculares (A). Se, após decisão compartilhada, a TH for usada após os 60 anos: <b>via transdérmica, baixa dose de estrogênio</b> e, se houver útero, <b>progesterona natural</b> (menor risco tromboembólico — B).',
-      ref:'SOBRAC 2024 · Cap. 10, Concl. VIII–IX; Cap. 6, Concl. I',
+      ref:'SOBRAC 2024',
       opts:[
         {t:'Tratamento não hormonal', to:'__module:naohormonal__'},
         {t:'Sintomas refratários — decisão compartilhada de usar TH (transdérmica, baixa dose)', to:'ut_td'}
       ] },
     jan_65:{ title:'Discutir métodos alternativos antes de iniciar TH combinada.', tier:'warn',
       note:'Acima dos 65 anos, com útero, o início de TH combinada associa-se a possível aumento do risco de demência (A).',
-      ref:'SOBRAC 2024 · Cap. 10, Concl. X',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Tratamento não hormonal', to:'__module:naohormonal__'} ] },
 
     /* ---- risco cardiovascular e escolha da via ---- */
     cv0:{ title:'Risco cardiovascular (Escore de Risco Global de Framingham):',
       note:'A SBC sugere o Escore Global de Framingham para mulheres brasileiras; ele usa idade, PA, tabagismo, diabetes, colesterol total e HDL.',
       altnote:'o material didático de referência (FEBRASGO 2018) usa a calculadora ASCVD 2013: risco < 5% → qualquer via; 5–10% → preferir transdérmica; > 10% → contraindica a TH.',
-      ref:'SOBRAC 2024 · Cap. 1 (propedêutica)',
+      ref:'SOBRAC 2024',
       opts:[
         {t:'Baixo', to:'fr0'},
         {t:'Intermediário', to:'cv_inter'},
@@ -877,26 +877,26 @@ registerModule({
       ] },
     cv_inter:{ title:'Preferir a via transdérmica.', tier:'act',
       note:'Mulheres com risco cardiovascular intermediário possivelmente têm maior benefício com estradiol transdérmico.',
-      ref:'SOBRAC 2024 · Cap. 1',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguir — via transdérmica', to:'ut_td'} ] },
     cv_alto:{ title:'Iniciar com terapias não hormonais.', tier:'urgent',
       note:'Para alto risco cardiovascular, o Consenso sugere o uso inicial de terapias não hormonais. O risco de evento cardiovascular aumenta quando a TH é iniciada em mulheres com risco cardiovascular elevado (A).',
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 6, Concl. I',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Tratamento não hormonal', to:'__module:naohormonal__'} ] },
     fr0:{ title:'A paciente tem algum destes fatores?',
       note:'Hipertensão arterial · obesidade · triglicérides > 400 mg/dL · síndrome metabólica ou DM2 · risco tromboembólico aumentado · outros riscos metabólicos/cardiovasculares · tabagismo · doença biliar.',
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 6, Concl. IV–V',
+      ref:'SOBRAC 2024',
       opts:[
         {t:'Sim, pelo menos um', to:'fr_sim'},
         {t:'Não — mulher saudável', to:'fr_nao'}
       ] },
     fr_sim:{ title:'Via transdérmica (adesivo ou gel) é a preferida.', tier:'act',
       note:'Evitar a primeira passagem hepática reduz o impacto em triglicérides, sistema renina-angiotensina e fatores de coagulação. Com TG > 400 mg/dL a via transdérmica é a mais apropriada mesmo com baixo risco cardiovascular. Na SM/DM2 sem doença cardiovascular estabelecida, estradiol transdérmico pode ser usado (B). <b>HAS descompensada:</b> compensar antes de iniciar.',
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 6, Concl. IV–V, VIII',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguir — via transdérmica', to:'ut_td'} ] },
     fr_nao:{ title:'Para mulheres saudáveis, qualquer via é adequada. Qual a preferência?',
       note:'A oral é a mais usada (facilidade e custo). A transdérmica tem nível sérico mais estável e é neutra em TG, PA e coagulação, mas custa mais e pode irritar a pele.',
-      ref:'SOBRAC 2024 · Cap. 1',
+      ref:'SOBRAC 2024',
       opts:[
         {t:'Via oral', to:'ut_oral'},
         {t:'Via transdérmica (adesivo ou gel)', to:'ut_td'}
@@ -917,7 +917,7 @@ registerModule({
     /* ---- esquema ---- */
     esq_oral:{ title:'Esquema combinado: contínuo ou sequencial?',
       note:'Com útero, o progestagênio é obrigatório para proteção endometrial (A). <b>Contínuo</b> (estrogênio + progestagênio todo dia): amenorreia, proteção endometrial superior; preferido na pós-menopausa estabelecida, endometriose ou sintomas pré-menstruais. <b>Sequencial</b> (progestagênio 12–14 dias/mês — menos de 10 dias aumenta o risco de hiperplasia): na transição menopausal, quando a mulher aceita/deseja sangramento cíclico ou tem spotting no contínuo.',
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 2, Concl. I–III',
+      ref:'SOBRAC 2024',
       opts:[
         {t:'Contínuo', to:'rx_oral_cont'},
         {t:'Sequencial (cíclico)', to:'rx_oral_seq'},
@@ -926,7 +926,7 @@ registerModule({
       ] },
     esq_td:{ title:'Esquema combinado: contínuo ou sequencial?',
       note:'Com útero, o progestagênio é obrigatório (A). <b>Contínuo:</b> amenorreia, proteção endometrial superior. <b>Sequencial:</b> progestagênio 12–14 dias/mês, para a transição menopausal ou quando há spotting no contínuo. Com estradiol transdérmico, o progestagênio pode vir no próprio adesivo (noretisterona) ou por outra via — oral, vaginal ou DIU-LNG.',
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 2, Concl. I–V',
+      ref:'SOBRAC 2024',
       opts:[
         {t:'Contínuo', to:'rx_td_cont'},
         {t:'Sequencial (cíclico)', to:'rx_td_seq'},
@@ -941,11 +941,11 @@ registerModule({
           ['Valerato de estradiol', 'Primogyna®', 'cp 1 mg ou 2 mg', '1 cp/dia, contínuo'],
           ['Estrogênios conjugados', 'Menoprin®', 'cp 0,625 mg', '1 cp/dia — <i>o Consenso 2024 indica EEC como não disponível comercialmente; confirmar disponibilidade</i>']
         ]) +
-        H('Doses (Consenso, Tabela 1)') + T(['', 'Ultrabaixa', 'Baixa', 'Convencional', 'Alta'], [
+        H('Doses (Consenso SOBRAC 2024)') + T(['', 'Ultrabaixa', 'Baixa', 'Convencional', 'Alta'], [
           ['17β-estradiol oral', '0,5 mg', '1 mg', '2 mg', '> 2 mg'],
           ['Valerato de estradiol', '—', '1 mg', '2 mg', '> 2 mg']
         ]) + TIPS_ORAL,
-      ref:'SOBRAC 2024 · Cap. 1 (Tabela 1); Cap. 2, Concl. I',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguimento e duração da TH', to:'__module:duracao__'} ] },
 
     rx_td_e:{ title:'Prescrição: estradiol transdérmico isolado, uso contínuo.', tier:'act',
@@ -959,11 +959,11 @@ registerModule({
           ['Oestrogel®', 'gel 0,06% — 0,75 mg de estradiol por pump', '1–2 pumps/dia'],
           ['Estreva®', 'gel 0,1% — 0,5 mg de estradiol por dose', '1–3 doses/dia']
         ]) +
-        H('Doses (Consenso, Tabela 1)') + T(['', 'Ultrabaixa', 'Baixa', 'Convencional', 'Alta'], [
+        H('Doses (Consenso SOBRAC 2024)') + T(['', 'Ultrabaixa', 'Baixa', 'Convencional', 'Alta'], [
           ['Adesivo', '14 mcg*', '25 mcg', '50 mcg', '100 mcg'],
           ['Gel', '0,5 mg', '0,75–1 mg', '1,5 mg', '3 mg']
         ]) + TIP('* não disponível no Brasil.') + TIPS_ADESIVO + TIPS_GEL,
-      ref:'SOBRAC 2024 · Cap. 1 (Tabela 1); Cap. 2, Concl. I',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguimento e duração da TH', to:'__module:duracao__'} ] },
 
     rx_oral_cont:{ title:'Prescrição: TH combinada oral, esquema contínuo.', tier:'act',
@@ -979,7 +979,7 @@ registerModule({
         ]) +
         H('Ou montar: estrogênio oral + progestagênio isolado') +
         TIP('Natifa® ou Primogyna® (1 cp/dia) + um progestagênio da tabela abaixo, na coluna "contínuo".') + PG_ISOLADOS + TIPS_ORAL,
-      ref:'SOBRAC 2024 · Cap. 1 (Tabela 2); Cap. 2; Cap. 6, Concl. X; Cap. 7, Concl. II',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguimento e duração da TH', to:'__module:duracao__'} ] },
 
     rx_oral_seq:{ title:'Prescrição: TH combinada oral, esquema sequencial.', tier:'act',
@@ -992,7 +992,7 @@ registerModule({
         TIP('Composição de Cicloprimogyna® e Climene® conforme bula; o material de referência cita "estradiol 1 mg" — conferir a apresentação vigente. Na pausa de 7 dias pode haver retorno de fogachos; nesse caso, preferir esquema sem pausa.') +
         H('Ou montar: estrogênio oral contínuo + progestagênio 12–14 dias/mês') +
         TIP('Ex.: Natifa® 1 mg/dia contínuo + progesterona micronizada 200 mg/dia do 1º ao 12º–14º dia de cada mês (ou didrogesterona 10 mg/dia no mesmo período).') + PG_ISOLADOS + TIPS_ORAL,
-      ref:'SOBRAC 2024 · Cap. 1 (Tabela 2, doses e duração do progestagênio)',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguimento e duração da TH', to:'__module:duracao__'} ] },
 
     rx_td_cont:{ title:'Prescrição: estradiol transdérmico + progestagênio, esquema contínuo.', tier:'act',
@@ -1003,7 +1003,7 @@ registerModule({
         ]) +
         H('Ou montar: estradiol transdérmico + progestagênio por outra via') +
         TIP('Adesivo (Systen®/Estradot®) ou gel (Sandrena®/Oestrogel®/Estreva®) + <b>progesterona micronizada 100–200 mg/dia</b> à noite, oral ou vaginal (Utrogestan®, Junno®, Gynpro®) — ou outro progestagênio da tabela, coluna "contínuo" — ou DIU-LNG 52 mg.') + PG_ISOLADOS + TIPS_ADESIVO + TIPS_GEL,
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 2, Concl. III–V; Cap. 10, Concl. VI, IX',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguimento e duração da TH', to:'__module:duracao__'} ] },
 
     rx_td_seq:{ title:'Prescrição: estradiol transdérmico + progestagênio, esquema sequencial.', tier:'act',
@@ -1013,7 +1013,7 @@ registerModule({
         ]) +
         H('Ou montar') +
         TIP('Adesivo ou gel de estradiol contínuo + <b>progesterona micronizada 200 mg/dia</b> (oral ou vaginal) por 12–14 dias/mês — ou didrogesterona 10 mg/dia no mesmo período.') + PG_ISOLADOS + TIPS_ADESIVO + TIPS_GEL,
-      ref:'SOBRAC 2024 · Cap. 1 (Tabela 2)',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguimento e duração da TH', to:'__module:duracao__'} ] },
 
     rx_diu:{ title:'Prescrição: qualquer estrogênio sistêmico + DIU de levonorgestrel 52 mg.', tier:'act',
@@ -1023,7 +1023,7 @@ registerModule({
           ['Estrogênio oral', 'Natifa® 1 mg ou Primogyna® 1–2 mg, 1 cp/dia contínuo'],
           ['Estrogênio transdérmico', 'Systen® / Estradot® (adesivo, 2×/semana) ou Sandrena® / Oestrogel® / Estreva® (gel diário)']
         ]),
-      ref:'SOBRAC 2024 · Cap. 1; Cap. 2, Concl. V',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguimento e duração da TH', to:'__module:duracao__'} ] },
 
     rx_tibolona:{ title:'Prescrição: tibolona (pós-menopausa estabelecida).', tier:'act',
@@ -1032,7 +1032,7 @@ registerModule({
           ['1,25 mg', 'Libiam®, Reduclim®', '1 cp/dia, contínuo'],
           ['2,5 mg', 'Libiam®, Reduclim®, Clindella®, Livial®, Tibial®, Tiboclin®', '1 cp/dia, contínuo']
         ]),
-      ref:'SOBRAC 2024 · Cap. 3; Cap. 6, Concl. IX; Cap. 7, Concl. VI, VIII–IX',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguimento e duração da TH', to:'__module:duracao__'} ] }
   }
 });
@@ -1065,15 +1065,15 @@ registerModule({
     sg_local:{ title:'Estrogênio vaginal em baixa dose — tratamento preferencial.', tier:'act',
       note:'A via vaginal é a de escolha quando as queixas são apenas locais (A): melhora atrofia, dispareunia, lubrificação e função sexual (A), urgência, bexiga hiperativa e ITU de repetição. Sem diferença de eficácia entre as formulações. Não aumenta risco cardiovascular, de TEV, de câncer de endométrio ou de mama. Laser e radiofrequência têm desempenho semelhante ao estrogênio tópico (B). DHEA vaginal tem evidência e aprovação para SGM (D).',
       rx: SGM_RX,
-      ref:'SOBRAC 2024 · Cap. 3, Concl. II; Cap. 4 (função sexual); Cap. 11, Concl. VIII; Cap. 12, Concl. I–II, IV, VI' },
+      ref:'SOBRAC 2024' },
     sg_assoc:{ title:'Associar estrogênio vaginal à TH sistêmica.', tier:'act',
       note:'Ocorre em 10–15% das usuárias de TH sistêmica. A associação é recomendada e não exige ajuste do progestagênio.',
       rx: SGM_RX,
-      ref:'SOBRAC 2024 · Cap. 3 (sintomas geniturinários)' },
+      ref:'SOBRAC 2024' },
     sg_mama:{ title:'Começar por medidas não hormonais; se os sintomas persistirem, estrogênio vaginal em baixa dose em decisão compartilhada com o oncologista/mastologista.', tier:'warn',
       note:'Estrogênio vaginal em baixa dose deve ser considerado quando a SGM compromete a qualidade de vida e a atividade sexual (A). Coorte de ~50 mil mulheres com câncer de mama não mostrou aumento de mortalidade com estrogênio vaginal. Dispositivos de energia (laser, radiofrequência) são alternativa para história de câncer estrogênio-dependente (D). Promestrieno tem a menor absorção sistêmica entre as opções.',
       rx: SGM_RX,
-      ref:'SOBRAC 2024 · Cap. 3, Concl. III; Cap. 12, Concl. III, V' }
+      ref:'SOBRAC 2024' }
   }
 });
 
@@ -1121,23 +1121,23 @@ registerModule({
     nh_tam:{ title:'Preferir venlafaxina ou desvenlafaxina; evitar paroxetina e fluoxetina.', tier:'act',
       note:'Paroxetina e fluoxetina inibem fortemente o CYP2D6 e podem reduzir a conversão do tamoxifeno em endoxifeno (D). Gabapentina, oxibutinina e fezolinetanto também não interferem nessa via.',
       rx: NH_DROGAS + NH_COMPORT,
-      ref:'SOBRAC 2024 · Cap. 13, Concl. III–IV' },
+      ref:'SOBRAC 2024' },
     nh_has:{ title:'Cautela com venlafaxina/desvenlafaxina (podem elevar a PA). Preferir ISRS (paroxetina, escitalopram) ou gabapentina.', tier:'act',
       note:'Monitorar a pressão se um IRSN for usado, sobretudo desvenlafaxina 150 mg. A clonidina reduz pouco os fogachos e causa hipotensão, tontura e boca seca.',
       rx: NH_DROGAS + NH_COMPORT,
-      ref:'SOBRAC 2024 · Cap. 13' },
+      ref:'SOBRAC 2024' },
     nh_dep:{ title:'Antidepressivo como primeira opção — trata humor e fogachos.', tier:'act',
       note:'Antidepressivos e terapia cognitiva são primeira opção na depressão maior pós-menopausa (B). Paroxetina, escitalopram, citalopram, venlafaxina e desvenlafaxina são os mais eficazes para os fogachos (até ~65%). Desvenlafaxina parece ter menos efeito sobre peso e libido. Na perimenopausa, a TH associada ao antidepressivo pode ter efeito sinérgico (B).',
       rx: NH_DROGAS + NH_COMPORT,
-      ref:'SOBRAC 2024 · Cap. 4 (sintomas emocionais), Concl. III–IV; Cap. 13' },
+      ref:'SOBRAC 2024' },
     nh_gaba:{ title:'Gabapentina é boa escolha: dose noturna melhora o sono e trata dor neuropática.', tier:'act',
       note:'900 mg/dia reduzem em média 2 fogachos/dia, com efeito parecido aos ISRS/IRSN. Tontura, sonolência e edema são mais frequentes nas primeiras semanas. Iniciar 100–300 mg à noite e titular.',
       rx: NH_DROGAS + NH_COMPORT,
-      ref:'SOBRAC 2024 · Cap. 13' },
+      ref:'SOBRAC 2024' },
     nh_geral:{ title:'Opções eficazes: ISRS/IRSN, gabapentina, oxibutinina ou fezolinetanto (A); TCC e hipnose como medidas comportamentais.', tier:'act',
       note:'Paroxetina é considerada primeira linha não hormonal com boa relação custo-efetividade. Começar com doses baixas e aumentar se não houver resposta.',
       rx: NH_DROGAS + NH_COMPORT + NH_FITO,
-      ref:'SOBRAC 2024 · Cap. 13, Concl. I–III, V' }
+      ref:'SOBRAC 2024' }
   }
 });
 
@@ -1175,7 +1175,7 @@ registerModule({
         <li>Suspensão gradual <b>não</b> tem vantagem comprovada sobre a abrupta quanto ao retorno dos sintomas (D).</li>
         <li>Ao suspender, a DMO cai 3–6% no primeiro ano e o risco de fratura volta ao de não usuárias — planejar a proteção óssea se houver risco de fratura.</li>
       </ul>
-      <p style="margin-top:10px">SOBRAC 2024 · Cap. 3; Cap. 7; Cap. 10, Concl. V–IX</p>
+      <p style="margin-top:10px">SOBRAC 2024</p>
     </div>
   `
 });
@@ -1189,7 +1189,7 @@ registerModule({
   desc:'Doses de estrogênio por via e doses de progestagênio por esquema, conforme o Consenso SOBRAC 2024.',
   html: `
     <div class="refcard">
-      <h3>Estrogênios — Tabela 1</h3>
+      <h3>Estrogênios</h3>
       ${T(['Tipo', 'Ultrabaixa', 'Baixa', 'Convencional', 'Alta'], [
         ['17β-estradiol oral', '0,5 mg', '1 mg', '2 mg', '> 2 mg'],
         ['Valerato de estradiol oral', '—', '1 mg', '2 mg', '> 2 mg'],
@@ -1200,7 +1200,7 @@ registerModule({
       <p>* Não disponível comercialmente no Brasil, segundo o Consenso. Vaginais: estriol creme 1 mg, estradiol cp 10 mcg, promestrieno óvulo ou creme 10 mg.</p>
     </div>
     <div class="refcard">
-      <h3>Progestagênios — Tabela 2 e apresentações</h3>
+      <h3>Progestagênios e apresentações</h3>
       ${PG_ISOLADOS}
     </div>
     <div class="refcard">
@@ -1239,15 +1239,15 @@ registerModule({
     ma_svm:{ title:'TH sistêmica (estrogênio isolado ou combinada) não recomendada; tibolona contraindicada. Tratar com terapias não hormonais.', tier:'urgent',
       note:'A contraindicação da TH decorre mais da falta de evidência de segurança do que de evidência clara de risco (B). Tibolona: contraindicada (A). Em usuárias de tamoxifeno, evitar paroxetina e fluoxetina.',
       altnote:'o material de referência cita os critérios de elegibilidade de Mendoza et al. (Maturitas 2022): receptor hormonal positivo — TH categoria 3, tibolona categoria 4; receptor negativo — categoria 2. O Consenso SOBRAC não faz essa distinção.',
-      ref:'SOBRAC 2024 · Cap. 7, Concl. VII–VIII; Cap. 13, Concl. IV',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Tratamento não hormonal (com ramo para tamoxifeno)', to:'__module:naohormonal__'} ] },
     ma_brca:{ title:'TH de curto prazo parece segura até a idade média da menopausa.', tier:'act',
       note:'Em portadoras de BRCA1 submetidas a ooforectomia profilática, a TH não parece aumentar o risco de câncer de mama (B). Sem útero, estrogênio isolado.',
-      ref:'SOBRAC 2024 · Cap. 7, Concl. V; Cap. 8, Concl. VII',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguir para a escolha da via e prescrição', to:'__module:inicial:jan0__'} ] },
     ma_risco:{ title:'Aconselhar com risco absoluto; TH não é contraindicada.', tier:'watch',
       note:'O risco associado à TH é pequeno (&lt; 1 caso/1.000 mulheres/ano — A). Comunicar riscos como absoluto e atribuível (A): no WHI, E+P passou de 30 para 38 casos/10.000 mulheres/ano. Abordar os fatores modificáveis (obesidade, álcool, sedentarismo — C). Progesterona micronizada ou didrogesterona parecem associadas a menor risco (B); estrogênio isolado tem risco menor que a combinada (A).',
-      ref:'SOBRAC 2024 · Cap. 2, Concl. VI; Cap. 7, Concl. I–IV',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Seguir avaliação para TH', to:'__module:inicial:ci0__'} ] }
   }
 });
@@ -1264,13 +1264,13 @@ registerModule({
       {t:'Ovário — hormônio-dependente (células da granulosa, seroso de baixo grau)', to:'og_ov_hd'}
     ]},
     og_end_baixo:{ title:'TH é opção se as terapias não hormonais forem ineficazes, em decisão compartilhada com o oncologista.', tier:'warn',
-      ref:'SOBRAC 2024 · Cap. 8, Concl. III',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Tentar primeiro o tratamento não hormonal', to:'__module:naohormonal__'}, {t:'Optou-se por TH — escolher via e prescrição', to:'__module:inicial:jan0__'} ] },
-    og_end_alto:{ title:'TH sistêmica não recomendada.', tier:'urgent', ref:'SOBRAC 2024 · Cap. 8, Concl. IV',
+    og_end_alto:{ title:'TH sistêmica não recomendada.', tier:'urgent', ref:'SOBRAC 2024',
       opts:[ {t:'Tratamento não hormonal', to:'__module:naohormonal__'} ] },
-    og_ov:{ title:'Em geral os benefícios da TH superam os riscos, sobretudo com fogachos intensos ou menopausa precoce.', tier:'act', ref:'SOBRAC 2024 · Cap. 8, Concl. VI',
+    og_ov:{ title:'Em geral os benefícios da TH superam os riscos, sobretudo com fogachos intensos ou menopausa precoce.', tier:'act', ref:'SOBRAC 2024',
       opts:[ {t:'Seguir para escolha da via e prescrição', to:'__module:inicial:jan0__'} ] },
-    og_ov_hd:{ title:'TH não recomendada.', tier:'urgent', ref:'SOBRAC 2024 · Cap. 8, Concl. VI',
+    og_ov_hd:{ title:'TH não recomendada.', tier:'urgent', ref:'SOBRAC 2024',
       opts:[ {t:'Tratamento não hormonal', to:'__module:naohormonal__'} ] }
   }
 });
@@ -1291,10 +1291,10 @@ registerModule({
         ['Estradiol transdérmico 50–100 mcg', 'Estradot® 50/100 ou Systen® 50; gel em dose convencional/alta'],
         ['Progestagênio (com útero)', 'progesterona micronizada 200 mg 12–14 dias/mês ou 100–200 mg contínuo; ou DIU-LNG 52 mg']
       ]),
-      ref:'SOBRAC 2024 · Cap. 3, Concl. XI–XIII' },
+      ref:'SOBRAC 2024' },
     io_aco:{ title:'Anticoncepcional combinado oral é alternativa à TH em jovens sem desejo reprodutivo.', tier:'act',
       note:'Pode haver gestação espontânea em até 5% dos casos de IOP. Se usar TH, associar outro método contraceptivo quando necessário (ex.: DIU-LNG, que também protege o endométrio).',
-      ref:'SOBRAC 2024 · Cap. 3 (hipoestrogenismo prematuro)' }
+      ref:'SOBRAC 2024' }
   }
 });
 
@@ -1309,11 +1309,11 @@ registerModule({
     ]},
     sx_estro:{ title:'Tratar primeiro o hipoestrogenismo; testosterona não é recomendada sem estrogenização adequada (D).', tier:'warn',
       note:'A TH sistêmica geralmente não melhora desejo, excitação ou orgasmo (A), mas o estrogênio vaginal melhora a função sexual quando há SGM (A).',
-      ref:'SOBRAC 2024 · Cap. 4 (função sexual); Cap. 11, Concl. II',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Avaliar TH sistêmica', to:'__module:inicial__'}, {t:'Tratar SGM', to:'__module:sgm__'} ] },
     sx_testo:{ title:'Testosterona transdérmica em dose baixa pode ser associada à TH.', tier:'act',
       note:'Indicação primária: queixas sexuais (desejo, excitação, orgasmo), excluídas outras causas (A). Via <b>transdérmica</b> (A). <b>Não há produto aprovado no Brasil para mulheres</b>; não usar apresentações masculinas, implantes ou injetáveis (risco de doses suprafisiológicas — D). Com útero, manter o progestagênio (D). Não dosar androgênios para diagnóstico (A). Manter só se houver melhora (D). DHEA sistêmica: não recomendada (A). O material de referência cita a <b>tibolona</b> como opção no desejo sexual hipoativo.',
-      ref:'SOBRAC 2024 · Cap. 11, Concl. I–IX',
+      ref:'SOBRAC 2024',
       opts:[ {t:'Ver tibolona', to:'__module:inicial:rx_tibolona__'} ] }
   }
 });
@@ -1560,7 +1560,7 @@ function mmLinhaNo(r){
     title: cat.nome + ' — ' + r.sub, tier: tier, note: resumo,
     rx: '<h4>Linha da grade MenoMEC</h4><div class="rxwrap"><table class="mmg mmg-mini"><thead><tr><th>Terapia</th><th>Início</th><th>Continuação</th></tr></thead><tbody>' + linhas + '</tbody></table></div>' +
       MM_LEGENDA + (cat.texto ? '<h4>O que diz o consenso</h4>' + TIP(cat.texto) : '') + '<h4>Notas da grade</h4><ul class="mmfn">' + mmFnList(letras) + '</ul>',
-    ref: MM_REF + ' · Fig. 1 e seção "Treatment recommendations"',
+    ref: MM_REF,
     opts: [
       {t:'Escolher o tratamento não hormonal (abordagem por sintoma)', to:'mm_nh'},
       {t:'A paciente tem outra condição — consultar outra linha da grade', to:'mm_cat'}
@@ -1579,7 +1579,7 @@ const MM_TREE = {
     ] },
   mm_cat:{ title:'Qual condição clínica você quer avaliar?',
     note:'Cada linha da grade traz a categoria (1 a 4) para <b>iniciar</b> e para <b>manter</b> cada terapia. Se a paciente tiver mais de uma condição, consulte cada linha correspondente.',
-    ref: MM_REF + ' · Fig. 1',
+    ref: MM_REF,
     opts: MM_CATS.map(c => ({t:c.nome, to:'mmc_' + c.k})) },
   mm_nh:{ title:'Escolha do não hormonal: abordagem pelo sintoma concomitante',
     note:'O painel recomenda escolher o não hormonal considerando também os sintomas associados (incontinência urinária, sono, dor, depressão ou humor). ISRS/IRSN, gabapentina e oxibutinina eram historicamente a primeira linha; as terapias antagonistas de neurocinina (NKT), mais recentes, devem ser consideradas quando acessíveis, respeitadas as contraindicações.',
@@ -1594,7 +1594,7 @@ const MM_TREE = {
   mm_nh_isrs:{ title:'ISRS/IRSN', tier:'act',
     note:'Recomendados para pacientes com contraindicação à TH que têm sintomas ou transtornos do humor concomitantes, para quem recusa as outras opções e para quem tem história de câncer de mama. Opções citadas na grade: paroxetina (Brisdelle®, em bula nos EUA) e outros ISRS/IRSN — fluoxetina, citalopram, escitalopram, sertralina, duloxetina, venlafaxina, desvenlafaxina.',
     rx: '<ul class="mmfn">' + mmFnList(['d','v']) + '</ul>',
-    ref: MM_REF + ' · Role of NHT; Fig. 1, notas d e v' },
+    ref: MM_REF },
   mm_nh_gaba:{ title:'Gabapentina', tier:'act',
     note:'Pode ser considerada em pacientes com contraindicação à TH que têm sudorese noturna e distúrbio do sono concomitantes, ou com história de câncer de mama. O painel lembra que a gabapentina pode aumentar o risco de sedação.',
     ref: MM_REF + ' · Role of NHT' },
@@ -1620,7 +1620,7 @@ const MM_TREE = {
 MM_CATS.forEach(c => {
   MM_TREE['mmc_' + c.k] = { title: c.nome + ': qual a situação da paciente?',
     note: c.fn ? 'Notas desta condição na grade: ' + c.fn + ' (veja no cartão seguinte).' : null,
-    ref: MM_REF + ' · Fig. 1, tabela ' + c.tab,
+    ref: MM_REF,
     opts: MM_ROWS.filter(r => r.cat === c.k).map(r => ({t:r.sub, to:r.id})) };
 });
 MM_ROWS.forEach(r => { MM_TREE[r.id] = mmLinhaNo(r); });
@@ -1633,15 +1633,15 @@ registerModule({
 
 registerModule({
   id:'mm_tab1', tab:'menomec', group:'Consulta rápida', type:'static', wide:true,
-  label:'Anexo — Tabela 1 da grade MenoMEC',
-  desc:'Idade, tabagismo, escore PREVENT ASCVD, doença cardiovascular, condições metabólicas, risco e história de câncer de mama. Tradução da Fig. 1 (primeira tabela) do artigo.',
-  html: '<div class="refcard"><h3>Critérios de elegibilidade: terapias para sintomas vasomotores da menopausa (EUA) — Tabela 1</h3><p>As recomendações se baseiam na melhor evidência disponível e em opinião de especialistas; toda decisão exige discussão com o clínico assistente e as especialidades pertinentes ao iniciar ou manter a terapia. Além das comorbidades listadas, todas as possíveis interações medicamentosas devem ser avaliadas. Excluir gestação se a paciente estiver na perimenopausa.</p>' + mmTabela(1) + '<p class="mmsrc">Fonte: ' + MM_REF + ', Fig. 1. Tradução para o português.</p></div>'
+  label:'Anexo: grade MenoMEC, parte 1',
+  desc:'Idade, tabagismo, escore PREVENT ASCVD, doença cardiovascular, condições metabólicas, risco e história de câncer de mama. Tradução da primeira parte da grade do artigo.',
+  html: '<div class="refcard"><h3>Critérios de elegibilidade: terapias para sintomas vasomotores da menopausa (EUA), parte 1</h3><p>As recomendações se baseiam na melhor evidência disponível e em opinião de especialistas; toda decisão exige discussão com o clínico assistente e as especialidades pertinentes ao iniciar ou manter a terapia. Além das comorbidades listadas, todas as possíveis interações medicamentosas devem ser avaliadas. Excluir gestação se a paciente estiver na perimenopausa.</p>' + mmTabela(1) + '<p class="mmsrc">Fonte: ' + MM_REF + '. Tradução para o português.</p></div>'
 });
 registerModule({
   id:'mm_tab2', tab:'menomec', group:'Consulta rápida', type:'static', wide:true,
-  label:'Anexo — Tabela 2 da grade MenoMEC',
-  desc:'Câncer ginecológico, outros cânceres, condições gastroenterológicas e hepáticas, neurológicas, trombose e doenças autoimunes. Tradução da Fig. 1 (segunda tabela) do artigo.',
-  html: '<div class="refcard"><h3>Critérios de elegibilidade: terapias para sintomas vasomotores da menopausa (EUA) — Tabela 2</h3><p>As recomendações se baseiam na melhor evidência disponível e em opinião de especialistas; toda decisão exige discussão com o clínico assistente e as especialidades pertinentes ao iniciar ou manter a terapia. Além das comorbidades listadas, todas as possíveis interações medicamentosas devem ser avaliadas. Excluir gestação se a paciente estiver na perimenopausa.</p>' + mmTabela(2) + '<p class="mmabr"><b>Abreviaturas:</b> AIT, ataque isquêmico transitório; AVC, acidente vascular cerebral; CDIS, carcinoma ductal in situ; CLIS, carcinoma lobular in situ; E, estrogênio; E+P, estrogênio + progestagênio; FIGO, Federação Internacional de Ginecologia e Obstetrícia; HDA, hiperplasia ductal atípica; HLA, hiperplasia lobular atípica; IAM, infarto agudo do miocárdio; IMC, índice de massa corporal; ISRS, inibidor seletivo da recaptação de serotonina; IRSN, inibidor da recaptação de serotonina e noradrenalina; LSN, limite superior da normalidade; MASLD, doença hepática esteatótica associada à disfunção metabólica; NKT, terapia antagonista do receptor de neurocinina; PREVENT, Predicting Risk of Cardiovascular Disease Events; RH, receptor hormonal; TEP, tromboembolismo pulmonar; TEV, tromboembolismo venoso; TH, terapia hormonal; TVP, trombose venosa profunda.</p><p class="mmsrc">Fonte: ' + MM_REF + ', Fig. 1. Tradução para o português.</p></div>'
+  label:'Anexo: grade MenoMEC, parte 2',
+  desc:'Câncer ginecológico, outros cânceres, condições gastroenterológicas e hepáticas, neurológicas, trombose e doenças autoimunes. Tradução da segunda parte da grade do artigo.',
+  html: '<div class="refcard"><h3>Critérios de elegibilidade: terapias para sintomas vasomotores da menopausa (EUA), parte 2</h3><p>As recomendações se baseiam na melhor evidência disponível e em opinião de especialistas; toda decisão exige discussão com o clínico assistente e as especialidades pertinentes ao iniciar ou manter a terapia. Além das comorbidades listadas, todas as possíveis interações medicamentosas devem ser avaliadas. Excluir gestação se a paciente estiver na perimenopausa.</p>' + mmTabela(2) + '<p class="mmabr"><b>Abreviaturas:</b> AIT, ataque isquêmico transitório; AVC, acidente vascular cerebral; CDIS, carcinoma ductal in situ; CLIS, carcinoma lobular in situ; E, estrogênio; E+P, estrogênio + progestagênio; FIGO, Federação Internacional de Ginecologia e Obstetrícia; HDA, hiperplasia ductal atípica; HLA, hiperplasia lobular atípica; IAM, infarto agudo do miocárdio; IMC, índice de massa corporal; ISRS, inibidor seletivo da recaptação de serotonina; IRSN, inibidor da recaptação de serotonina e noradrenalina; LSN, limite superior da normalidade; MASLD, doença hepática esteatótica associada à disfunção metabólica; NKT, terapia antagonista do receptor de neurocinina; PREVENT, Predicting Risk of Cardiovascular Disease Events; RH, receptor hormonal; TEP, tromboembolismo pulmonar; TEV, tromboembolismo venoso; TH, terapia hormonal; TVP, trombose venosa profunda.</p><p class="mmsrc">Fonte: ' + MM_REF + '. Tradução para o português.</p></div>'
 });
 registerModule({
   id:'mm_sobre', tab:'menomec', group:'Consulta rápida', type:'static',
