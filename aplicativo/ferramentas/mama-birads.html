@@ -279,7 +279,6 @@
             <option value="calc">Calcificações vistas só na mamografia</option>
             <option value="dist">Distorção arquitetural ou provável cicatriz radiada na mamografia</option>
             <option value="assim">Assimetria focal na mamografia</option>
-            <option value="tomo">Visto só na tomossíntese</option>
             <option value="rm">Visto só na ressonância</option>
             <option value="palp">Lesão palpável com suspeita clínica</option>
             <option value="axila">Linfonodo axilar suspeito</option>
@@ -346,9 +345,8 @@
         <tr><td>Lesão mista sólida e cística</td><td>Ultrassom</td><td>Vácuo, se o componente sólido for menor que 1 cm; core ou vácuo, se for extenso</td></tr>
         <tr><td>Lesão intraductal polipoide</td><td>Ultrassom</td><td>Vácuo, se disponível</td></tr>
         <tr><td>Calcificações vistas só na mamografia</td><td>Estereotaxia</td><td>Vácuo, sempre que disponível</td></tr>
-        <tr><td>Distorção arquitetural ou provável cicatriz radiada</td><td>Tomobiópsia; sem ela, estereotaxia</td><td>Vácuo, mais acurada que a core</td></tr>
-        <tr><td>Assimetria focal na mamografia</td><td>Tomobiópsia; sem ela, estereotaxia</td><td>A fonte define só o guia</td></tr>
-        <tr><td>Lesão vista só na tomossíntese</td><td>Tomobiópsia</td><td>A fonte define só o guia</td></tr>
+        <tr><td>Distorção arquitetural ou provável cicatriz radiada</td><td>Estereotaxia</td><td>Vácuo, mais acurada que a core</td></tr>
+        <tr><td>Assimetria focal na mamografia</td><td>Estereotaxia</td><td>A fonte define só o guia</td></tr>
         <tr><td>Lesão vista só na ressonância</td><td>Procurar antes no ultrassom, na mamografia com compressão localizada e na tomossíntese; sem achar, ressonância</td><td>Biópsia guiada pelo método que achar a lesão</td></tr>
         <tr><td>Linfonodo axilar suspeito</td><td>Ultrassom</td><td>PAAF ou core, conforme o caso</td></tr>
         <tr><td>Nódulo BI-RADS 3 antes dos 30 anos; cisto simples ou complicado</td><td>Ultrassom</td><td>PAAF, se a paciente quiser ou se o médico indicar</td></tr>
@@ -520,14 +518,11 @@ const MAMA = (function(){
         o.metodo = 'Biópsia a vácuo'; o.guia = 'estereotaxia';
         o.det.push('Calcificações vistas só na mamografia: biópsia a vácuo guiada por estereotaxia é o método de escolha, sempre que disponível.'); o.sus.push(SUS_VAC); break;
       case 'dist':
-        o.metodo = 'Biópsia a vácuo'; o.guia = 'tomossíntese (tomobiópsia); sem ela, estereotaxia';
+        o.metodo = 'Biópsia a vácuo'; o.guia = 'estereotaxia';
         o.det.push('Distorção arquitetural ou provável cicatriz radiada: a biópsia a vácuo é mais acurada que a core.'); o.sus.push(SUS_VAC); break;
       case 'assim':
-        o.metodo = 'Biópsia percutânea (a fonte define o guia, não o tipo de agulha)'; o.guia = 'tomossíntese (tomobiópsia); sem ela, estereotaxia';
-        o.det.push('Assimetria focal vista na mamografia: o guia de escolha é a tomobiópsia e, sem ela, a estereotaxia.'); o.sus.push(SUS_CORE); break;
-      case 'tomo':
-        o.metodo = 'Biópsia percutânea (a fonte define o guia, não o tipo de agulha)'; o.guia = 'tomossíntese (tomobiópsia)';
-        o.det.push('Lesão vista só na tomossíntese: abordar por tomobiópsia.'); o.sus.push(SUS_CORE); break;
+        o.metodo = 'Biópsia percutânea (a fonte define o guia, não o tipo de agulha)'; o.guia = 'estereotaxia';
+        o.det.push('Assimetria focal vista na mamografia: biópsia guiada por estereotaxia.'); o.sus.push(SUS_CORE); break;
       case 'rm':
         o.metodo = 'Biópsia guiada pelo método que achar a lesão'; o.guia = 'ultrassom de segunda olhada; se não achar, ressonância';
         o.det.push('Primeiro, ultrassom de segunda olhada para tentar achar a lesão. Mamografia com compressão localizada e magnificação também ajuda, sobretudo no realce não nodular, e a tomossíntese de segunda olhada aumenta muito a localização.');
@@ -738,7 +733,7 @@ const MAMA = (function(){
         if (tem && catEff) achTxt = 'lesão classificada como BI-RADS ' + catEff + ' em ' + exNome + (de ? ' de ' + de : '');
         else if (est) achTxt = est.texto + ' em ' + exNome + (de ? ' de ' + de : '') + '; laudo sem categoria BI-RADS';
         else achTxt = 'lesão mamária suspeita';
-        const guiaTxt = bx.guia ? ' guiada por ' + bx.guia.replace(/, de preferência$/, '').replace(/ \(tomobiópsia\); sem ela, estereotaxia/, ' (tomobiópsia) ou, sem ela, por estereotaxia') : '';
+        const guiaTxt = bx.guia ? ' guiada por ' + bx.guia.replace(/, de preferência$/, '') : '';
         const P = [];
         P.push('Solicito: ' + bx.metodo.replace(/, sem atrasar o diagnóstico|, se disponível|, se a paciente quiser ou se o médico indicar/g, '') + guiaTxt + '.');
         P.push('Local: ' + loc + '.');
