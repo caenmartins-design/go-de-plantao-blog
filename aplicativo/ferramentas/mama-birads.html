@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VEG94VC9YR');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do BI-RADS à conduta e rastreamento do câncer de mama pelo risco · Go de Plantão</title>
+  <meta name="description" content="Com ou sem categoria no laudo: estimativa pelo tipo de lesão, conduta do ACR, qual biópsia pedir para cada achado (Febrasgo) com o pedido pronto, e o rastreamento pelo risco, com Ministério da Saúde e Febrasgo, CBR e SBM lado a lado." />
+  <link rel="stylesheet" href="https://godeplantao.com.br/style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="https://godeplantao.com.br/icons/apple-touch-icon.png" />
+  <style>
+    .tv{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;align-items:start;margin:8px 0 28px}
+    @media(max-width:900px){.tv{grid-template-columns:1fr}}
+    .painel{background:var(--white);border:1px solid var(--borda);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+    .painel h2{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.5px;text-transform:uppercase;color:var(--azul);margin:0 0 10px}
+    .painel h3{font-size:15px;margin:16px 0 4px;color:var(--azul)}
+    .campo{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--borda)}
+    .campo label,.campo .rot{font-weight:700;font-size:15px}
+    .campo small{display:block;font-weight:400;color:#6b6b72;font-size:12.5px}
+    .campo input,.campo select{font:inherit;padding:8px 10px;border:1px solid var(--borda);border-radius:10px;width:120px;background:#fff}
+    .campo select.lg{width:230px}
+    #b-desc .campo select{width:200px}#b-desc .campo select.lg{width:230px}
+    .seg{display:flex;gap:6px;flex-wrap:wrap}
+    .seg label{display:flex;gap:6px;align-items:center;border:1px solid var(--borda);border-radius:10px;padding:7px 10px;font-size:14.5px;cursor:pointer;background:#fff}
+    .seg input{accent-color:var(--magenta);width:auto;padding:0;margin:0}
+    .item{display:flex;gap:8px;align-items:flex-start;padding:7px 2px;font-size:15px;line-height:1.35;border-top:1px solid var(--borda);cursor:pointer}
+    .item input{margin-top:3px;accent-color:var(--magenta);flex:none}
+    .item small{display:block;color:#6b6b72;font-size:12.5px;margin-top:2px}
+    .oculto{display:none!important}
+    .dica{font-size:12.5px;color:#6b6b72;margin:2px 0 6px}
+    .card{border-radius:12px;padding:10px 12px;border-left:6px solid #bbb;background:#f6f6f4;margin-top:10px}
+    .card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+    .card .nome{font-weight:700}
+    .card .val{font-family:var(--f-display);font-size:24px}
+    .card .det{font-size:13.5px;margin-top:4px;color:#3a3a40;line-height:1.45}
+    .card ul{margin:6px 0 0 18px;padding:0;font-size:14px;line-height:1.45}
+    .card pre{white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.5;margin:6px 0 0;background:#fff;border:1px dashed #cfe0f2;border-radius:8px;padding:8px}
+    .ok{border-color:#2f8f5b;background:#e4f3ea}.ok .val{color:#2f8f5b}
+    .alt{border-color:#c0392b;background:#fbe4e1}.alt .val{color:#c0392b}
+    .atn{border-color:#b5790a;background:#fbf0d9}.atn .val{color:#b5790a}
+    .inf{border-color:var(--azul);background:var(--azul-light)}
+    .neu{border-color:#8a8a90;background:#efefef}
+    .est{font-size:12.5px;font-weight:700;color:#b5790a;margin-top:4px}
+    .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .botoes button{font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid var(--borda);background:#fff;cursor:pointer}
+    .botoes button.pri{background:var(--magenta);border-color:var(--magenta);color:#fff}
+    .msg{font-size:12.5px;color:#2f8f5b;margin-top:6px;min-height:16px}
+    .fonte{font-size:12px;color:#6b6b72;margin-top:4px}
+    .aviso{font-size:13px;color:#6b6b72;margin-top:10px}
+    .diverge{font-size:12.5px;margin-top:6px;color:#5b4a00;background:#fff6d6;border-radius:8px;padding:6px 8px;line-height:1.45}
+    .diverge ul{margin:4px 0 0 18px;padding:0}
+    .tab{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;margin-top:8px;border:1px solid #cfe0f2;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(35,89,166,.12)}
+    .tab th,.tab td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe8f5;background:#fff}
+    .tab th{font-weight:700;color:#fff;background:linear-gradient(90deg,#2359A6,#4897E1);border-bottom:0}
+    .tab tr:nth-child(even) td{background:#EEF5FC}.tab tr:last-child td{border-bottom:0}.tab td:first-child{font-weight:700;color:#2359A6}
+    .lista{margin:6px 0 0 18px;padding:0;font-size:14.5px;line-height:1.5}
+    .res-vazio{font-size:13.5px;color:#6b6b72;margin:0}
+  </style>
+</head>
+<body>
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão, início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/artigos/">Artigos</a><a class="ativo" href="/aplicativo/">Aplicativo</a><a href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="article-breadcrumb" style="margin-top:28px"><a href="https://godeplantao.com.br/">Blog</a> › <a href="/aplicativo/ferramentas/">Ferramentas</a></nav>
+    <div class="article-header">
+      <span class="article-category">Ferramenta interativa · Mastologia</span>
+      <h1 class="article-title">Do BI-RADS à conduta</h1>
+      <div class="article-meta"><span>Categorias e conduta pelo ACR BI-RADS · qual biópsia para cada achado pela Febrasgo, com o pedido pronto · rastreamento pelo risco: Ministério da Saúde e Febrasgo, CBR e SBM lado a lado</span><span>✍️ Prof. Carlos Martins · CRM-SP 175773</span></div>
+      <div class="article-divider"></div>
+    </div>
+
+    <p style="margin:0 0 14px">Na primeira parte, diga se o laudo traz a categoria BI-RADS. Se traz, escolha a categoria. Se não traz, marque o que o laudo descreve: sai uma estimativa da categoria, com o motivo. Na segunda, informe a idade e o risco da paciente para ver o rastreamento. Na terceira, diga como o achado aparece nos exames: sai o tipo de biópsia e o texto do pedido. No fim, copie o resumo para o prontuário.</p>
+
+    <div class="tv">
+      <section class="painel">
+        <h2>1 · O laudo</h2>
+        <div class="campo"><span class="rot">Exame</span>
+          <div class="seg"><label><input type="radio" name="exame" value="mmg" checked> Mamografia</label><label><input type="radio" name="exame" value="us"> Ultrassom</label><label><input type="radio" name="exame" value="rm"> Ressonância</label></div></div>
+        <div class="campo"><span class="rot">O laudo traz a categoria BI-RADS?</span>
+          <div class="seg"><label><input type="radio" name="temcat" value="sim" checked> Sim</label><label><input type="radio" name="temcat" value="nao"> Não</label></div></div>
+
+        <div id="b-cat">
+          <div class="campo"><label for="cat">Categoria BI-RADS</label>
+            <select id="cat">
+              <option value="">Escolha</option>
+              <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4 (sem subcategoria)</option><option value="4A">4A</option><option value="4B">4B</option><option value="4C">4C</option>
+              <option value="5">5</option><option value="6">6</option>
+            </select></div>
+        </div>
+
+        <div id="b-desc" class="oculto">
+          <p class="dica">Marque o achado principal do laudo, com os termos do léxico BI-RADS. A ferramenta estima a categoria; quem dá a categoria é o radiologista.</p>
+          <div class="campo"><label for="achado">Achado</label>
+            <select id="achado" class="lg"></select></div>
+
+          <div id="d-mmg-nod" class="oculto">
+            <div class="campo"><label for="m-forma">Forma</label><select id="m-forma"><option value="">Escolha</option><option value="oval">Oval</option><option value="lobulada">Lobulada</option><option value="redonda">Redonda</option><option value="irregular">Irregular</option></select></div>
+            <div class="campo"><label for="m-margem">Margem</label><select id="m-margem"><option value="">Escolha</option><option value="circunscrita">Circunscrita</option><option value="obscurecida">Obscurecida</option><option value="indistinta">Indistinta (inclui a antiga microlobulada)</option><option value="espiculada">Espiculada</option></select></div>
+            <div class="campo"><label for="m-dens">Densidade</label><select id="m-dens"><option value="">Não informada</option><option value="gordura">Com gordura</option><option value="baixa">Baixa</option><option value="igual">Igual ao parênquima</option><option value="alta">Alta</option></select></div>
+          </div>
+
+          <div id="d-calc" class="oculto">
+            <div class="campo"><label for="c-morf">Morfologia</label>
+              <select id="c-morf" class="lg"><option value="">Escolha</option>
+                <optgroup label="Tipicamente benignas"><option value="pele">De pele</option><option value="vascular">Vascular</option><option value="grosseira">Grosseira (inclui a antiga em pipoca e a distrófica)</option><option value="bastao">Em bastão</option><option value="redonda">Redonda (inclui a antiga puntiforme)</option><option value="anelar">Anelar (em casca)</option><option value="camadas">Em camadas (antigo leite de cálcio)</option><option value="sutura">De sutura</option></optgroup>
+                <optgroup label="Morfologia suspeita"><option value="amorfa">Amorfa</option><option value="grossa-het">Grosseira heterogênea</option><option value="pleo">Pleomórfica fina</option><option value="linear">Linear fina ou linear fina ramificada</option></optgroup>
+              </select></div>
+            <div class="campo"><label for="c-dist">Distribuição</label><select id="c-dist"><option value="">Não informada</option><option value="difusa">Difusa</option><option value="regional">Regional</option><option value="agrupada">Agrupada</option><option value="linear">Linear</option><option value="segmentar">Segmentar</option></select></div>
+          </div>
+
+          <div id="d-dist" class="oculto">
+            <label class="item"><input type="checkbox" id="dist-cir"><span>Cirurgia ou trauma prévio no mesmo local</span></label>
+          </div>
+
+          <div id="d-assim" class="oculto">
+            <div class="campo"><label for="as-tipo">Tipo</label><select id="as-tipo" class="lg"><option value="">Escolha</option><option value="uma">Assimetria (vista em uma só incidência)</option><option value="focal">Assimetria focal (vista em mais de uma incidência)</option><option value="global">Assimetria global (um quadrante ou mais)</option></select></div>
+            <label class="item oculto" id="l-as-nova"><input type="checkbox" id="as-nova"><span>Nova ou mais evidente que no exame anterior</span></label>
+          </div>
+
+          <div id="d-lnf" class="oculto">
+            <div class="campo"><label for="lnf">Aspecto</label><select id="lnf" class="lg"><option value="">Escolha</option><option value="normal">Normal: forma de rim, com hilo gorduroso</option><option value="anormal">Anormal: arredondado, sem hilo gorduroso ou com cortical espessada</option></select></div>
+          </div>
+
+          <div id="d-ducto" class="oculto">
+            <div class="campo"><label for="ducto">Ductos dilatados</label><select id="ducto" class="lg"><option value="">Escolha</option><option value="mult">Múltiplos</option><option value="sol">Um só (solitário)</option></select></div>
+            <label class="item oculto" id="l-ducto-ok"><input type="checkbox" id="ducto-ok"><span>Sem sintoma, sem outro achado suspeito e já visto em exame anterior<small>as três condições juntas</small></span></label>
+          </div>
+
+          <div id="d-us-nod" class="oculto">
+            <div class="campo"><label for="u-forma">Forma</label><select id="u-forma"><option value="">Escolha</option><option value="oval">Oval</option><option value="lobulada">Lobulada</option><option value="redonda">Redonda</option><option value="irregular">Irregular</option></select></div>
+            <div class="campo"><label for="u-orient">Orientação</label><select id="u-orient"><option value="">Escolha</option><option value="paralela">Paralela à pele</option><option value="naoparalela">Não paralela</option></select></div>
+            <div class="campo"><label for="u-margem">Margem</label><select id="u-margem"><option value="">Escolha</option><option value="circunscrita">Circunscrita</option><option value="indistinta">Indistinta</option><option value="angular">Angular</option><option value="microlobulada">Microlobulada</option><option value="espiculada">Espiculada</option></select></div>
+            <div class="campo"><label for="u-eco">Ecogenicidade</label><select id="u-eco"><option value="">Escolha</option><option value="hipo">Hipoecoico</option><option value="iso">Isoecoico</option><option value="hiper">Hiperecoico</option><option value="het">Heterogêneo</option><option value="misto">Misto sólido e cístico</option></select></div>
+            <label class="item"><input type="checkbox" id="u-cisto3"><span>Tem cisto interno de 3 mm ou mais</span></label>
+          </div>
+
+          <p class="dica oculto" id="d-rm">Na ressonância, a ferramenta não estima a categoria. Siga para a parte 3 para ver como localizar e biopsiar a lesão vista só na ressonância.</p>
+        </div>
+
+        <label class="item"><input type="checkbox" id="clin"><span>Achado clínico suspeito<small>nódulo endurecido e fixo ou que cresce, descarga papilar sanguinolenta unilateral, pele em casca de laranja, retração da pele ou do mamilo, linfonodo axilar endurecido</small></span></label>
+
+        <h2 style="margin-top:20px">2 · A paciente</h2>
+        <div class="campo"><label for="idade">Idade (anos)</label><input id="idade" type="number" min="18" max="100" inputmode="numeric"></div>
+        <div class="campo"><label for="risco">Risco<small>escolha o que pesa mais</small></label>
+          <select id="risco" class="lg">
+            <option value="habitual">Risco habitual</option>
+            <option value="brca1">Mutação BRCA1 (ou parente de 1º grau portador, sem teste)</option>
+            <option value="tp53">Mutação TP53 (ou parente de 1º grau portador, sem teste)</option>
+            <option value="brca2">Mutação BRCA2 ou outro gene de risco intermediário ou alto</option>
+            <option value="familia">Risco vitalício de 20% ou mais por história familiar (modelo de cálculo)</option>
+            <option value="rt">Radioterapia torácica antes dos 30 anos</option>
+            <option value="atipia">Hiperplasia atípica ou carcinoma lobular in situ clássico</option>
+            <option value="cancer">Câncer de mama ou carcinoma ductal in situ tratado</option>
+          </select></div>
+        <div class="campo oculto" id="l-rel"><label for="rel">Idade do parente mais jovem no diagnóstico</label><input id="rel" type="number" min="15" max="100" inputmode="numeric"></div>
+        <div class="campo oculto" id="l-rt"><label for="rtid">Idade quando fez a radioterapia</label><input id="rtid" type="number" min="0" max="29" inputmode="numeric"></div>
+        <div class="campo oculto" id="l-atip"><span class="rot">Risco vitalício calculado</span>
+          <div class="seg"><label><input type="radio" name="atip" value="lt20" checked> Abaixo de 20%</label><label><input type="radio" name="atip" value="ge20"> 20% ou mais</label></div></div>
+        <div class="campo oculto" id="l-ca"><span class="rot">Tratamento</span>
+          <div class="seg"><label><input type="radio" name="trat" value="conserv" checked> Cirurgia conservadora</label><label><input type="radio" name="trat" value="mastec"> Mastectomia</label></div></div>
+        <label class="item oculto" id="l-ca50"><input type="checkbox" id="ca50"><span>Diagnóstico antes dos 50 anos</span></label>
+        <label class="item"><input type="checkbox" id="densa"><span>Mamas densas (composição C ou D)</span></label>
+        <label class="item"><input type="checkbox" id="extrema"><span>Mamas extremamente densas (composição D)</span></label>
+
+        <h2 style="margin-top:20px">3 · Biópsia e pedido</h2>
+        <div class="campo"><label for="via">Como o achado aparece<small>"automático" usa o achado marcado na parte 1</small></label>
+          <select id="via" class="lg">
+            <option value="auto">Automático</option>
+            <option value="us">Visto no ultrassom</option>
+            <option value="calc">Calcificações vistas só na mamografia</option>
+            <option value="dist">Distorção arquitetural ou provável cicatriz radiada na mamografia</option>
+            <option value="assim">Assimetria focal na mamografia</option>
+            <option value="tomo">Visto só na tomossíntese</option>
+            <option value="rm">Visto só na ressonância</option>
+            <option value="palp">Lesão palpável com suspeita clínica</option>
+            <option value="axila">Linfonodo axilar suspeito</option>
+            <option value="paaf">Nódulo BI-RADS 3 antes dos 30 anos, ou cisto simples ou complicado</option>
+          </select></div>
+        <div id="l-us-sub" class="oculto">
+          <div class="campo"><label for="bx-tipo">No ultrassom, a lesão é</label>
+            <select id="bx-tipo" class="lg"><option value="solido">Nódulo sólido</option><option value="misto">Lesão mista sólida e cística</option><option value="intraductal">Lesão intraductal polipoide (suspeita de papiloma)</option></select></div>
+          <div class="campo" id="l-tam"><span class="rot">Tamanho do nódulo</span>
+            <div class="seg"><label><input type="radio" name="tam" value="lt1"> Menor que 1 cm</label><label><input type="radio" name="tam" value="ge1"> 1 cm ou mais</label></div></div>
+          <div class="campo oculto" id="l-comp"><span class="rot">Componente sólido</span>
+            <div class="seg"><label><input type="radio" name="comp" value="lt1"> Menor que 1 cm</label><label><input type="radio" name="comp" value="ext"> Extenso</label></div></div>
+        </div>
+        <h3>Para o pedido</h3>
+        <div class="campo"><span class="rot">Mama</span>
+          <div class="seg"><label><input type="radio" name="lado" value="direita"> Direita</label><label><input type="radio" name="lado" value="esquerda"> Esquerda</label></div></div>
+        <div class="campo"><label for="pos">Posição<small>hora do relógio ou quadrante, como no laudo</small></label><input id="pos" type="text" placeholder="ex.: 10 h"></div>
+        <div class="campo"><label for="distm">Distância do mamilo (cm)</label><input id="distm" type="text" inputmode="decimal"></div>
+        <div class="campo"><label for="tamcm">Tamanho (cm)</label><input id="tamcm" type="text" inputmode="decimal"></div>
+        <div class="campo"><label for="dexame">Data do exame</label><input id="dexame" type="text" placeholder="dd/mm/aaaa"></div>
+      </section>
+
+      <section class="painel">
+        <h2>Resultado</h2>
+        <div id="res"><p class="res-vazio">Escolha a categoria BI-RADS ou marque o achado.</p></div>
+        <div id="bx"></div>
+        <div id="ped"></div>
+        <div id="rast"></div>
+        <div class="botoes">
+          <button type="button" class="pri" id="copiar">Copiar o resumo para o prontuário</button>
+          <button type="button" id="copiarped">Copiar o pedido</button>
+          <button type="button" id="limpar">Limpar</button>
+        </div>
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <p class="aviso">Nada do que você digita sai do seu aparelho: a conta é feita na própria página e não fica gravada.</p>
+      </section>
+    </div>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>As categorias BI-RADS</h2>
+      <table class="tab">
+        <tr><th>Categoria</th><th>Significado</th><th>Risco de câncer</th><th>Conduta</th></tr>
+        <tr><td>0</td><td>Avaliação incompleta</td><td>Não se aplica</td><td>Imagem adicional ou comparação com exames anteriores</td></tr>
+        <tr><td>1</td><td>Negativo</td><td>Praticamente 0%</td><td>Rastreamento de rotina</td></tr>
+        <tr><td>2</td><td>Achado benigno</td><td>Praticamente 0%</td><td>Rastreamento de rotina</td></tr>
+        <tr><td>3</td><td>Achado provavelmente benigno</td><td>Acima de 0% e até 2%</td><td>Controle em curto intervalo (6 meses) ou vigilância continuada</td></tr>
+        <tr><td>4</td><td>Suspeito</td><td>Acima de 2% e abaixo de 95%</td><td>Diagnóstico histológico (biópsia)</td></tr>
+        <tr><td>4A</td><td>Baixa suspeita</td><td>Acima de 2% e até 10%</td><td>Biópsia</td></tr>
+        <tr><td>4B</td><td>Suspeita moderada</td><td>Acima de 10% e até 50%</td><td>Biópsia</td></tr>
+        <tr><td>4C</td><td>Alta suspeita</td><td>Acima de 50% e abaixo de 95%</td><td>Biópsia</td></tr>
+        <tr><td>5</td><td>Altamente sugestivo de malignidade</td><td>95% ou mais</td><td>Biópsia</td></tr>
+        <tr><td>6</td><td>Malignidade já comprovada por biópsia</td><td>Não se aplica</td><td>Excisão cirúrgica quando clinicamente apropriado</td></tr>
+      </table>
+      <p class="fonte">ACR BI-RADS Atlas, 5ª edição (2013). No Brasil, o laudo segue o BI-RADS do ACR traduzido pelo Colégio Brasileiro de Radiologia, que é também o modelo do Siscan. O manual BI-RADS v2025 do ACR (dezembro de 2025) manteve as categorias e as faixas de risco; mudou a escrita da categoria 0 (separada em "precisa de imagem adicional" e "precisa de exame anterior para comparação") e a conduta da categoria 6 ("seguimento com cirurgião e/ou oncologista e tratamento local definitivo, em geral cirurgia, quando clinicamente apropriado"). Nas fichas-resumo do v2025, a subdivisão 4A, 4B e 4C aparece na mamografia; as de ultrassom e de ressonância listam só a categoria 4.</p>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Qual biópsia para cada achado</h2>
+      <table class="tab">
+        <tr><th>Achado</th><th>Guia</th><th>Método</th></tr>
+        <tr><td>Lesão palpável com suspeita clínica</td><td>Ultrassom, de preferência</td><td>Core biópsia imediata, sem atrasar o diagnóstico</td></tr>
+        <tr><td>Nódulo suspeito de 1 cm ou mais</td><td>Ultrassom, sempre que a lesão aparece nele</td><td>Core biópsia</td></tr>
+        <tr><td>Nódulo suspeito menor que 1 cm</td><td>Ultrassom</td><td>Core ou vácuo, conforme o caso</td></tr>
+        <tr><td>Lesão mista sólida e cística</td><td>Ultrassom</td><td>Vácuo, se o componente sólido for menor que 1 cm; core ou vácuo, se for extenso</td></tr>
+        <tr><td>Lesão intraductal polipoide</td><td>Ultrassom</td><td>Vácuo, se disponível</td></tr>
+        <tr><td>Calcificações vistas só na mamografia</td><td>Estereotaxia</td><td>Vácuo, sempre que disponível</td></tr>
+        <tr><td>Distorção arquitetural ou provável cicatriz radiada</td><td>Tomobiópsia; sem ela, estereotaxia</td><td>Vácuo, mais acurada que a core</td></tr>
+        <tr><td>Assimetria focal na mamografia</td><td>Tomobiópsia; sem ela, estereotaxia</td><td>A fonte define só o guia</td></tr>
+        <tr><td>Lesão vista só na tomossíntese</td><td>Tomobiópsia</td><td>A fonte define só o guia</td></tr>
+        <tr><td>Lesão vista só na ressonância</td><td>Procurar antes no ultrassom, na mamografia com compressão localizada e na tomossíntese; sem achar, ressonância</td><td>Biópsia guiada pelo método que achar a lesão</td></tr>
+        <tr><td>Linfonodo axilar suspeito</td><td>Ultrassom</td><td>PAAF ou core, conforme o caso</td></tr>
+        <tr><td>Nódulo BI-RADS 3 antes dos 30 anos; cisto simples ou complicado</td><td>Ultrassom</td><td>PAAF, se a paciente quiser ou se o médico indicar</td></tr>
+      </table>
+      <p class="fonte">Febrasgo Position Statement nº 4 (2023). Core biópsia usa agulhas de 14 G a 18 G; a biópsia a vácuo, de 7 G a 12 G. Lesão de potencial maligno incerto (B3) ou core inconclusiva: excisão assistida a vácuo (retirada de toda a lesão ou de mais de 4 g de tecido). Biópsia cirúrgica, incisional ou excisional, fica para a discordância entre clínica, imagem e patologia ou quando a técnica percutânea não pode ser feita. O PCDT de câncer de mama do Ministério da Saúde (2026) recomenda a biópsia preferencialmente percutânea, feita por mastologista ou radiologista, com a técnica escolhida pelo tamanho, pelas características e pela localização da lesão e pelos recursos disponíveis.</p>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>Ministério da Saúde e Febrasgo, CBR e SBM: o que muda</h2>
+      <table class="tab">
+        <tr><th>Situação</th><th>Ministério da Saúde e INCA</th><th>Febrasgo, CBR e SBM (2023, reafirmado em 2025)</th></tr>
+        <tr><td>40 a 49 anos, risco habitual</td><td>Sem rastreamento populacional. Mamografia sob demanda, sem periodicidade definida, depois de conversar sobre riscos e benefícios (Nota Técnica nº 626/2025). A Lei nº 15.284/2025 garante o exame a partir dos 40 anos.</td><td>Mamografia anual</td></tr>
+        <tr><td>50 a 74 anos, risco habitual</td><td>Mamografia a cada 2 anos (até 2025 o limite era 69 anos; mantido no PCDT de 2026)</td><td>Mamografia anual</td></tr>
+        <tr><td>75 anos ou mais</td><td>Sob demanda; decisão ponderada pelas comorbidades e pela expectativa de vida</td><td>Manter se a expectativa de vida for de pelo menos 7 anos</td></tr>
+        <tr><td>Mamas densas</td><td>Sem recomendação específica</td><td>Considerar ultrassom anual junto da mamografia; na mama extremamente densa, considerar ressonância a cada 2 anos</td></tr>
+        <tr><td>Tomossíntese</td><td>Sem recomendação específica</td><td>Considerar quando disponível</td></tr>
+        <tr><td>Alto risco</td><td>Sem protocolo de rastreamento para esse grupo: o PCDT de câncer de mama (outubro de 2026) diz que o tema será tratado em diretriz específica. Até lá, a portadora de variante patogênica em BRCA1 ou BRCA2 e os familiares de 1º grau ficam em seguimento individualizado no serviço de oncologia habilitado, com os exames de imagem definidos pela equipe.</td><td>Ressonância e mamografia anuais, com idade de início por grupo (BRCA1, TP53, BRCA2, história familiar, radioterapia, atipia, câncer prévio)</td></tr>
+      </table>
+      <div class="diverge"><b>A diferença na prática.</b>
+        <ul>
+          <li>Mulher de 45 anos, risco habitual, pede mamografia: pelo SUS ela tem direito ao exame, sob demanda, depois de ouvir prós e contras (mais falso-positivo, sobretudo na mama densa). Pelas sociedades, a recomendação é fazer todo ano.</li>
+          <li>De 50 a 74 anos o rastreamento é consenso. Muda o intervalo: 2 anos no Ministério, 1 ano nas sociedades.</li>
+          <li>No alto risco, a única recomendação brasileira publicada com idade de início e exame é a das sociedades. O Ministério define risco elevado de outro jeito (parente de 1º grau com câncer de mama antes dos 50 anos, bilateral ou de ovário; câncer de mama masculino na família; lesão proliferativa com atipia ou neoplasia lobular in situ; câncer de mama prévio) e deixa o seguimento de quem tem BRCA com a equipe do serviço habilitado.</li>
+          <li>BI-RADS 3: o ACR indica controle em 6 meses ou vigilância continuada; a Febrasgo detalha controle a cada 6 meses no primeiro ano e, depois, anual.</li>
+          <li>Em qualquer idade e em qualquer categoria BI-RADS, sinal ou sintoma suspeito é investigação diagnóstica, não rastreamento.</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="tool-colophon">Fontes: American College of Radiology. ACR BI-RADS Atlas: Breast Imaging Reporting and Data System, 5ª edição, 2013. American College of Radiology. ACR BI-RADS v2025 Manual: What's New e Summary Forms de mamografia, ultrassom e ressonância, 2025 (<a href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS" target="_blank" rel="noopener">ACR</a>). Andrade AV et al. Accurate diagnosis of breast lesions. Febrasgo Position Statement nº 4, abril de 2023. Rev Bras Ginecol Obstet 2023;45(4) (<a href="https://doi.org/10.1055/s-0043-1769468" target="_blank" rel="noopener">DOI</a>). Jales RM et al. Cysts within otherwise probably benign solid breast masses and the risk of malignancy. Rev Bras Ginecol Obstet 2016;38(4) (<a href="https://doi.org/10.1055/s-0036-1582398" target="_blank" rel="noopener">DOI</a>). Ministério da Saúde. Portaria Conjunta SAES/SCTIE nº 106, de 20 de outubro de 2026: Protocolo Clínico e Diretrizes Terapêuticas do câncer de mama (<a href="https://www.gov.br/saude/pt-br/assuntos/pcdt/c/cancer-de-mama" target="_blank" rel="noopener">Ministério da Saúde</a>). Ministério da Saúde. Nota Técnica nº 626/2025-CGCAN/DECAN/SAES/MS: acesso ao exame de mamografia no SUS, 2025 (<a href="https://ninho.inca.gov.br/jspui/handle/123456789/17713" target="_blank" rel="noopener">INCA</a>). Ministério da Saúde. Agora Tem Especialistas, Outubro Rosa: apresentação, outubro de 2025. Brasil. Lei nº 15.284, de 2025, que altera a Lei nº 11.664/2008. Instituto Nacional de Câncer. Parâmetros técnicos para detecção precoce do câncer de mama, 2023. Urban LABD et al. Recomendações do Colégio Brasileiro de Radiologia e Diagnóstico por Imagem, da Sociedade Brasileira de Mastologia e da Federação Brasileira das Associações de Ginecologia e Obstetrícia para o rastreamento do câncer de mama no Brasil. Radiol Bras 2023;56(4), publicado também na Rev Bras Ginecol Obstet 2023;45(8) (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10567087/" target="_blank" rel="noopener">PMC</a>). Comissão Nacional de Mamografia (CBR, SBM e Febrasgo). Nota técnica sobre o rastreamento do câncer de mama no Brasil, janeiro de 2025. Ferramenta de apoio à decisão; a estimativa pelos descritores não substitui o laudo do radiologista, a leitura das fontes nem o julgamento clínico.</p>
+  </div>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span><span data-sem-cupom-go>Conheça os </span><span data-cupom-go style="display:none">Cupom <b>GODEPLANTAO</b> nos </span><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+// <nucleo>
+// Núcleo: categorias do ACR BI-RADS (5ª edição e fichas-resumo v2025), estimativa pelos descritores (léxico ACR v2025; critério da categoria 3 no ultrassom e cisto de 3 mm: Jales et al., RBGO 2016),
+// biópsia por achado (Febrasgo Position Statement nº 4, 2023; PCDT câncer de mama 2026; INCA 2023, nomes e códigos Sigtap) e rastreamento pelo risco (MS: Nota Técnica 626/2025 e PCDT 2026; Febrasgo, CBR e SBM 2023).
+const MAMA = (function(){
+  const EX = {mmg:'na mamografia', us:'no ultrassom', rm:'na ressonância'};
+  const CAT = {
+    '0': {sig:'Avaliação incompleta', risco:'Não se aplica', cond:'Completar com imagem adicional ou comparar com exames anteriores. Só depois a categoria é definitiva.', cls:'atn'},
+    '1': {sig:'Negativo', risco:'Praticamente 0%', cond:'Rastreamento de rotina, conforme a idade e o risco (veja abaixo).', cls:'ok'},
+    '2': {sig:'Achado benigno', risco:'Praticamente 0%', cond:'Rastreamento de rotina, conforme a idade e o risco (veja abaixo).', cls:'ok'},
+    '3': {sig:'Achado provavelmente benigno', risco:'Acima de 0% e até 2%', cond:'Controle em curto intervalo (6 meses) ou vigilância continuada com o mesmo exame.', cls:'atn'},
+    '4': {sig:'Suspeito', risco:'Acima de 2% e abaixo de 95%', cond:'Diagnóstico histológico: biópsia.', cls:'alt'},
+    '4A':{sig:'Baixa suspeita de malignidade', risco:'Acima de 2% e até 10%', cond:'Diagnóstico histológico: biópsia.', cls:'alt'},
+    '4B':{sig:'Suspeita moderada de malignidade', risco:'Acima de 10% e até 50%', cond:'Diagnóstico histológico: biópsia.', cls:'alt'},
+    '4C':{sig:'Alta suspeita de malignidade', risco:'Acima de 50% e abaixo de 95%', cond:'Diagnóstico histológico: biópsia.', cls:'alt'},
+    '5': {sig:'Altamente sugestivo de malignidade', risco:'95% ou mais', cond:'Diagnóstico histológico: biópsia.', cls:'alt'},
+    '6': {sig:'Malignidade já comprovada por biópsia', risco:'Não se aplica', cond:'Excisão cirúrgica quando clinicamente apropriado (no BI-RADS v2025: seguimento com cirurgião e/ou oncologista e tratamento local definitivo, em geral cirurgia).', cls:'inf'}
+  };
+  const DIV3 = 'BI-RADS 3: o ACR indica controle em 6 meses ou vigilância continuada (12 meses no ultrassom e na ressonância); a Febrasgo (2023) detalha controle a cada 6 meses no primeiro ano e, depois, anual.';
+  function birads(exame, cat, clin){
+    const c = CAT[cat]; if (!c || !EX[exame]) return null;
+    const notas = [];
+    if ((exame === 'rm' || exame === 'us') && /^4[ABC]$/.test(cat)) notas.push('Nas fichas-resumo do BI-RADS v2025, a subdivisão 4A, 4B e 4C aparece na mamografia; as de ultrassom e de ressonância listam só a categoria 4. A conduta é a mesma: biópsia.');
+    if (cat === '6' && exame === 'mmg') notas.push('No Siscan, a categoria 6 é usada só na mamografia diagnóstica, quando a mulher já tem o diagnóstico de câncer.');
+    if (clin && ['1','2','3'].indexOf(cat) >= 0) notas.push('Achado clínico suspeito com imagem categoria ' + cat + ': o exame clínico manda. É caso de investigação diagnóstica e encaminhamento, e o INCA indica biópsia para a alta suspeita clínica com BI-RADS 3.');
+    if (clin && cat === '0') notas.push('Achado clínico suspeito: priorize a complementação, que é diagnóstica e não de rastreamento.');
+    if (/^4[ABC]?$|^5$/.test(cat)) notas.push('Depois da biópsia, confira a concordância entre a clínica, a imagem e o resultado histológico.');
+    return {exame:EX[exame], cat, sig:c.sig, risco:c.risco, cond:c.cond, cls:c.cls, notas, div: cat === '3' ? DIV3 : ''};
+  }
+
+  // Estimativa pelos descritores. Devolve {cat:'2'|'3'|'0'|'4+'|'rad', tit, motivo, bx, via, sub, texto}
+  const CALC_BEN = {pele:'de pele', vascular:'vascular', grosseira:'grosseira', bastao:'em bastão', redonda:'redonda', anelar:'anelar', camadas:'em camadas', sutura:'de sutura'};
+  const CALC_SUS = {amorfa:'amorfa', 'grossa-het':'grosseira heterogênea', pleo:'pleomórfica fina', linear:'linear fina ou linear fina ramificada'};
+  const CALC_PL = {pele:'de pele', vascular:'vasculares', grosseira:'grosseiras', bastao:'em bastão', redonda:'redondas', anelar:'anelares', camadas:'em camadas', sutura:'de sutura'};
+  const NOME = {oval:'oval', lobulada:'lobulado', redonda:'redondo', irregular:'irregular', circunscrita:'margem circunscrita', obscurecida:'margem obscurecida', indistinta:'margem indistinta', espiculada:'margem espiculada', angular:'margem angular', microlobulada:'margem microlobulada', paralela:'paralelo à pele', naoparalela:'não paralelo', hipo:'hipoecoico', iso:'isoecoico', hiper:'hiperecoico', het:'heterogêneo', misto:'misto sólido e cístico'};
+  function estimar(d){
+    const R = (cat, tit, motivo, o) => Object.assign({cat, tit, motivo, bx:cat === '4+', via:'', sub:'', texto:''}, o || {});
+    if (d.exame === 'rm') return R('rad', 'Sem estimativa na ressonância', 'Na ressonância, a categoria depende também do realce de fundo e da cinética de realce, e a ferramenta não estima. Peça a categoria ao radiologista. Se a lesão for suspeita e só aparecer na ressonância, veja abaixo como localizar e biopsiar.', {via:'rm', texto:'achado na ressonância'});
+    if (d.exame === 'mmg'){
+      if (d.achado === 'nodulo'){
+        if (!d.mforma || !d.mmargem) return null;
+        const txt = 'nódulo ' + NOME[d.mforma] + ', ' + NOME[d.mmargem] + (d.mdens === 'gordura' ? ', com gordura' : '');
+        if (d.mdens === 'gordura') return R('2', 'Provável 2: achado benigno', 'Nódulo com gordura: o ACR coloca nesse grupo o cisto oleoso, o lipoma, a galactocele e o hamartoma, que são achados benignos.', {texto:txt});
+        if (d.mforma === 'irregular' || d.mmargem === 'indistinta' || d.mmargem === 'espiculada'){
+          const m = []; if (d.mforma === 'irregular') m.push('forma irregular'); if (d.mmargem === 'indistinta') m.push('margem indistinta'); if (d.mmargem === 'espiculada') m.push('margem espiculada');
+          return R('4+', 'Provável 4 ou mais: suspeito', 'Descritores do lado suspeito do léxico do ACR, que ordena os termos do menos para o mais suspeito: ' + m.join(', ') + '. Faça o ultrassom para ver a lesão e guiar a biópsia.', {via:'us', sub:'solido', texto:txt});
+        }
+        if (d.mmargem === 'obscurecida') return R('0', 'Provável 0: precisa de complementação', 'Margem obscurecida: 25% ou mais da margem está escondida pelo tecido ao redor. Antes da categoria final, faça imagem adicional (incidências complementares e ultrassom).', {via:'us', texto:txt});
+        return R('0', 'Provável 0: a categoria sai do ultrassom', 'Nódulo circunscrito e sem gordura na mamografia: o ultrassom mostra se é cisto ou sólido e define a categoria. No fluxo do INCA para nódulo, a mamografia sem categoria 4 ou 5 segue para o ultrassom.', {via:'us', texto:txt});
+      }
+      if (d.achado === 'calc'){
+        if (!d.cmorf) return null;
+        const dist = d.cdist ? ', distribuição ' + d.cdist : '';
+        if (CALC_BEN[d.cmorf]) return R('2', 'Provável 2: achado benigno', 'Calcificação ' + CALC_BEN[d.cmorf] + ': o ACR lista entre as tipicamente benignas.', {texto:'calcificações ' + CALC_PL[d.cmorf] + dist});
+        return R('4+', 'Provável 4 ou mais: suspeito', 'Calcificação ' + CALC_SUS[d.cmorf] + ': o ACR lista entre as de morfologia suspeita. A distribuição também entra no laudo e no pedido.', {via:'calc', texto:'calcificações de morfologia ' + CALC_SUS[d.cmorf] + dist});
+      }
+      if (d.achado === 'dist'){
+        if (d.distcir) return R('rad', 'Categoria com o radiologista', 'Distorção no local de cirurgia ou trauma: o ACR lembra que a cicatriz pode ter aspecto suspeito, com distorção e até margem espiculada. Compare com os exames anteriores e com a história.', {via:'dist', texto:'distorção arquitetural em local de cirurgia ou trauma prévio'});
+        return R('rad', 'Categoria com o radiologista; a fonte indica biópsia', 'Distorção arquitetural sem cirurgia ou trauma no local. A Febrasgo trata a distorção como lesão a biopsiar e diz como (veja a biópsia abaixo). Confirme a categoria no laudo.', {bx:true, via:'dist', texto:'distorção arquitetural, sem cirurgia ou trauma prévio no local'});
+      }
+      if (d.achado === 'assim'){
+        if (!d.astipo) return null;
+        if (d.astipo === 'uma') return R('0', 'Provável 0: precisa de complementação', 'Assimetria vista em uma só incidência: o ACR diz que muitas vezes é superposição de estruturas normais. Faça incidências adicionais ou tomossíntese antes da categoria final.', {texto:'assimetria vista em uma só incidência'});
+        if (d.astipo === 'global') return R('rad', 'Categoria com o radiologista', 'Assimetria global: pela definição do ACR, não tem nódulo, distorção nem calcificação suspeita. Correlacione com o exame clínico; achado palpável no mesmo local pede investigação.', {texto:'assimetria global'});
+        if (d.asnova) return R('rad', 'Categoria com o radiologista; a fonte indica biópsia', 'Assimetria focal nova ou mais evidente: o ACR diz que deve ser vista com suspeita. A Febrasgo diz como biopsiar (veja abaixo). Confirme a categoria no laudo.', {bx:true, via:'assim', texto:'assimetria focal nova ou mais evidente que no exame anterior'});
+        return R('rad', 'Categoria com o radiologista', 'Assimetria focal sem mudança: compare com os exames anteriores; a categoria fica com o radiologista.', {via:'assim', texto:'assimetria focal'});
+      }
+    }
+    if (d.achado === 'lnf'){
+      if (!d.lnf) return null;
+      if (d.lnf === 'normal') return R('2', 'Provável 2: achado benigno', 'Linfonodo em forma de rim, com hilo gorduroso: aspecto normal pelo ACR.', {texto:'linfonodo de aspecto normal'});
+      return R('rad', 'Categoria com o radiologista; a fonte indica investigação', 'Linfonodo arredondado, sem hilo gorduroso ou com cortical espessada: aspecto anormal pelo ACR. Na axila, a Febrasgo indica PAAF ou core biópsia.', {bx:true, via:'axila', texto:'linfonodo de aspecto anormal (arredondado, sem hilo gorduroso ou com cortical espessada)'});
+    }
+    if (d.exame === 'mmg' && d.achado === 'ducto'){
+      if (!d.ducto) return null;
+      if (d.ducto === 'mult') return R('2', 'Provável 2: achado benigno', 'Múltiplos ductos dilatados: o BI-RADS v2025 considera achado tipicamente benigno.', {texto:'múltiplos ductos dilatados'});
+      if (d.ductook) return R('2', 'Provável 2: achado benigno', 'Ducto dilatado solitário em mulher sem sintoma, sem outro achado suspeito e fora do exame basal: o BI-RADS v2025 permite considerar benigno.', {texto:'ducto dilatado solitário'});
+      return R('0', 'Provável 0: precisa de complementação', 'Ducto dilatado solitário no exame basal, com sintoma ou com outro achado suspeito: o BI-RADS v2025 indica imagem adicional, que pode levar à biópsia.', {via:'us', texto:'ducto dilatado solitário'});
+    }
+    if (d.exame === 'us'){
+      if (d.achado === 'cisto') return R('2', 'Provável 2: achado benigno', 'Cisto simples (circunscrito, oval ou redondo, anecoico, de parede fina, muitas vezes com reforço posterior): o ACR lista como caso especial, de diagnóstico próprio. A Febrasgo aceita PAAF se a paciente quiser ou se o médico indicar.', {via:'paaf', texto:'cisto simples'});
+      if (d.achado === 'micro') return R('rad', 'Categoria com o radiologista', 'Microcistos agrupados, com septos finos e sem componente sólido: caso especial do ACR.', {texto:'microcistos agrupados'});
+      if (d.achado === 'complicado') return R('rad', 'Categoria com o radiologista', 'Cisto complicado (ecos internos finos e homogêneos): caso especial do ACR. A Febrasgo aceita PAAF se a paciente quiser ou se o médico indicar.', {via:'paaf', texto:'cisto complicado'});
+      if (d.achado === 'naonod') return R('rad', 'Categoria com o radiologista', 'Lesão não nodular: achado novo do BI-RADS v2025, sem margem nem forma definidas. Se for suspeita, a biópsia é guiada pelo ultrassom.', {via:'us', texto:'lesão não nodular'});
+      if (d.achado === 'intraductal') return R('rad', 'Categoria com o radiologista; a fonte indica biópsia', 'Lesão intraductal polipoide (suspeita de papiloma): a Febrasgo indica a biópsia a vácuo como método diagnóstico, se disponível.', {bx:true, via:'us', sub:'intraductal', texto:'lesão intraductal polipoide'});
+      if (d.achado === 'nodulo'){
+        if (!d.uforma || !d.uorient || !d.umargem || !d.ueco) return null;
+        const txt = 'nódulo ' + NOME[d.uforma] + ', ' + NOME[d.uorient] + ', ' + NOME[d.umargem] + ', ' + NOME[d.ueco] + (d.ucisto3 ? ', com cisto interno de 3 mm ou mais' : '');
+        if (d.ueco === 'misto') return R('4+', 'Provável 4 ou mais: suspeito', 'Nódulo misto sólido e cístico: categoria 4, com indicação de biópsia (Jales e colaboradores, RBGO 2016, com base no ACR). No BI-RADS v2025, o que importa é o componente sólido.', {via:'us', sub:'misto', texto:txt});
+        const m = [];
+        if (d.uforma === 'irregular') m.push('forma irregular');
+        if (d.uorient === 'naoparalela') m.push('orientação não paralela');
+        if (d.umargem !== 'circunscrita') m.push(NOME[d.umargem] + (d.umargem === 'espiculada' ? ' (o ACR descreve como sinal frequente de malignidade)' : ''));
+        if (m.length) return R('4+', 'Provável 4 ou mais: suspeito', 'Descritores do lado suspeito do léxico do ACR, que ordena os termos do menos para o mais suspeito: ' + m.join(', ') + '.', {via:'us', sub:'solido', texto:txt});
+        if (d.uforma === 'oval' && d.uorient === 'paralela' && d.umargem === 'circunscrita' && d.ueco === 'hipo'){
+          if (d.ucisto3) return R('4+', 'Provável 4: suspeito', 'Nódulo com as demais características provavelmente benignas, mas com cisto interno de 3 mm ou mais: categoria 4 (Jales e colaboradores, RBGO 2016).', {via:'us', sub:'solido', texto:txt});
+          return R('3', 'Provável 3: provavelmente benigno', 'Oval, circunscrito, paralelo à pele e hipoecoico: é o conjunto que as fontes classificam como categoria 3 (Jales e colaboradores, RBGO 2016, com base no ACR). Cisto interno menor que 3 mm não muda a categoria.', {via:'paaf', texto:txt});
+        }
+        return R('rad', 'Categoria com o radiologista', 'Sem descritor suspeito, mas fora do conjunto oval, circunscrito, paralelo e hipoecoico que as fontes usam para a categoria 3 (por exemplo, forma lobulada ou redonda, ou outra ecogenicidade).', {texto:txt});
+      }
+    }
+    return null;
+  }
+
+  // Biópsia por achado (Febrasgo Position Statement nº 4, 2023). b: {via, sub, tam, comp}
+  function biopsia(b){
+    const o = {metodo:'', guia:'', det:[], sus:[]};
+    const SUS_CORE = 'Punção de mama por agulha grossa (02.01.01.060-7) e Exame anatomopatológico de mama, biópsia (02.03.02.006-5)';
+    const SUS_CIT = 'Exame citopatológico de mama (02.03.01.004-3)';
+    const SUS_VAC = 'A biópsia a vácuo não está entre os procedimentos do Sigtap listados pelo INCA; confirme como o serviço de referência registra. O material vai para Exame anatomopatológico de mama, biópsia (02.03.02.006-5)';
+    switch (b.via){
+      case 'palp':
+        o.metodo = 'Core biópsia, sem atrasar o diagnóstico'; o.guia = 'ultrassom, de preferência';
+        o.det.push('Lesão palpável com suspeita clínica: core biópsia imediata, de preferência guiada por ultrassom.'); o.sus.push(SUS_CORE); break;
+      case 'us':
+        o.guia = 'ultrassom';
+        o.det.push('Sempre que a lesão aparece no ultrassom, ele é o guia de escolha.');
+        if (b.sub === 'intraductal'){ o.metodo = 'Biópsia a vácuo, se disponível'; o.det.push('Lesão intraductal polipoide (suspeita de papiloma): a biópsia a vácuo é o método diagnóstico indicado.'); o.sus.push(SUS_VAC); }
+        else if (b.sub === 'misto'){
+          if (b.comp === 'lt1'){ o.metodo = 'Biópsia a vácuo'; o.det.push('Lesão mista com componente sólido menor que 1 cm: vácuo, de preferência.'); o.sus.push(SUS_VAC); }
+          else if (b.comp === 'ext'){ o.metodo = 'Core biópsia ou biópsia a vácuo'; o.det.push('Lesão mista com componente sólido extenso: core ou vácuo, conforme a disponibilidade e o grau de suspeita.'); o.sus.push(SUS_CORE); }
+          else { o.metodo = 'Vácuo ou core, pelo tamanho do componente sólido'; o.det.push('Informe o tamanho do componente sólido: menor que 1 cm pede vácuo, de preferência; extenso, core ou vácuo.'); }
+        } else {
+          if (b.tam === 'ge1'){ o.metodo = 'Core biópsia'; o.det.push('Nódulo suspeito de 1 cm ou mais: a core biópsia é o método preferido.'); o.sus.push(SUS_CORE); }
+          else if (b.tam === 'lt1'){ o.metodo = 'Core biópsia ou biópsia a vácuo'; o.det.push('Nódulo menor que 1 cm: core ou vácuo, conforme o caso.'); o.sus.push(SUS_CORE); }
+          else { o.metodo = 'Core biópsia (ou vácuo, no nódulo menor que 1 cm)'; o.det.push('Informe o tamanho: de 1 cm ou mais, core; menor que 1 cm, core ou vácuo, conforme o caso.'); o.sus.push(SUS_CORE); }
+        }
+        break;
+      case 'calc':
+        o.metodo = 'Biópsia a vácuo'; o.guia = 'estereotaxia';
+        o.det.push('Calcificações vistas só na mamografia: biópsia a vácuo guiada por estereotaxia é o método de escolha, sempre que disponível.'); o.sus.push(SUS_VAC); break;
+      case 'dist':
+        o.metodo = 'Biópsia a vácuo'; o.guia = 'tomossíntese (tomobiópsia); sem ela, estereotaxia';
+        o.det.push('Distorção arquitetural ou provável cicatriz radiada: a biópsia a vácuo é mais acurada que a core.'); o.sus.push(SUS_VAC); break;
+      case 'assim':
+        o.metodo = 'Biópsia percutânea (a fonte define o guia, não o tipo de agulha)'; o.guia = 'tomossíntese (tomobiópsia); sem ela, estereotaxia';
+        o.det.push('Assimetria focal vista na mamografia: o guia de escolha é a tomobiópsia e, sem ela, a estereotaxia.'); o.sus.push(SUS_CORE); break;
+      case 'tomo':
+        o.metodo = 'Biópsia percutânea (a fonte define o guia, não o tipo de agulha)'; o.guia = 'tomossíntese (tomobiópsia)';
+        o.det.push('Lesão vista só na tomossíntese: abordar por tomobiópsia.'); o.sus.push(SUS_CORE); break;
+      case 'rm':
+        o.metodo = 'Biópsia guiada pelo método que achar a lesão'; o.guia = 'ultrassom de segunda olhada; se não achar, ressonância';
+        o.det.push('Primeiro, ultrassom de segunda olhada para tentar achar a lesão. Mamografia com compressão localizada e magnificação também ajuda, sobretudo no realce não nodular, e a tomossíntese de segunda olhada aumenta muito a localização.');
+        o.det.push('Se nenhum outro método mostrar a lesão, a biópsia é guiada por ressonância. Serviço que oferece ressonância de rastreamento precisa ter biópsia guiada por ressonância, própria ou referenciada; a alternativa é a marcação pré-operatória para biópsia cirúrgica. Não se faz tratamento sem saber a natureza da lesão.');
+        break;
+      case 'axila':
+        o.metodo = 'PAAF ou core biópsia'; o.guia = 'ultrassom';
+        o.det.push('Linfonodo axilar suspeito: PAAF ou core, conforme a indicação, a localização do linfonodo e a experiência de quem faz o exame.'); o.sus.push(SUS_CIT); o.sus.push(SUS_CORE); break;
+      case 'paaf':
+        o.metodo = 'PAAF, se a paciente quiser ou se o médico indicar'; o.guia = 'ultrassom';
+        o.det.push('Nódulo BI-RADS 3 antes dos 30 anos, ou cisto simples ou complicado: a citologia por PAAF é bem indicada quando, por motivo clínico ou preocupação da paciente, se quer um procedimento. Sem isso, o nódulo BI-RADS 3 segue em controle a cada 6 meses no primeiro ano e, depois, anual.'); o.sus.push(SUS_CIT); break;
+      default: return null;
+    }
+    return o;
+  }
+  const DEPOIS = [
+    'Confira a concordância entre clínica, imagem e patologia. Na discordância, reveja o caso e considere nova biópsia; no fluxo do INCA, resultado indeterminado, discordante ou suspeito segue para biópsia cirúrgica.',
+    'Lesão de potencial maligno incerto (B3) ou core inconclusiva: excisão assistida a vácuo (retirada de toda a lesão ou de mais de 4 g de tecido).',
+    'Biópsia cirúrgica, incisional ou excisional, só na discordância ou quando a técnica percutânea não pode ser feita (sem acesso ou contraindicação técnica, como risco de pneumotórax).',
+    'Carcinoma confirmado: imuno-histoquímica com receptor de estrogênio, receptor de progesterona, HER2 e Ki-67.'
+  ];
+
+  // e: {idade, risco, rel (idade do parente), rtid (idade na radioterapia), atip:'lt20'|'ge20', trat:'conserv'|'mastec', ca50, densa, extrema}
+  function rastreio(e){
+    const out = {erros:[], ms:[], soc:[], dif:[]};
+    const id = e.idade;
+    if (!(id >= 18 && id <= 100)){ out.erros.push('Informe a idade da paciente.'); return out; }
+    const r = e.risco || 'habitual';
+    // Ministério da Saúde
+    if (r === 'habitual'){
+      if (id < 40) out.ms.push('Sem rastreamento nesta idade. Mamografia ou ultrassom só para investigar sinal ou sintoma.');
+      else if (id < 50) out.ms.push('Sem rastreamento populacional de 40 a 49 anos. Mamografia de rastreamento sob demanda, sem periodicidade definida, depois de orientar riscos e benefícios (Nota Técnica nº 626/2025). A Lei nº 15.284/2025 garante o exame a partir dos 40 anos.');
+      else if (id <= 74) out.ms.push('Mamografia de rastreamento a cada 2 anos (rastreamento populacional de 50 a 74 anos).');
+      else out.ms.push('Acima de 74 anos, mamografia sob demanda, depois de orientar riscos e benefícios; decisão ponderada pelas comorbidades e pela expectativa de vida.');
+    } else {
+      out.ms.push('O Ministério considera risco elevado: parente de 1º grau com câncer de mama antes dos 50 anos, bilateral ou de ovário em qualquer idade; câncer de mama masculino na família; lesão proliferativa com atipia ou neoplasia lobular in situ; câncer de mama prévio. Ainda não há protocolo do Ministério para o rastreamento desse grupo: o PCDT de câncer de mama (outubro de 2026) diz que ele será tratado em diretriz específica. Até lá, quem tem variante patogênica em BRCA1 ou BRCA2, e os familiares de 1º grau, seguem de forma individualizada no serviço de oncologia habilitado, com os exames de imagem definidos pela equipe.');
+      if (id >= 50 && id <= 74) out.ms.push('Pela idade, ela está na faixa do rastreamento populacional do Ministério (mamografia a cada 2 anos, de 50 a 74 anos).');
+    }
+    // Febrasgo, CBR e SBM 2023
+    const quando = (ini) => id >= ini ? 'já indicada (início aos ' + ini + ' anos)' : 'a partir dos ' + ini + ' anos';
+    if (r === 'habitual'){
+      if (id < 40) out.soc.push('Sem rastreamento nesta idade.');
+      else if (id <= 74) out.soc.push('Mamografia anual (40 a 74 anos).');
+      else out.soc.push('Mamografia anual se não houver comorbidade que reduza a expectativa de vida e se a expectativa for de pelo menos 7 anos.');
+      if (!e.densa) out.soc.push('Ultrassom e ressonância não são recomendados como rastreamento no risco habitual.');
+      if (id >= 40){
+        out.dif.push(id < 50 ? 'Sociedades: mamografia todo ano. Ministério: sem rastreamento populacional; exame sob demanda, depois de conversar.' : (id <= 74 ? 'Os dois rastreiam. Sociedades: todo ano. Ministério: a cada 2 anos.' : 'Os dois individualizam acima de 74 anos; as sociedades usam o corte de 7 anos de expectativa de vida.'));
+      }
+    }
+    if (r === 'brca1'){
+      out.soc.push('Ressonância anual: ' + quando(25) + '.');
+      out.soc.push('Mamografia anual: ' + quando(35) + '.');
+    }
+    if (r === 'tp53'){
+      out.soc.push('Ressonância anual: ' + quando(20) + '.');
+      out.soc.push('Mamografia anual: ' + quando(30) + '.');
+    }
+    if (r === 'brca2'){
+      out.soc.push('Ressonância anual: ' + quando(30) + '.');
+      out.soc.push('Mamografia anual: ' + quando(30) + '.');
+    }
+    if (r === 'familia'){
+      if (e.rel >= 15){ const ini = Math.max(30, e.rel - 10); out.soc.push('Ressonância e mamografia anuais: 10 anos antes da idade do diagnóstico do parente mais jovem, não antes dos 30. Para esta paciente: ' + quando(ini) + '.'); }
+      else out.soc.push('Ressonância e mamografia anuais, começando 10 anos antes da idade do diagnóstico do parente mais jovem, não antes dos 30 anos. Informe essa idade para calcular.');
+    }
+    if (r === 'rt'){
+      if (e.rtid >= 0 && e.rtid < 30 && e.rtid !== null){ const a8 = e.rtid + 8; out.soc.push('Ressonância anual: a partir do 8º ano após a radioterapia, não antes dos 25. Para esta paciente: ' + quando(Math.max(25, a8)) + '.'); out.soc.push('Mamografia anual: a partir do 8º ano após a radioterapia, não antes dos 30. Para esta paciente: ' + quando(Math.max(30, a8)) + '.'); }
+      else out.soc.push('Ressonância anual a partir do 8º ano após a radioterapia (não antes dos 25) e mamografia anual a partir do 8º ano (não antes dos 30). Informe a idade na radioterapia para calcular.');
+      out.soc.push('Ultrassom só se a ressonância não puder ser feita.');
+    }
+    if (r === 'atipia'){
+      if (e.atip === 'ge20'){ out.soc.push('Mamografia anual desde o diagnóstico, não antes dos 30: ' + quando(30) + '.'); out.soc.push('Ressonância anual desde o diagnóstico, não antes dos 25: ' + quando(25) + '. Ultrassom só se não puder fazer ressonância.'); }
+      else { out.soc.push('Mamografia anual a partir dos 40 anos: ' + quando(40) + '.'); out.soc.push('Com risco vitalício de 15% a 20%, o ultrassom pode ser considerado junto da mamografia.'); }
+      out.soc.push('Calcule o risco com modelo que inclua a lesão, a história familiar e a densidade mamária.');
+    }
+    if (r === 'cancer'){
+      if (e.trat === 'mastec') out.soc.push('Mamografia anual só da mama contralateral, a partir de 1 ano após o fim do tratamento.');
+      else out.soc.push('Mamografia anual, começando pelo menos 6 meses após o fim da radioterapia.');
+      if (e.ca50 || e.densa) out.soc.push('Ressonância anual para avaliar a mama contralateral, a partir de 1 ano após o fim do tratamento (diagnóstico antes dos 50 anos ou mamas densas).');
+      out.soc.push('Ultrassom como complemento quando a ressonância estiver indicada e não puder ser feita.');
+    }
+    if (r !== 'habitual'){
+      out.soc.push('Tomossíntese, quando disponível, pode ser considerada junto com a mamografia.');
+      out.dif.push('Para este grupo, só as sociedades têm recomendação publicada com exame e idade de início. O Ministério ainda não publicou protocolo de alto risco.');
+      if (id < 50 && r !== 'cancer' && r !== 'atipia') out.dif.push('Antes dos 50 anos, pelo Ministério ela não entraria no rastreamento populacional; pelas sociedades, o rastreamento já pode estar indicado, com ressonância.');
+    }
+    if (r === 'habitual' && e.densa && id >= 40){
+      out.soc.push('Mamas densas: considerar ultrassom anual junto da mamografia (dispensável se fizer ressonância).');
+      if (e.extrema) out.soc.push('Mamas extremamente densas: considerar ressonância a cada 2 anos junto da mamografia.');
+      out.dif.push('Mama densa: as sociedades sugerem exame complementar; o Ministério não tem recomendação para isso.');
+    }
+    if (r === 'habitual' && id >= 40) out.soc.push('Tomossíntese, quando disponível, pode ser considerada junto com a mamografia.');
+    return out;
+  }
+  return {CAT, birads, estimar, biopsia, DEPOIS, DIV3, rastreio};
+})();
+// </nucleo>
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = String($(id).value).replace(',', '.').trim(); if (v === '') return null; const n = parseFloat(v); return isNaN(n) ? null : n; };
+  const txt = id => String($(id).value).trim();
+  const radio = n => { const r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : null; };
+  const limpaMarca = s => s.replace(/ ?🟡 \[CONFERIR:[^\]]*\]/g, '');
+  const ACH = {
+    mmg: [['','Escolha'],['nodulo','Nódulo'],['calc','Calcificações'],['dist','Distorção arquitetural'],['assim','Assimetria'],['lnf','Linfonodo'],['ducto','Ducto dilatado']],
+    us:  [['','Escolha'],['nodulo','Nódulo'],['cisto','Cisto simples'],['micro','Microcistos agrupados'],['complicado','Cisto complicado'],['naonod','Lesão não nodular'],['intraductal','Lesão intraductal polipoide'],['lnf','Linfonodo']],
+    rm:  [['rm','Achado na ressonância']]
+  };
+  let exAnt = '', resumo = '', pedido = '';
+  function card(c, nome, val, corpo){ return '<div class="card ' + c + '"><div class="top"><span class="nome">' + nome + '</span>' + (val !== '' ? '<span class="val">' + val + '</span>' : '') + '</div>' + (corpo ? '<div class="det">' + corpo + '</div>' : '') + '</div>'; }
+  const lista = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  function montaAchados(ex){
+    const sel = $('achado'); const v = sel.value;
+    sel.innerHTML = ACH[ex].map(o => '<option value="' + o[0] + '">' + o[1] + '</option>').join('');
+    if (ACH[ex].some(o => o[0] === v)) sel.value = v;
+  }
+  function render(){
+    const ex = radio('exame'), tem = radio('temcat') === 'sim';
+    if (ex !== exAnt){ montaAchados(ex); exAnt = ex; }
+    const ach = $('achado').value;
+    $('b-cat').classList.toggle('oculto', !tem);
+    $('b-desc').classList.toggle('oculto', tem);
+    $('d-mmg-nod').classList.toggle('oculto', !(ex === 'mmg' && ach === 'nodulo'));
+    $('d-calc').classList.toggle('oculto', !(ex === 'mmg' && ach === 'calc'));
+    $('d-dist').classList.toggle('oculto', !(ex === 'mmg' && ach === 'dist'));
+    $('d-assim').classList.toggle('oculto', !(ex === 'mmg' && ach === 'assim'));
+    $('l-as-nova').classList.toggle('oculto', $('as-tipo').value !== 'focal');
+    $('d-lnf').classList.toggle('oculto', ach !== 'lnf');
+    $('d-ducto').classList.toggle('oculto', !(ex === 'mmg' && ach === 'ducto'));
+    $('l-ducto-ok').classList.toggle('oculto', $('ducto').value !== 'sol');
+    $('d-us-nod').classList.toggle('oculto', !(ex === 'us' && ach === 'nodulo'));
+    $('d-rm').classList.toggle('oculto', ex !== 'rm');
+    $('achado').closest('.campo').classList.toggle('oculto', ex === 'rm');
+    const risco = $('risco').value;
+    $('l-rel').classList.toggle('oculto', risco !== 'familia');
+    $('l-rt').classList.toggle('oculto', risco !== 'rt');
+    $('l-atip').classList.toggle('oculto', risco !== 'atipia');
+    $('l-ca').classList.toggle('oculto', risco !== 'cancer');
+    $('l-ca50').classList.toggle('oculto', risco !== 'cancer');
+
+    const L = [];
+    const clin = $('clin').checked;
+    let catEff = '', est = null, querBx = clin;
+    if (tem){
+      const b = MAMA.birads(ex, $('cat').value, clin);
+      if (b){
+        catEff = b.cat;
+        const o = [];
+        o.push(card(b.cls, 'BI-RADS ' + b.cat + ' ' + b.exame, b.cat, '<b>' + b.sig + '.</b> Risco de câncer: ' + b.risco.toLowerCase() + '.'));
+        o.push(card(b.cls === 'ok' ? 'ok' : (b.cls === 'alt' ? 'alt' : 'inf'), 'Conduta', '', b.cond));
+        if (b.notas.length) o.push(card('atn', 'Atenção', '', lista(b.notas)));
+        if (b.div) o.push('<div class="diverge"><b>A diferença na prática.</b> ' + b.div + '</div>');
+        $('res').innerHTML = o.join('');
+        L.push('BI-RADS ' + b.cat + ' ' + b.exame + ': ' + b.sig.toLowerCase() + '. Risco de câncer (ACR BI-RADS): ' + b.risco.toLowerCase() + '.');
+        L.push('Conduta: ' + b.cond);
+        b.notas.forEach(n => L.push('Obs.: ' + limpaMarca(n)));
+        if (/^4[ABC]?$|^5$/.test(b.cat)) querBx = true;
+      } else $('res').innerHTML = '<p class="res-vazio">Escolha a categoria BI-RADS.</p>';
+    } else {
+      est = MAMA.estimar({exame:ex, achado: ex === 'rm' ? 'rm' : ach,
+        mforma:$('m-forma').value, mmargem:$('m-margem').value, mdens:$('m-dens').value,
+        cmorf:$('c-morf').value, cdist:$('c-dist').value, distcir:$('dist-cir').checked,
+        astipo:$('as-tipo').value, asnova:$('as-nova').checked, lnf:$('lnf').value, ducto:$('ducto').value, ductook:$('ducto-ok').checked,
+        uforma:$('u-forma').value, uorient:$('u-orient').value, umargem:$('u-margem').value, ueco:$('u-eco').value, ucisto3:$('u-cisto3').checked});
+      if (est){
+        const cls = {'2':'ok','3':'atn','0':'atn','4+':'alt','rad':'neu'}[est.cat];
+        const val = {'2':'2','3':'3','0':'0','4+':'4+','rad':''}[est.cat];
+        const o = [card(cls, 'Estimativa pelos descritores', val, '<b>' + est.tit + '.</b> ' + est.motivo + '<div class="est">Estimativa da ferramenta, não é laudo. A categoria oficial é do radiologista: peça a revisão ou a complementação do laudo.</div>')];
+        let cond = '';
+        if (est.cat === '4+') cond = 'Diagnóstico histológico: biópsia. A subcategoria (4A, 4B ou 4C) ou a categoria 5 ficam com o radiologista.';
+        else if (est.cat !== 'rad') cond = MAMA.CAT[est.cat].cond;
+        if (cond) o.push(card(cls === 'neu' ? 'inf' : cls, 'Conduta se a categoria se confirmar', '', cond));
+        if (clin && (est.cat === '2' || est.cat === '3')) o.push(card('atn', 'Atenção', '', 'Achado clínico suspeito: o exame clínico manda. É caso de investigação diagnóstica, e o INCA indica biópsia para a alta suspeita clínica com BI-RADS 3.'));
+        if (est.cat === '3') o.push('<div class="diverge"><b>A diferença na prática.</b> ' + MAMA.DIV3 + '</div>');
+        $('res').innerHTML = o.join('');
+        L.push('Laudo ' + ({mmg:'de mamografia', us:'de ultrassom', rm:'de ressonância'})[ex] + ' sem categoria BI-RADS. Achado: ' + est.texto + '.');
+        L.push('Estimativa pelos descritores (não é laudo): ' + est.tit.toLowerCase() + '. ' + est.motivo);
+        if (cond) L.push('Conduta se a categoria se confirmar: ' + cond);
+        if (est.bx) querBx = true;
+      } else $('res').innerHTML = '<p class="res-vazio">Marque o achado e os descritores do laudo.</p>';
+    }
+
+    // Biópsia
+    let via = $('via').value;
+    if (via === 'auto') via = est && est.via ? est.via : (clin ? 'palp' : '');
+    const sub = $('via').value === 'auto' && est && est.sub ? est.sub : $('bx-tipo').value;
+    if ($('via').value === 'auto' && est && est.sub && $('bx-tipo').value !== est.sub) $('bx-tipo').value = est.sub;
+    $('l-us-sub').classList.toggle('oculto', via !== 'us');
+    $('l-tam').classList.toggle('oculto', $('bx-tipo').value !== 'solido');
+    $('l-comp').classList.toggle('oculto', $('bx-tipo').value !== 'misto');
+    const id0 = num('idade');
+    const paafOk = !(est && est.cat === '3' && id0 !== null && id0 >= 30);
+    const mostraBx = querBx || $('via').value !== 'auto' || (est && est.via === 'paaf' && paafOk) || catEff === '3';
+    const bx = (mostraBx && via) ? MAMA.biopsia({via, sub, tam:radio('tam'), comp:radio('comp')}) : null;
+    pedido = '';
+    if (bx){
+      let h = card(querBx ? 'alt' : 'inf', 'Biópsia', '', '<b>' + bx.metodo + '</b>' + (bx.guia ? ', guiada por ' + bx.guia : '') + '.' + lista(bx.det));
+      if (querBx) h += card('inf', 'Depois do resultado', '', lista(MAMA.DEPOIS));
+      $('bx').innerHTML = h;
+      L.push('Biópsia (Febrasgo 2023): ' + bx.metodo + (bx.guia ? ', guiada por ' + bx.guia : '') + '. ' + bx.det.join(' '));
+      // Pedido
+      if (via !== 'rm'){
+        const lado = radio('lado'), pos = txt('pos'), dm = txt('distm'), tc = txt('tamcm'), de = txt('dexame');
+        const loc = ['mama ' + (lado || '[direita ou esquerda]'), pos || '[posição: hora do relógio ou quadrante]', 'a ' + (dm || '[ ]') + ' cm do mamilo'].join(', ') + (tc ? ', medindo ' + tc + ' cm' : '');
+        const exNome = ({mmg:'mamografia', us:'ultrassonografia mamária', rm:'ressonância magnética das mamas'})[ex];
+        let achTxt = '';
+        if (tem && catEff) achTxt = 'lesão classificada como BI-RADS ' + catEff + ' em ' + exNome + (de ? ' de ' + de : '');
+        else if (est) achTxt = est.texto + ' em ' + exNome + (de ? ' de ' + de : '') + '; laudo sem categoria BI-RADS';
+        else achTxt = 'lesão mamária suspeita';
+        const guiaTxt = bx.guia ? ' guiada por ' + bx.guia.replace(/, de preferência$/, '').replace(/ \(tomobiópsia\); sem ela, estereotaxia/, ' (tomobiópsia) ou, sem ela, por estereotaxia') : '';
+        const P = [];
+        P.push('Solicito: ' + bx.metodo.replace(/, sem atrasar o diagnóstico|, se disponível|, se a paciente quiser ou se o médico indicar/g, '') + guiaTxt + '.');
+        P.push('Local: ' + loc + '.');
+        P.push('Achado: ' + achTxt + '.');
+        P.push('Indicação: investigação diagnóstica de lesão mamária' + (clin ? ' com suspeita clínica' : '') + '.');
+        P.push(via === 'paaf' || (via === 'axila' && /PAAF/.test(bx.metodo)) ? 'Material para exame citopatológico' + (via === 'axila' ? ' ou anatomopatológico, conforme o método' : '') + '.' : 'Material para exame anatomopatológico; se carcinoma, imuno-histoquímica (receptor de estrogênio, receptor de progesterona, HER2 e Ki-67).');
+        P.push('Levar os exames de imagem, inclusive os anteriores, para comparação.');
+        if (bx.sus.length) P.push('No SUS (Sigtap): ' + bx.sus.join('; ') + '.');
+        pedido = P.join('\n');
+        const falta = !lado || !pos || !dm;
+        $('ped').innerHTML = card('inf', 'Pedido', '', 'Confira e complete antes de usar' + (falta ? ' (o que está entre colchetes falta na parte 3)' : '') + '.<pre>' + pedido.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>');
+      } else {
+        $('ped').innerHTML = card('inf', 'Pedido', '', 'Na lesão vista só na ressonância, o primeiro pedido é o ultrassom de segunda olhada (e, se preciso, mamografia com compressão localizada e magnificação ou tomossíntese). O pedido de biópsia sai depois, com o método que achar a lesão.');
+      }
+    } else {
+      $('bx').innerHTML = (querBx && !via) ? card('inf', 'Biópsia', '', 'Escolha na parte 3 como o achado aparece nos exames para ver o tipo de biópsia e o pedido.') : '';
+      $('ped').innerHTML = '';
+    }
+
+    // Rastreamento
+    const e = {idade:num('idade'), risco, rel:num('rel'), rtid:num('rtid'), atip:radio('atip'), trat:radio('trat'), ca50:$('ca50').checked, densa:$('densa').checked || $('extrema').checked, extrema:$('extrema').checked};
+    const r = MAMA.rastreio(e);
+    if (r.erros.length){ $('rast').innerHTML = '<p class="res-vazio" style="margin-top:10px">Para o rastreamento, informe a idade.</p>'; }
+    else {
+      let h = card('inf', 'Rastreamento: Ministério da Saúde e INCA', '', lista(r.ms));
+      h += card('inf', 'Rastreamento: Febrasgo, CBR e SBM (2023)', '', lista(r.soc));
+      if (r.dif.length) h += '<div class="diverge"><b>A diferença na prática.</b>' + lista(r.dif) + '</div>';
+      $('rast').innerHTML = h;
+      const rot = $('risco').options[$('risco').selectedIndex].text;
+      L.push('Paciente de ' + e.idade + ' anos. Risco: ' + rot.toLowerCase() + (e.densa ? '; mamas densas' : '') + '.');
+      L.push('Rastreamento pelo Ministério da Saúde: ' + r.ms.map(limpaMarca).join(' '));
+      L.push('Rastreamento pela Febrasgo, CBR e SBM (2023): ' + r.soc.join(' '));
+    }
+    resumo = L.join('\n');
+  }
+  function copiarTexto(t, okMsg){
+    const ok = () => { $('msg').textContent = okMsg; };
+    const fallback = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch(err){ $('msg').textContent = 'Não consegui copiar. Selecione o texto do resultado à mão.'; } document.body.removeChild(a); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fallback); else fallback();
+  }
+  function copiar(){ if (!resumo){ $('msg').textContent = 'Preencha os dados primeiro.'; return; } copiarTexto(resumo, 'Resumo copiado. Cole no prontuário e confira.'); }
+  function copiarPed(){ if (!pedido){ $('msg').textContent = 'O pedido aparece quando há indicação de biópsia e você diz como o achado aparece.'; return; } copiarTexto(pedido, 'Pedido copiado. Confira e complete antes de usar.'); }
+  function limpar(){
+    document.querySelectorAll('input[type="number"],input[type="text"]').forEach(x => x.value = '');
+    document.querySelectorAll('input[type="checkbox"]').forEach(x => x.checked = false);
+    document.querySelectorAll('select').forEach(x => x.selectedIndex = 0);
+    document.querySelectorAll('input[name="lado"],input[name="tam"],input[name="comp"]').forEach(x => x.checked = false);
+    document.querySelector('input[name="exame"][value="mmg"]').checked = true;
+    document.querySelector('input[name="temcat"][value="sim"]').checked = true;
+    $('msg').textContent = ''; render();
+  }
+  document.addEventListener('input', render); document.addEventListener('change', render);
+  $('copiar').addEventListener('click', copiar);
+  $('copiarped').addEventListener('click', copiarPed);
+  $('limpar').addEventListener('click', limpar);
+  render();
+})();
+</script>
+<script src="/assets/acesso-app.js" defer></script>
+<script>/* Cupom GODEPLANTAO fora do ar até 13/01/2027; volta sozinho em 14/01 (horário de Brasília) */(function(){try{if(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date())<"2027-01-14")return;}catch(e){return;}document.querySelectorAll("[data-cupom-go]").forEach(function(e){e.style.display=""});document.querySelectorAll("[data-sem-cupom-go]").forEach(function(e){e.style.display="none"})})();</script>
+</body>
+</html>

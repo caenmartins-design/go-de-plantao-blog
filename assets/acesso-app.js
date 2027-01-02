@@ -5,7 +5,8 @@
   var OK = 'go_app_ok', VISTAS = 'go_app_vistas';
   var FORM = 'https://app.kit.com/forms/10412033/subscriptions';
   var FERR = ['hipotireoidismo-gestacao', 'climaterio', 'colo-do-utero', 'amenorreia', 'calculadora-pre-natal',
-    'contracepcao-elegibilidade', 'doppler-fetal', 'massa-anexial', 'risco-trombose-gestacao', 'sangramento-pos-menopausa'];
+    'contracepcao-elegibilidade', 'doppler-fetal', 'massa-anexial', 'risco-trombose-gestacao', 'sangramento-pos-menopausa',
+    'biometria-fetal', 'mama-birads'];
 
   function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function gravar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }

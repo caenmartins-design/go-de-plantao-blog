@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEG94VC9YR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VEG94VC9YR');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biometria e peso fetal: percentil de cada medida (Hadlock, INTERGROWTH-21st, FMF) · Go de Plantão</title>
+  <meta name="description" content="Digite a idade gestacional e o DBP, a CC, a CA e o CF. Sai o peso fetal estimado (Hadlock), o percentil e o z-score de cada medida e do peso na curva que você escolher, a leitura PIG, AIG ou GIG e o aviso de critério de restrição de crescimento." />
+  <link rel="stylesheet" href="https://godeplantao.com.br/style.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1e1e22" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="https://godeplantao.com.br/icons/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="https://godeplantao.com.br/icons/apple-touch-icon.png" />
+  <style>
+    .tv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;margin:8px 0 28px}
+    @media(max-width:900px){.tv{grid-template-columns:1fr}}
+    .fixo{position:sticky;top:12px}
+    @media(max-width:900px){.fixo{position:static}}
+    .painel{background:var(--white);border:1px solid var(--borda);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+    .painel h2{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.5px;text-transform:uppercase;color:var(--azul);margin:0 0 10px}
+    .painel h3{font-size:15px;margin:16px 0 4px;color:var(--azul)}
+    .campo{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--borda)}
+    .campo label,.campo .rot{font-weight:700;font-size:15px}
+    .campo small{display:block;font-weight:400;color:#6b6b72;font-size:12.5px}
+    .campo input,.campo select{font:inherit;padding:8px 10px;border:1px solid var(--borda);border-radius:10px;width:120px;background:#fff}
+    .ig{display:flex;gap:6px;align-items:center}
+    .ig input{width:64px}
+    .seg{display:flex;gap:6px;flex-wrap:wrap}
+    .seg label{display:flex;gap:6px;align-items:center;border:1px solid var(--borda);border-radius:10px;padding:7px 10px;font-size:14.5px;cursor:pointer;background:#fff}
+    .seg input{accent-color:var(--magenta);width:auto;padding:0;margin:0}
+    .item{display:flex;gap:8px;align-items:flex-start;padding:7px 2px;font-size:15px;line-height:1.35;border-top:1px solid var(--borda);cursor:pointer}
+    .item input{margin-top:3px;accent-color:var(--magenta);flex:none}
+    .item small{display:block;color:#6b6b72;font-size:12.5px;margin-top:2px}
+    .card{border-radius:12px;padding:10px 12px;border-left:6px solid #bbb;background:#f6f6f4;margin-top:10px}
+    .card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+    .card .nome{font-weight:700}
+    .card .val{font-family:var(--f-display);font-size:24px}
+    .card .det{font-size:13.5px;margin-top:4px;color:#3a3a40;line-height:1.45}
+    .card ul{margin:6px 0 0 18px;padding:0;font-size:14px;line-height:1.45}
+    .ok{border-color:#2f8f5b;background:#e4f3ea}.ok .val{color:#2f8f5b}
+    .alt{border-color:#c0392b;background:#fbe4e1}.alt .val{color:#c0392b}
+    .atn{border-color:#b5790a;background:#fbf0d9}.atn .val{color:#b5790a}
+    .inf{border-color:var(--azul);background:var(--azul-light)}
+    .neu{border-color:#8a8a90;background:#efefef}
+    .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .botoes button{font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid var(--borda);background:#fff;cursor:pointer}
+    .botoes button.pri{background:var(--magenta);border-color:var(--magenta);color:#fff}
+    .msg{font-size:12.5px;color:#2f8f5b;margin-top:6px;min-height:16px}
+    .fonte{font-size:12px;color:#6b6b72;margin-top:4px}
+    .aviso{font-size:13px;color:#6b6b72;margin-top:10px}
+    .diverge{font-size:12.5px;margin-top:6px;color:#5b4a00;background:#fff6d6;border-radius:8px;padding:6px 8px;line-height:1.45}
+    .tab{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;margin-top:8px;border:1px solid #cfe0f2;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(35,89,166,.12)}
+    .tab th,.tab td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe8f5;background:#fff}
+    .tab th{font-weight:700;color:#fff;background:linear-gradient(90deg,#2359A6,#4897E1);border-bottom:0}
+    .tab tr:nth-child(even) td{background:#EEF5FC}.tab tr:last-child td{border-bottom:0}.tab td:first-child{font-weight:700;color:#2359A6}
+    .tab td.s{font-weight:700;color:#a5281b}.tab td.n{color:#6b6b72}
+    .lista{margin:6px 0 0 18px;padding:0;font-size:14.5px;line-height:1.5}
+    .res-vazio{font-size:13.5px;color:#6b6b72;margin:0}
+  </style>
+</head>
+<body>
+  <header class="gp-topo">
+    <div class="gp-wrap">
+      <a class="gp-marca" href="/" aria-label="Go de Plantão, início">
+        <img src="/assets/logo-home.png" alt="" width="72" height="35">
+        <span><span class="gp-nome">GO DE PLANTÃO</span><span class="gp-assin">Ginecologia &amp; Obstetrícia</span></span>
+      </a>
+      <nav class="gp-menu" aria-label="Principal">
+        <a href="/">Início</a><a href="/artigos/">Artigos</a><a class="ativo" href="/aplicativo/">Aplicativo</a><a href="/newsletter">Newsletter</a><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Cursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="article-breadcrumb" style="margin-top:28px"><a href="https://godeplantao.com.br/">Blog</a> › <a href="/aplicativo/ferramentas/">Ferramentas</a></nav>
+    <div class="article-header">
+      <span class="article-category">Ferramenta interativa · Medicina fetal</span>
+      <h1 class="article-title">Biometria e peso fetal por semana</h1>
+      <div class="article-meta"><span>Peso fetal estimado de Hadlock · percentil de cada medida nas curvas de Hadlock, INTERGROWTH-21st e FMF</span><span>✍️ Prof. Carlos Martins · CRM-SP 175773</span></div>
+      <div class="article-divider"></div>
+    </div>
+
+    <p style="margin:0 0 14px">Digite a idade gestacional e as medidas do ultrassom em milímetros. Escolha a curva que o seu serviço usa. Para cada medida e para o peso sai o percentil, o z-score e o p10, o p50 e o p90 daquela idade gestacional. O peso também aparece nas outras curvas, para você comparar. No fim, copie o resumo para o laudo ou o prontuário.</p>
+
+    <div class="tv">
+      <section class="painel">
+        <h2>1 · Dados do exame</h2>
+        <div class="campo"><label>Idade gestacional<small>pela DUM confirmada ou pelo CCN do 1º trimestre</small></label><div class="ig"><input id="sem" type="number" min="14" max="42" placeholder="sem" inputmode="numeric"> + <input id="dia" type="number" min="0" max="6" placeholder="dias" inputmode="numeric"></div></div>
+        <div class="campo"><label for="dbp">DBP (mm)<small>diâmetro biparietal</small></label><input id="dbp" type="number" step="0.1" min="10" max="120" inputmode="decimal"></div>
+        <div class="campo"><label for="cc">CC (mm)<small>circunferência cefálica</small></label><input id="cc" type="number" step="0.1" min="50" max="420" inputmode="decimal"></div>
+        <div class="campo"><label for="ca">CA (mm)<small>circunferência abdominal</small></label><input id="ca" type="number" step="0.1" min="50" max="460" inputmode="decimal"></div>
+        <div class="campo"><label for="cf">CF (mm)<small>comprimento do fêmur</small></label><input id="cf" type="number" step="0.1" min="5" max="90" inputmode="decimal"></div>
+
+        <h2 style="margin-top:20px">2 · Curva de referência</h2>
+        <div class="seg">
+          <label><input type="radio" name="curva" value="had" checked> Hadlock</label>
+          <label><input type="radio" name="curva" value="ig"> INTERGROWTH-21st</label>
+          <label><input type="radio" name="curva" value="fmf"> FMF</label>
+        </div>
+        <p class="aviso" id="curvaTxt" style="margin-top:6px"></p>
+
+        <h2 style="margin-top:20px">3 · Doppler (opcional)</h2>
+        <p class="aviso" style="margin:0 0 4px">Só para o aviso de restrição de crescimento. Os percentis do Doppler saem na <a href="/aplicativo/ferramentas/doppler-fetal">ferramenta de Doppler fetal</a>.</p>
+        <label class="item"><input type="checkbox" data-d="ua"><span>IP da artéria umbilical acima do p95</span></label>
+        <label class="item"><input type="checkbox" data-d="aedf"><span>Diástole zero ou reversa na artéria umbilical</span></label>
+        <label class="item"><input type="checkbox" data-d="uta"><span>IP médio das artérias uterinas acima do p95</span></label>
+        <label class="item"><input type="checkbox" data-d="cpr"><span>Relação cerebroplacentária abaixo do p5</span></label>
+        <label class="item"><input type="checkbox" data-d="cruz"><span>Peso ou CA caiu mais de 2 quartis em relação a exame anterior<small>cruzamento de percentis, por exemplo do p60 para abaixo do p10</small></span></label>
+      </section>
+
+      <section class="painel fixo">
+        <h2>Resultado</h2>
+        <div id="res"><p class="res-vazio">Preencha a idade gestacional e pelo menos uma medida.</p></div>
+        <div class="botoes">
+          <button type="button" class="pri" id="copiar">Copiar o resumo para o laudo</button>
+          <button type="button" id="limpar">Limpar</button>
+        </div>
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <p class="aviso">Nada do que você digita sai do seu aparelho: a conta é feita na própria página e não fica gravada. Use a idade gestacional do primeiro trimestre: com a data errada, todo percentil fica errado.</p>
+      </section>
+    </div>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>As curvas, lado a lado</h2>
+      <table class="tab">
+        <tr><th>Curva</th><th>Quem entrou</th><th>Medidas</th><th>Peso</th><th>Faixa</th></tr>
+        <tr><td>Hadlock</td><td>Gestantes dos EUA nos anos 1980; na curva de peso, 392 gestantes, a maioria branca e de classe média. É curva de referência (descreve uma população).</td><td>DBP, CC, CA e CF (Hadlock 1984)</td><td>Hadlock 1991</td><td>Medidas de 14+0 a 41+6; peso de 14+0 a 40+6</td></tr>
+        <tr><td>INTERGROWTH-21st</td><td>Gestantes saudáveis de baixo risco de 8 países, Brasil (Pelotas) incluído, acompanhadas de forma longitudinal. É curva padrão (descreve como o feto deveria crescer).</td><td>DBP, CC, CA e CF (Papageorghiou 2014)</td><td>Stirnemann 2017, com a fórmula própria de peso (CC e CA)</td><td>Medidas de 14+0 a 40+0; peso de 22+0 a 40+0</td></tr>
+        <tr><td>FMF</td><td>Gestações únicas da rotina dos hospitais ligados à Fetal Medicine Foundation, no Reino Unido. É curva populacional, da mesma família das curvas da nossa ferramenta de Doppler.</td><td>CC, CA e CF (Snijders e Nicolaides 1994). A FMF não traz DBP.</td><td>Nicolaides 2018, sobre o peso de Hadlock com CC, CA e CF</td><td>Medidas de 14+0 a 41+6; peso de 20+0 a 41+6</td></tr>
+        <tr><td>Kato 2020 (Curitiba)</td><td>2.211 gestações únicas de baixo risco em Curitiba, um exame por gestante.</td><td>Só peso</td><td>Kato 2020 (aparece na comparação do peso)</td><td>14+0 a 41+6</td></tr>
+      </table>
+      <div class="diverge"><b>A diferença na prática.</b> O mesmo feto muda de percentil conforme a curva. Com 32 semanas, o p10 do peso é 1.473 g na INTERGROWTH-21st, 1.635 g na Hadlock, 1.692 g na de Curitiba e 1.701 g na FMF. Um feto de 1.600 g nessa idade fica acima do p10 na INTERGROWTH-21st e abaixo do p10 nas outras três: com ela, menos fetos ficam abaixo do p10. No artigo de Curitiba, a curva local ficou com p50, p90 e p97 abaixo da Hadlock, p10 quase igual ao da Hadlock e percentis acima dos da INTERGROWTH-21st. Escolha uma curva, escreva no laudo qual foi e use sempre a mesma no seguimento da gestante.</div>
+      <p class="fonte">O peso exibido em destaque é o de Hadlock com CC, CA e CF (1985). A curva de Hadlock 1991 e a de Curitiba foram construídas com a fórmula de Hadlock de 4 medidas (com DBP); quando o DBP é informado, a ferramenta mostra também esse peso. A curva INTERGROWTH-21st de peso só vale para o peso calculado pela fórmula dela, por isso o percentil dessa curva usa o peso INTERGROWTH-21st.</p>
+      <p class="fonte">Na Hadlock 1991, os percentis saem da equação do artigo (desvio-padrão de 12,7% do peso previsto); a tabela impressa no mesmo artigo dá p3 e p10 um pouco mais baixos perto do termo (com 40 semanas, p10 de 3.004 g na tabela e 3.030 g pela equação). Na Hadlock 1984, a ferramenta usa a equação impressa de cada medida; na CA, ela dá valores até 1,6 mm abaixo da tabela do próprio artigo. As curvas da FMF usam as equações publicadas por Snijders e Nicolaides (1994) para CC, CA e CF e por Nicolaides e colaboradores (2018) para o peso; os valores da ferramenta batem com as tabelas dos dois artigos.</p>
+    </section>
+
+    <section class="painel" style="margin-bottom:20px">
+      <h2>PIG ou restrição de crescimento?</h2>
+      <ul class="lista">
+        <li><b>PIG:</b> peso abaixo do p10. <b>GIG:</b> peso acima do p90. Entre os dois, AIG.</li>
+        <li><b>Restrição de crescimento antes de 32 semanas</b> (consenso Delphi, Gordijn 2016): peso ou CA abaixo do p3, ou diástole zero na artéria umbilical. Ou peso ou CA abaixo do p10 com IP da umbilical ou das uterinas acima do p95.</li>
+        <li><b>Restrição de crescimento com 32 semanas ou mais:</b> peso ou CA abaixo do p3. Ou pelo menos 2 de 3: peso ou CA abaixo do p10; queda de mais de 2 quartis; relação cerebroplacentária abaixo do p5 ou IP da umbilical acima do p95.</li>
+        <li><b>Protocolo de Barcelona</b> (Figueras e Gratacós): PIG é o peso entre o p3 e o p10 com Doppler normal. Peso abaixo do p3, ou abaixo do p10 com Doppler alterado, já é restrição de crescimento, com estágio pelo Doppler. Veja o estágio na <a href="/aplicativo/ferramentas/doppler-fetal">ferramenta de Doppler fetal</a>.</li>
+        <li>Os critérios valem sem anomalia congênita. Antes de rotular restrição, confira a idade gestacional e afaste causa infecciosa e genética.</li>
+      </ul>
+    </section>
+
+    <p class="tool-colophon">Fontes: Hadlock FP, Deter RL, Harrist RB, Park SK. Estimating fetal age: computer-assisted analysis of multiple fetal growth parameters. Radiology 1984;152. Hadlock FP, Harrist RB, Sharman RS, Deter RL, Park SK. Estimation of fetal weight with the use of head, body, and femur measurements: a prospective study. Am J Obstet Gynecol 1985;151. Hadlock FP, Harrist RB, Martinez-Poyer J. In utero analysis of fetal growth: a sonographic weight standard. Radiology 1991;181. Papageorghiou AT et al. International standards for fetal growth based on serial ultrasound measurements: the Fetal Growth Longitudinal Study of the INTERGROWTH-21st Project. Lancet 2014;384 (tabelas em <a href="https://intergrowth21.com/" target="_blank" rel="noopener">intergrowth21.com</a>). Stirnemann J et al. International estimated fetal weight standards of the INTERGROWTH-21st Project. Ultrasound Obstet Gynecol 2017;49. Nicolaides KH, Wright D, Syngelaki A, Wright A, Akolekar R. Fetal Medicine Foundation fetal and neonatal population weight charts. Ultrasound Obstet Gynecol 2018;52. Snijders RJ, Nicolaides KH. Fetal biometry at 14-40 weeks' gestation. Ultrasound Obstet Gynecol 1994;4 (equações da calculadora pública da <a href="https://archive.fetalmedicine.org/research/assess/growth" target="_blank" rel="noopener">Fetal Medicine Foundation</a>). Kato DMP et al. Local references for ultrasound-estimated fetal weight based on 2,211 singleton pregnancies in the city of Curitiba, south of Brazil. Rev Bras Ginecol Obstet 2020;42(4) (<a href="https://www.scielo.br/j/rbgo/a/mKWhVXPrYtqsqrZmKPgPFwC/" target="_blank" rel="noopener">SciELO</a>). Gordijn SJ et al. Consensus definition of fetal growth restriction: a Delphi procedure. Ultrasound Obstet Gynecol 2016;48. Figueras F, Gratacós E. Update on the diagnosis and classification of fetal growth restriction and proposal of a stage-based management protocol. Fetal Diagn Ther 2014;36. Ferramenta de apoio à decisão; não substitui a leitura das fontes nem o julgamento clínico.</p>
+  </div>
+
+  <footer class="gp-rodape">
+    <div class="gp-wrap">
+      <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
+      <span><span data-sem-cupom-go>Conheça os </span><span data-cupom-go style="display:none">Cupom <b>GODEPLANTAO</b> nos </span><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+    </div>
+  </footer>
+
+<script>
+// <nucleo>
+// Núcleo: peso fetal estimado (Hadlock 1985; INTERGROWTH-21st, Stirnemann 2017) e percentis por curva.
+// Idade gestacional: d = dias (semanas*7 + dias); w = d/7 (semanas com decimais). Medidas de entrada em mm.
+const BIO = (function(){
+  const L10 = Math.log10, LN = Math.log;
+  function phi(z){ // normal acumulada (Abramowitz e Stegun 7.1.26), a mesma do Doppler
+    const t = 1/(1+0.3275911*Math.abs(z)/Math.SQRT2);
+    const y = 1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-z*z/2);
+    return z >= 0 ? (1+y)/2 : (1-y)/2;
+  }
+  const Z = {p3:-1.880794, p10:-1.281552, p50:0, p90:1.281552, p97:1.880794};
+
+  // ---- Peso fetal estimado (g) ----
+  // Hadlock 1985, CC, CA e CF em cm: log10 P = 1,326 - 0,00326 CA*CF + 0,0107 CC + 0,0438 CA + 0,158 CF
+  function pfeHadlock3(cc, ca, cf){ if (!(cc>0 && ca>0 && cf>0)) return null; const H=cc/10, A=ca/10, F=cf/10; return Math.pow(10, 1.326 - 0.00326*A*F + 0.0107*H + 0.0438*A + 0.158*F); }
+  // Hadlock 1985, DBP, CC, CA e CF em cm: log10 P = 1,3596 - 0,00386 CA*CF + 0,0064 CC + 0,00061 DBP*CA + 0,0424 CA + 0,174 CF
+  function pfeHadlock4(dbp, cc, ca, cf){ if (!(dbp>0 && cc>0 && ca>0 && cf>0)) return null; const B=dbp/10, H=cc/10, A=ca/10, F=cf/10; return Math.pow(10, 1.3596 - 0.00386*A*F + 0.0064*H + 0.00061*B*A + 0.0424*A + 0.174*F); }
+  // INTERGROWTH-21st (Stirnemann 2017), CA e CC em cm: ln P = 5,084820 - 54,06633 (CA/100)^3 - 95,80076 (CA/100)^3 ln(CA/100) + 3,136370 (CC/100)
+  function pfeIG(cc, ca){ if (!(cc>0 && ca>0)) return null; const a=(ca/10)/100, h=(cc/10)/100; return Math.exp(5.084820 - 54.06633*a*a*a - 95.80076*a*a*a*LN(a) + 3.136370*h); }
+
+  // ---- Modelos: cada um devolve z(valor) e valor(z) para a idade gestacional ----
+  function normal(m, s){ return {z:x => (x-m)/s, v:z => m + z*s, m}; }
+  const M = {
+    had: {
+      nome:'Hadlock',
+      // Hadlock 1984, Tabela III: medidas em cm; DP constante (DBP 3 mm, CC 1 cm, CA 1,34 cm, CF 3 mm)
+      dbp:{min:98, max:293, f:w => normal(10*(-3.08 + 0.41*w - 0.000061*w*w*w), 3)},
+      cc: {min:98, max:293, f:w => normal(10*(-11.48 + 1.56*w - 0.0002548*w*w*w), 10)},
+      ca: {min:98, max:293, f:w => normal(10*(-13.3 + 1.61*w - 0.00998*w*w), 13.4)},
+      cf: {min:98, max:293, f:w => normal(10*(-3.91 + 0.427*w - 0.0034*w*w), 3)},
+      // Hadlock 1991: ln P = 0,578 + 0,332 IG - 0,00354 IG^2; DP = 12,7% do peso previsto
+      peso:{min:98, max:286, f:w => { const m = Math.exp(0.578 + 0.332*w - 0.00354*w*w); return normal(m, 0.127*m); }}
+    },
+    ig: {
+      nome:'INTERGROWTH-21st',
+      // Papageorghiou 2014 (mm, IG em semanas exatas)
+      dbp:{min:98, max:280, f:w => normal(5.60878 + 0.158369*w*w - 0.00256379*w*w*w, Math.exp(0.101242 + 0.00150557*w*w*w - 0.000771535*w*w*w*LN(w) + 0.0000999638*w*w*w*LN(w)*LN(w)))},
+      cc: {min:98, max:280, f:w => normal(-28.2849 + 1.69267*w*w - 0.397485*w*w*LN(w), 1.98735 + 0.0136772*w*w*w - 0.00726264*w*w*w*LN(w) + 0.000976253*w*w*w*LN(w)*LN(w))},
+      ca: {min:98, max:280, f:w => normal(-81.3243 + 11.6772*w - 0.000561865*w*w*w, -4.36302 + 0.121445*w*w - 0.0130256*w*w*w + 0.00282143*w*w*w*LN(w))},
+      cf: {min:98, max:280, f:w => normal(-39.9616 + 4.32298*w - 0.0380156*w*w, Math.exp(0.605843 - 42.0014/(w*w) + 0.00000917972*w*w*w))},
+      // Stirnemann 2017, Tabela 2: Y = ln(peso); lambda, mu, sigma
+      peso:{min:154, max:280, f:w => {
+        const lam = -4.257629 - 2162.234/(w*w) + 0.0002301829*w*w*w;
+        const mu = 4.956737 + 0.0005019687*w*w*w - 0.0001227065*w*w*w*LN(w);
+        const sig = 1e-4*(-6.997171 + 0.057559*w*w*w - 0.01493946*w*w*w*LN(w));
+        return {z:x => (Math.pow(LN(x)/mu, lam) - 1)/(sig*lam), v:z => Math.exp(mu*Math.pow(z*sig*lam + 1, 1/lam)), m:Math.exp(mu)};
+      }}
+    },
+    fmf: {
+      nome:'FMF',
+      dbp:null,
+      // Snijders e Nicolaides 1994, como na calculadora da FMF (IG em semanas, medidas em mm)
+      cc: {min:98, max:293, f:w => { const m = 1.3369692 + 0.0596493*w - 0.0007494*w*w, s = 0.01997; return {z:x => (L10(x+1)-m)/s, v:z => Math.pow(10, m+z*s)-1, m:Math.pow(10,m)-1}; }},
+      ca: {min:98, max:293, f:w => { const m = 1.3257977 + 0.0552337*w - 0.0006146021*w*w, s = 0.02947; return {z:x => (L10(x+9)-m)/s, v:z => Math.pow(10, m+z*s)-9, m:Math.pow(10,m)-9}; }},
+      cf: {min:98, max:293, f:w => { const m = -1.1132444 + 0.4263429*w - 0.0045992*w*w, s = 0.1852; return {z:x => (Math.sqrt(x)-m)/s, v:z => Math.pow(m+z*s, 2), m:m*m}; }},
+      // Nicolaides 2018: log10 P = 3,0893 + 0,00835 x - 0,00002965 x^2 - 0,00000006062 x^3, x = dias - 199; DP log10 = 0,02464 + 0,00005639669 dias
+      peso:{min:140, max:293, dias:true, f:d => { const x = d-199, m = 3.0893 + 0.00835*x - 0.00002965*x*x - 0.00000006062*x*x*x, s = 0.02464 + 0.00005639669*d; return {z:p => (L10(p)-m)/s, v:z => Math.pow(10, m+z*s), m:Math.pow(10,m)}; }}
+    },
+    kato: {
+      nome:'Kato 2020 (Curitiba)',
+      // Kato 2020: ln P = 0,6034575 + 0,3320483 IG - 0,003589055 IG^2; DP (Altman e Chitty) = raiz(pi/2) x (0,099235 - 0,002235 IG + 0,000046 IG^2)
+      peso:{min:98, max:293, f:w => { const m = 0.6034575 + 0.3320483*w - 0.003589055*w*w, s = Math.sqrt(Math.PI/2)*(0.099235 - 0.002235*w + 0.000046*w*w); return {z:p => (LN(p)-m)/s, v:z => Math.exp(m+z*s), m:Math.exp(m)}; }}
+    }
+  };
+
+  function avaliar(curva, k, d, valor){
+    const c = M[curva]; if (!c || !c[k]) return {sem:true};
+    const def = c[k];
+    if (!(d >= def.min && d <= def.max)) return {fora:true, min:def.min, max:def.max};
+    if (!(valor > 0)) return null;
+    const mod = def.f(def.dias ? d : d/7);
+    const z = mod.z(valor);
+    if (!isFinite(z)) return {fora:true, min:def.min, max:def.max};
+    return {z, pct:100*phi(z), p3:mod.v(Z.p3), p10:mod.v(Z.p10), p50:mod.v(Z.p50), p90:mod.v(Z.p90), p97:mod.v(Z.p97)};
+  }
+
+  // e: {d (dias), dbp, cc, ca, cf (mm), curva:'had'|'ig'|'fmf', dop:{ua, aedf, uta, cpr, cruz}}
+  function calcular(e){
+    const out = {erros:[]};
+    if (!(e.d >= 98 && e.d <= 300)) out.erros.push('Preencha a idade gestacional (14+0 a 42+6).');
+    if (!(e.dbp > 0 || e.cc > 0 || e.ca > 0 || e.cf > 0)) out.erros.push('Digite pelo menos uma medida.');
+    if (out.erros.length) return out;
+    const cur = e.curva;
+    out.medidas = {};
+    ['dbp','cc','ca','cf'].forEach(k => { if (e[k] > 0) out.medidas[k] = avaliar(cur, k, e.d, e[k]); });
+    out.pfe = pfeHadlock3(e.cc, e.ca, e.cf);
+    out.pfe4 = pfeHadlock4(e.dbp, e.cc, e.ca, e.cf);
+    out.pfeIG = pfeIG(e.cc, e.ca);
+    // percentil do peso em cada curva (cada curva com o peso para o qual foi feita, ver nota da página)
+    out.pesos = {
+      had: out.pfe ? avaliar('had', 'peso', e.d, out.pfe) : null,
+      ig: out.pfeIG ? avaliar('ig', 'peso', e.d, out.pfeIG) : null,
+      fmf: out.pfe ? avaliar('fmf', 'peso', e.d, out.pfe) : null,
+      kato: out.pfe ? avaliar('kato', 'peso', e.d, out.pfe) : null
+    };
+    const P = out.pesos[cur];
+    out.peso = P && !P.fora ? P : null;
+    // leitura
+    const ca = out.medidas.ca && !out.medidas.ca.fora && !out.medidas.ca.sem ? out.medidas.ca : null;
+    const pp = out.peso ? out.peso.pct : null, cp = ca ? ca.pct : null;
+    out.leitura = pp === null ? null : (pp < 10 ? 'PIG' : (pp > 90 ? 'GIG' : 'AIG'));
+    const dop = e.dop || {};
+    const lt3 = (pp !== null && pp < 3) || (cp !== null && cp < 3);
+    const lt10 = (pp !== null && pp < 10) || (cp !== null && cp < 10);
+    const precoce = e.d < 224;
+    let rcf = false, motivo = '';
+    if (precoce){
+      if (lt3){ rcf = true; motivo = 'peso ou CA abaixo do p3 antes de 32 semanas'; }
+      else if (dop.aedf){ rcf = true; motivo = 'diástole zero ou reversa na artéria umbilical antes de 32 semanas'; }
+      else if (lt10 && (dop.ua || dop.uta)){ rcf = true; motivo = 'peso ou CA abaixo do p10 com IP da umbilical ou das uterinas acima do p95, antes de 32 semanas'; }
+    } else {
+      const n = (lt10 ? 1 : 0) + (dop.cruz ? 1 : 0) + ((dop.cpr || dop.ua) ? 1 : 0);
+      if (lt3){ rcf = true; motivo = 'peso ou CA abaixo do p3 com 32 semanas ou mais'; }
+      else if (n >= 2){ rcf = true; motivo = '2 ou mais critérios contributivos com 32 semanas ou mais (abaixo do p10, queda de mais de 2 quartis, relação cerebroplacentária abaixo do p5 ou umbilical acima do p95)'; }
+    }
+    out.rcf = rcf; out.rcfMotivo = motivo; out.lt10 = lt10; out.lt3 = lt3; out.precoce = precoce;
+    out.dopAlterado = !!(dop.ua || dop.aedf || dop.uta || dop.cpr);
+    return out;
+  }
+  return {phi, Z, M, avaliar, calcular, pfeHadlock3, pfeHadlock4, pfeIG};
+})();
+// </nucleo>
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = String($(id).value).replace(',', '.').trim(); if (v === '') return null; const n = parseFloat(v); return isNaN(n) ? null : n; };
+  const radio = n => { const r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : null; };
+  const br = (x, c) => x.toFixed(c === undefined ? 1 : c).replace('.', ',');
+  const g = x => Math.round(x).toLocaleString('pt-BR');
+  const igTxt = d => Math.floor(d/7) + '+' + (d % 7);
+  const pctTxt = p => p < 1 ? 'abaixo do p1' : (p > 99 ? 'acima do p99' : 'p' + ((p < 10 || p > 90) ? br(p, 1) : String(Math.round(p))));
+  const NOME = {dbp:'DBP', cc:'CC', ca:'CA', cf:'CF'};
+  const CURVA_TXT = {
+    had:'Hadlock 1984 para as medidas e Hadlock 1991 para o peso. Curva de referência de uma população dos EUA.',
+    ig:'INTERGROWTH-21st: Papageorghiou 2014 para as medidas (14+0 a 40+0) e Stirnemann 2017 para o peso (22+0 a 40+0), com a fórmula de peso própria (CC e CA).',
+    fmf:'FMF: Snijders e Nicolaides 1994 para CC, CA e CF, e Nicolaides 2018 para o peso (20+0 a 41+6). A calculadora da FMF não tem curva de DBP.'
+  };
+  let resumo = '';
+  function card(c, nome, val, corpo){ return '<div class="card ' + c + '"><div class="top"><span class="nome">' + nome + '</span>' + (val !== '' ? '<span class="val">' + val + '</span>' : '') + '</div>' + (corpo ? '<div class="det">' + corpo + '</div>' : '') + '</div>'; }
+  function cor(p){ return p < 3 ? 'alt' : (p < 10 ? 'atn' : (p > 90 ? 'atn' : 'ok')); }
+  function faixa(r){ return 'fora da faixa desta curva (' + igTxt(r.min) + ' a ' + igTxt(r.max) + ')'; }
+  function render(){
+    const cur = radio('curva');
+    $('curvaTxt').textContent = CURVA_TXT[cur];
+    const s = parseInt($('sem').value, 10), dd = parseInt($('dia').value || '0', 10);
+    const d = (s >= 14 && s <= 42 && dd >= 0 && dd <= 6) ? s*7 + dd : null;
+    const dop = {}; document.querySelectorAll('[data-d]').forEach(x => { if (x.checked) dop[x.dataset.d] = true; });
+    const e = {d, dbp:num('dbp'), cc:num('cc'), ca:num('ca'), cf:num('cf'), curva:cur, dop};
+    const r = BIO.calcular(e);
+    if (r.erros.length){ $('res').innerHTML = '<p class="res-vazio">' + r.erros.join(' ') + '</p>'; resumo = ''; return; }
+    const o = [], L = [];
+    const nomeCurva = BIO.M[cur].nome;
+    L.push('Biometria fetal. IG ' + igTxt(d) + ' semanas. Curva: ' + nomeCurva + '.');
+    // peso
+    if (r.pfe){
+      const P = r.peso;
+      let corpo = 'Hadlock 1985 com CC, CA e CF.' + (r.pfe4 ? ' Com DBP (Hadlock de 4 medidas): ' + g(r.pfe4) + ' g.' : '');
+      if (cur === 'ig') corpo += ' Peso pela fórmula INTERGROWTH-21st (CC e CA): ' + g(r.pfeIG) + ' g; é este que vai para a curva INTERGROWTH-21st.';
+      const PW = r.pesos[cur];
+      if (P) corpo += '<br>' + nomeCurva + ': ' + pctTxt(P.pct) + ' · z ' + br(P.z, 2) + ' · nesta IG: p3 ' + g(P.p3) + ' g · p10 ' + g(P.p10) + ' g · p50 ' + g(P.p50) + ' g · p90 ' + g(P.p90) + ' g';
+      else if (PW && PW.fora) corpo += '<br>Peso ' + faixa(PW) + '.';
+      o.push(card(P ? cor(P.pct) : 'neu', 'Peso fetal estimado', g(r.pfe) + ' g', corpo));
+      L.push('Peso fetal estimado (Hadlock, CC, CA e CF): ' + g(r.pfe) + ' g' + (r.pfe4 ? ' (com DBP: ' + g(r.pfe4) + ' g)' : '') + '.');
+      if (cur === 'ig' && r.pfeIG) L.push('Peso pela fórmula INTERGROWTH-21st (CC e CA): ' + g(r.pfeIG) + ' g.');
+      if (P) L.push('Percentil do peso (' + nomeCurva + '): ' + pctTxt(P.pct) + ', z ' + br(P.z, 2) + '.');
+    } else {
+      o.push(card('neu', 'Peso fetal estimado', '', 'Para o peso, preencha CC, CA e CF.'));
+    }
+    // leitura
+    if (r.leitura){
+      const lc = r.leitura === 'AIG' ? 'ok' : (r.leitura === 'PIG' ? (r.lt3 ? 'alt' : 'atn') : 'atn');
+      const lt = {PIG:'Pequeno para a idade gestacional (abaixo do p10)', AIG:'Adequado para a idade gestacional (p10 a p90)', GIG:'Grande para a idade gestacional (acima do p90)'}[r.leitura];
+      o.push(card(lc, 'Leitura', r.leitura, lt + ', pela curva ' + nomeCurva + '.'));
+      L.push('Leitura: ' + lt + '.');
+    }
+    // medidas
+    const lm = [];
+    ['dbp','cc','ca','cf'].forEach(k => {
+      if (!(e[k] > 0)) return;
+      const m = r.medidas[k];
+      if (!m) return;
+      if (m.sem){ lm.push(card('neu', NOME[k] + ': ' + br(e[k]) + ' mm', '', 'Sem curva de ' + NOME[k] + ' na ' + nomeCurva + '.')); L.push(NOME[k] + ' ' + br(e[k]) + ' mm: sem curva ' + nomeCurva + '.'); return; }
+      if (m.fora){ lm.push(card('neu', NOME[k] + ': ' + br(e[k]) + ' mm', '', 'IG ' + faixa(m) + '.')); L.push(NOME[k] + ' ' + br(e[k]) + ' mm: IG fora da faixa da curva.'); return; }
+      lm.push(card(cor(m.pct), NOME[k] + ': ' + br(e[k]) + ' mm', pctTxt(m.pct), 'z ' + br(m.z, 2) + ' · nesta IG: p3 ' + br(m.p3) + ' · p10 ' + br(m.p10) + ' · p50 ' + br(m.p50) + ' · p90 ' + br(m.p90) + ' · p97 ' + br(m.p97) + ' mm'));
+      L.push(NOME[k] + ' ' + br(e[k]) + ' mm: ' + pctTxt(m.pct) + ' (z ' + br(m.z, 2) + ').');
+    });
+    o.push(...lm);
+    // RCF
+    if (r.rcf){
+      o.push(card('alt', 'Critério de restrição de crescimento', 'RCF', 'Preenche o consenso Delphi: ' + r.rcfMotivo + '. Afaste anomalia, confira a IG e estadie pelo Doppler (protocolo de Barcelona) na <a href="/aplicativo/ferramentas/doppler-fetal">ferramenta de Doppler fetal</a>.'));
+      L.push('Atenção: preenche critério de restrição de crescimento fetal (Delphi): ' + r.rcfMotivo + '. Estadiar pelo Doppler.');
+    } else if (r.lt10){
+      const falta = r.precoce ? 'Antes de 32 semanas, com peso ou CA abaixo do p10, IP da umbilical ou das uterinas acima do p95 fecha o diagnóstico.' : 'Com 32 semanas ou mais, abaixo do p10 mais 1 critério (queda de mais de 2 quartis, relação cerebroplacentária abaixo do p5 ou umbilical acima do p95) fecha o diagnóstico.';
+      o.push(card('atn', 'Restrição de crescimento?', '', 'Peso ou CA abaixo do p10, sem critério de RCF com os dados marcados. ' + falta + ' Faça o Doppler na <a href="/aplicativo/ferramentas/doppler-fetal">ferramenta de Doppler fetal</a>. No protocolo de Barcelona, p3 a p10 com Doppler normal é PIG.'));
+      L.push('Abaixo do p10 sem critério de RCF com os dados informados: completar com Doppler.');
+    }
+    // comparação do peso
+    if (r.pfe){
+      const linhas = [['had','Hadlock 1991', r.pfe], ['ig','INTERGROWTH-21st', r.pfeIG], ['fmf','FMF 2018', r.pfe], ['kato','Kato 2020 (Curitiba)', r.pfe]].map(([k, n, p]) => {
+        const x = r.pesos[k];
+        const v = !x ? 'sem dados' : (x.fora ? 'fora da faixa' : pctTxt(x.pct) + ' (z ' + br(x.z, 2) + ')');
+        return '<tr' + (k === cur ? ' style="font-weight:700"' : '') + '><td>' + n + '</td><td>' + (p ? g(p) + ' g' : '') + '</td><td>' + v + '</td></tr>';
+      }).join('');
+      o.push(card('inf', 'O mesmo peso nas outras curvas', '', '<table class="tab"><tr><th>Curva</th><th>Peso usado</th><th>Percentil</th></tr>' + linhas + '</table>'));
+    }
+    $('res').innerHTML = o.join('');
+    L.push('Calculado com as equações publicadas das curvas citadas (ferramenta Go de Plantão). Conferir com o laudo.');
+    resumo = L.join('\n');
+  }
+  function copiar(){
+    if (!resumo){ $('msg').textContent = 'Preencha os dados primeiro.'; return; }
+    const ok = () => { $('msg').textContent = 'Resumo copiado. Cole no laudo ou no prontuário e confira.'; };
+    const fallback = () => { const t = document.createElement('textarea'); t.value = resumo; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch(err){ $('msg').textContent = 'Não consegui copiar. Selecione o texto do resultado à mão.'; } document.body.removeChild(t); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(resumo).then(ok, fallback); else fallback();
+  }
+  function limpar(){
+    document.querySelectorAll('input[type="number"]').forEach(x => x.value = '');
+    document.querySelectorAll('[data-d]').forEach(x => x.checked = false);
+    $('msg').textContent = ''; render();
+  }
+  document.querySelectorAll('input,select').forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
+  $('copiar').addEventListener('click', copiar);
+  $('limpar').addEventListener('click', limpar);
+  render();
+})();
+</script>
+<script src="/assets/acesso-app.js" defer></script>
+<script>/* Cupom GODEPLANTAO fora do ar até 13/01/2027; volta sozinho em 14/01 (horário de Brasília) */(function(){try{if(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date())<"2027-01-14")return;}catch(e){return;}document.querySelectorAll("[data-cupom-go]").forEach(function(e){e.style.display=""});document.querySelectorAll("[data-sem-cupom-go]").forEach(function(e){e.style.display="none"})})();</script>
+</body>
+</html>
