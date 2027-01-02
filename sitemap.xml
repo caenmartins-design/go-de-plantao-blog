@@ -9,6 +9,8 @@
   <url><loc>https://godeplantao.com.br/aplicativo/prescricoes/</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/artigos/</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/abortamento</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/anti-hipertensivos-gestacao-amamentacao</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/anticoncepcionais-combinados</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/candidiase</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/cervicites</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/contracepcao-emergencia</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
@@ -18,32 +20,43 @@
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/doenca-inflamatoria-pelvica</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/dor-pelvica-aguda</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/eclampsia-hellp</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/endometriose-diagnostico</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/endometriose-tratamento-clinico</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/estreptococo-grupo-b</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/exames-pre-natal</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/gestacao-ectopica</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/hemorragia-pos-parto</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/hiperplasia-endometrial</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/hipertensao-cronica-gestacao</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/inducao-parto</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/infeccao-urinaria-gestacao</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/miomas</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/nauseas-hiperemese</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/placenta-previa-acretismo</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/pre-eclampsia</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/rastreamento-cancer-mama</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/rastreamento-pre-eclampsia-aas</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/restricao-crescimento-fetal</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/rotura-prematura-membranas</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/sangramento-pos-menopausa</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/sangramento-primeiro-trimestre</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/sangramento-uterino-anormal</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/sifilis-gestacao</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/condutas/sindrome-geniturinaria</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/somp</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/trabalho-de-parto-prematuro</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/tricomoniase</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/ulceras-genitais</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/condutas/vaginose-bacteriana</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/amenorreia</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/biometria-fetal</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/calculadora-pre-natal</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/climaterio</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/colo-do-utero</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/contracepcao-elegibilidade</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/doppler-fetal</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/hipotireoidismo-gestacao</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/mama-birads</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/massa-anexial</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/risco-trombose-gestacao</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/ferramentas/sangramento-pos-menopausa</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
@@ -53,7 +66,9 @@
   <url><loc>https://godeplantao.com.br/aplicativo/orientacoes/pos-implanon</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/orientacoes/quando-ir-para-maternidade</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/orientacoes/sinais-de-alerta-gestacao</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/orientacoes/somp</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/prescricoes/dip-cervicite</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
+  <url><loc>https://godeplantao.com.br/aplicativo/prescricoes/inducao-misoprostol</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/prescricoes/infeccao-urinaria-gestacao</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/prescricoes/pre-eclampsia-grave</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://godeplantao.com.br/aplicativo/prescricoes/terapia-hormonal</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
