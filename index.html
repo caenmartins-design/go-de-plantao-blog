@@ -2025,13 +2025,13 @@ terapia hormonal da menopausa</h2>
         <div class="curso">
           <div>
             <h3>Prepare-se para a residência e a prova de título com o Estratégia MED</h3>
-            <p>Use o cupom do Go de Plantão nos cursos de Ginecologia e Obstetrícia.</p>
+            <p data-sem-cupom-go>Conheça os cursos de Ginecologia e Obstetrícia do Estratégia MED.</p><p data-cupom-go style="display:none">Use o cupom do Go de Plantão nos cursos de Ginecologia e Obstetrícia.</p>
           </div>
           <div class="cupom">
-            <span class="lbl">Cupom de desconto</span>
-            <span class="cod" id="cod">GODEPLANTAO</span>
+            <span class="lbl" data-cupom-go style="display:none">Cupom de desconto</span>
+            <span class="cod" id="cod" data-cupom-go style="display:none">GODEPLANTAO</span>
             <div class="acoes">
-              <button class="btn btn-claro" type="button" id="copiar">Copiar cupom</button>
+              <button class="btn btn-claro" type="button" id="copiar" data-cupom-go style="display:none">Copiar cupom</button>
               <a class="btn btn-azul" href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">Ver cursos →</a>
             </div>
             <span class="copiado" id="msg" aria-live="polite"></span>
@@ -2044,7 +2044,7 @@ terapia hormonal da menopausa</h2>
   <footer class="rodape">
     <div class="wrap">
       <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
-      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+      <span><span data-sem-cupom-go>Conheça os </span><span data-cupom-go style="display:none">Cupom <b>GODEPLANTAO</b> nos </span><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
     </div>
   </footer>
 
@@ -2126,5 +2126,6 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
+<script>/* Cupom GODEPLANTAO fora do ar até 13/01/2027; volta sozinho em 14/01 (horário de Brasília) */(function(){try{if(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date())<"2027-01-14")return;}catch(e){return;}document.querySelectorAll("[data-cupom-go]").forEach(function(e){e.style.display=""});document.querySelectorAll("[data-sem-cupom-go]").forEach(function(e){e.style.display="none"})})();</script>
 </body>
 </html>

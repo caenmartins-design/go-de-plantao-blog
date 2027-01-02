@@ -37,6 +37,7 @@
   }
   if (!L) return;
 
+  var CUPOM = hoje >= "2027-01-14"; /* cupom GODEPLANTAO fora do ar até 13/01/2027 */
   var falta = diasAte(hoje, L[1]);
   var quando = falta === 0 ? "Último dia deste lote" : falta === 1 ? "Termina amanhã, " + dm(L[1]) : "Até " + dm(L[1]);
 
@@ -67,9 +68,9 @@
     "<ul>" +
     "<li><b>" + L[3] + "% OFF</b> nos cursos de GO: R+ de GO e TEGO</li>" +
     "<li><b>" + L[4] + "% OFF</b> no Extensivo Residência Médica e no Revalida Exclusive (12 meses ou mais)" + (L[5] ? ", com bônus" : "") + "</li>" +
-    "<li><b>+10% OFF</b> com o cupom do GO de Plantão</li>" +
+    (CUPOM ? "<li><b>+10% OFF</b> com o cupom do GO de Plantão</li>" : "") +
     "</ul>" +
-    '<div class="pc"><span>Cupom</span><code id="promo-cod">GODEPLANTAO</code><button type="button" id="promo-copiar">Copiar cupom</button><span id="promo-msg" aria-live="polite"></span></div>' +
+    (CUPOM ? '<div class="pc"><span>Cupom</span><code id="promo-cod">GODEPLANTAO</code><button type="button" id="promo-copiar">Copiar cupom</button><span id="promo-msg" aria-live="polite"></span></div>' : "") +
     '<div class="pa">' +
     '<a class="p1" href="' + GO + '" target="_blank" rel="noopener">Cursos de GO →</a>' +
     '<a class="p2" href="' + EXT + '" target="_blank" rel="noopener">Extensivo Residência</a>' +
@@ -78,7 +79,7 @@
     '<div class="pn">Parceria com o Estratégia MED. Condições do site do Estratégia MED.</div>' +
     "</div></div>";
 
-  document.getElementById("promo-copiar").addEventListener("click", function () {
+  if (CUPOM) document.getElementById("promo-copiar").addEventListener("click", function () {
     var msg = document.getElementById("promo-msg");
     function ok() { msg.textContent = "Copiado!"; }
     if (navigator.clipboard) navigator.clipboard.writeText("GODEPLANTAO").then(ok, ok); else ok();

@@ -289,9 +289,10 @@ Brasil. Ministério da Saúde. Conitec. Relatório de Recomendação nº 1.066: 
   <footer class="gp-rodape">
     <div class="gp-wrap">
       <span><img src="/assets/logo-home.png" alt="" width="64" height="31"><b>Go de Plantão</b> · Conteúdo educacional em Ginecologia e Obstetrícia</span>
-      <span>Cupom <b>GODEPLANTAO</b> nos <a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
+      <span><span data-sem-cupom-go>Conheça os </span><span data-cupom-go style="display:none">Cupom <b>GODEPLANTAO</b> nos </span><a href="https://med.estrategia.com/concursos/cursos/cursos-de-ginecologia-e-obstetricia" target="_blank" rel="noopener">cursos do Estratégia MED</a></span>
     </div>
   </footer>
 <script src="/assets/acesso-app.js" defer></script>
+<script>/* Cupom GODEPLANTAO fora do ar até 13/01/2027; volta sozinho em 14/01 (horário de Brasília) */(function(){try{if(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date())<"2027-01-14")return;}catch(e){return;}document.querySelectorAll("[data-cupom-go]").forEach(function(e){e.style.display=""});document.querySelectorAll("[data-sem-cupom-go]").forEach(function(e){e.style.display="none"})})();</script>
 </body>
 </html>
